@@ -115,6 +115,7 @@ export async function verifySignedValue(
   value: string,
   signature: string,
 ): Promise<boolean> {
+  if (typeof value !== "string" || typeof signature !== "string") return false;
   const expected = await signValue(value);
   // Same timing-safe comparison as everywhere else a signature is checked.
   const a = Buffer.from(signature);

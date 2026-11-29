@@ -206,8 +206,12 @@ try {
   );
   const dbBranch = bumpFn.slice(
     bumpFn.indexOf("if (USING_DATABASE)"),
-    bumpFn.indexOf("const existing = await readCounter"),
+    bumpFn.indexOf("const existing = memory.get(key)"),
   );
+  // And the laptop path must not await between its read and its write, or
+  // forty attempts interleave at the await and all count as one.
+  const memBranch = bumpFn.slice(bumpFn.indexOf("const existing = memory.get(key)"), bumpFn.indexOf("return after;"));
+  expect(memBranch.length > 0 && !/\bawait\b/.test(memBranch.replace(/\/\/.*$/gm, "")), "the in-memory bump reads and writes with no await in between");
   expect(
     dbBranch.length > 0 && !dbBranch.includes("readCounter") && !dbBranch.includes("writeCounter"),
     "the database path never reads the counter and writes it back itself",
@@ -398,18 +402,24 @@ try {
 
   const { checkLoginAllowed, recordFailedLogin, clearLoginFailures } = throttle;
   const victim = "victim@example.com";
+  // ⚠️ One login attempt, as actions.ts makes it: the check counts the guess
+  // (2026-11-12 — see reserve() in throttle.ts), a wrong password then counts
+  // the IP. Driving record alone, as this used to, tested an order the site
+  // no longer uses.
+  const wrongAttempt = async (email) => {
+    const v = await checkLoginAllowed(email);
+    if (v.allowed) await recordFailedLogin(email);
+    return v;
+  };
 
   // Five wrong passwords must cost an honest person nothing at all.
-  for (let i = 0; i < 5; i++) await recordFailedLogin(victim);
-  expect(
-    (await checkLoginAllowed(victim)).allowed === true,
-    "five failures in a row leave the account still usable",
-  );
-
-  // The sixth trips the first tier.
-  await recordFailedLogin(victim);
+  let fiveOk = true;
+  for (let i = 0; i < 5; i++) fiveOk = (await wrongAttempt(victim)).allowed && fiveOk;
+  expect(fiveOk, "five wrong passwords in a row are all let through");
+  // The sixth is still tried, and is the one that trips the first tier.
+  expect((await wrongAttempt(victim)).allowed === true, "the sixth attempt is still tried");
   const blocked = await checkLoginAllowed(victim);
-  expect(blocked.allowed === false, "the sixth failure locks the account");
+  expect(blocked.allowed === false, "after the sixth failure the account is locked");
   expect(
     blocked.allowed === false && blocked.retryAfterSeconds <= 60,
     `the first lockout is a minute or less (got ${blocked.allowed === false ? blocked.retryAfterSeconds : "n/a"}s)`,
@@ -430,15 +440,43 @@ try {
     (await checkLoginAllowed(victim)).allowed === true,
     "a successful login clears that account's failures",
   );
+  await clearLoginFailures(victim);
 
   // An unknown address is counted exactly like a real one. If it were not,
   // being throttled would prove an account exists.
   const ghost = "nobody-has-this-address@example.com";
-  for (let i = 0; i < 6; i++) await recordFailedLogin(ghost);
+  for (let i = 0; i < 6; i++) await wrongAttempt(ghost);
   expect(
     (await checkLoginAllowed(ghost)).allowed === false,
     "an email with NO account is throttled identically — otherwise the lockout leaks which accounts exist",
   );
+
+  // ⚠️ THE PARALLEL BURST (bug check, 2026-11-12). Forty guesses sent at once
+  // all used to read "not locked" before any was counted, and all forty were
+  // checked. Counting first means only the first couple get through.
+  const burst = await Promise.all(Array.from({ length: 40 }, () => checkLoginAllowed("burst@example.com")));
+  const through = burst.filter((v) => v.allowed).length;
+  expect(through <= 3, `40 simultaneous guesses at one account: ${through} were let through (at most 3 allowed)`);
+  expect(through >= 1, "a burst must still let the first attempt through");
+
+  // ── 6c. Bug check 2026-11-12: four account holes ─────────────────────────
+  {
+    const strip = (t) => t.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+    const users = strip(readFileSync("app/lib/users.ts", "utf8"));
+    const setDel = users.slice(users.indexOf("async function setDeletedAt("), users.indexOf("export async function scheduleDeletion"));
+    expect(/session_version: current\.sessionVersion \+ 1/.test(setDel) && /sessionVersion = \(user\.sessionVersion \?\? 1\) \+ 1/.test(setDel),
+      "deleting an account leaves its other devices logged in (no session_version bump)");
+    const reset = strip(readFileSync("app/lib/password-reset.ts", "utf8"));
+    expect(/used_at=is\.null/.test(reset) && /return=representation/.test(reset) && /if \(!\(await markUsed\(tokenHash\)\)\)/.test(reset),
+      "a reset link can be spent twice: the PATCH is not conditional on used_at being null");
+    const ra = strip(readFileSync("app/lib/reset-actions.ts", "utf8"));
+    const afterAt = ra.indexOf("after(async"), tokenAt = ra.indexOf("createResetToken(user.id)");
+    expect(afterAt > 0 && tokenAt > afterAt, "the reset token is made before the answer, so only real accounts are slow");
+    const { clanKey } = throttle;
+    const id = "0f8fad5b-d9cb-469f-a165-70867728950e";
+    expect(typeof clanKey === "function" && [id.toUpperCase(), `{${id}}`, id.replace(/-/g, "")].every((v) => clanKey(v) === id),
+      "the clan-join limit is keyed on the raw id, so each spelling of one uuid gets a fresh counter");
+  }
 
   // ── 7. The account and privacy pages ─────────────────────────────────────
   //
@@ -1860,6 +1898,19 @@ try {
     expect(gnum("NADE_QUIZ_QS") === 1, `a grenade costs ${gnum("NADE_QUIZ_QS")} questions; Matthew asked for one`);
     expect(/i < NADE_QUIZ_QS/.test(body("throwGrenade")) && !/i < [0-9]/.test(body("throwGrenade")),
       "throwGrenade draws a fixed number of questions instead of NADE_QUIZ_QS");
+    // ⚠️ Bug check 2026-11-12: the start screen still said "THREE right
+    // answers" a month after the cost became one. The words come from the
+    // constant now.
+    expect(!/grenade costs (?:THREE|TWO|three|two)\b/i.test(game), "a screen still names a grenade cost in words instead of reading NADE_QUIZ_QS");
+    // And the reload fixes from the same pass: a reload charges the gun R
+    // chose, a stomp never repeats a question, the save menu pauses every live
+    // mode, a full clip hands unasked owed questions back, and a held Enter
+    // cannot skip the grade.
+    expect(/gun: r\.which/.test(body("startReload")) && /q\.gun \?\? p\.weapon/.test(game), "a reload charges the gun in your hand, not the one R chose");
+    expect(/this\.draw1\("easy", qs\)/.test(body("tryStomp")), "a stomp can draw the same question twice");
+    expect(((m) => /this\.mode === "stomp"/.test(m) && /this\.mode === "reload"/.test(m))(game.slice(game.indexOf("pauseForMenu() {"), game.indexOf("snapshot(): GameSave"))), "the save menu does not pause a quiz (a phone has no mouse to lose)");
+    expect(/fromOwed/.test(body("updateQuiz")) && /this\.owed\.unshift/.test(body("updateQuiz")), "a reload that ends early drops the owed questions it never asked");
+    expect(/e\.repeat \|\| this\.screenLock > 0/.test(game), "a held Enter skips the grade screen");
     // And a hit costs 15, not 20 ("it is genuinely a hard game"). One constant
     // for every bolt and the stomp throw-off, so a literal 20 left behind in
     // one of them cannot quietly keep the old game alive in that one place.

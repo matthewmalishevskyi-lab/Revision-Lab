@@ -13,7 +13,7 @@
 // If you tried to validate a password in the browser, anyone could open dev
 // tools and skip the check.
 
-import { redirect } from "next/navigation";
+import { redirect, unstable_rethrow } from "next/navigation";
 import { createSession, destroySession, getSessionUser } from "./session";
 import { containsProfanity, PROFANITY_REJECTION_MESSAGE } from "./cleanName";
 import {
@@ -267,6 +267,11 @@ export async function getCurrentUser() {
       deletedAt: user.deletedAt,
     };
   } catch (error) {
+    // Next signals "this page reads cookies, so render it per visitor" by
+    // THROWING from cookies(). Swallowing that here is harmless in Next 16.3
+    // (it marks the route dynamic before throwing) but would bake a logged-out
+    // header into a static page the day Partial Prerendering is switched on.
+    unstable_rethrow(error);
     console.error("[getCurrentUser] lookup failed:", error);
     return null;
   }

@@ -76,7 +76,7 @@ export async function reportQuestion(
     return { ok: false, error: "That question is not in this topic." };
   }
 
-  const trimmed = message.trim().slice(0, MAX_MESSAGE);
+  const trimmed = (typeof message === "string" ? message : "").trim().slice(0, MAX_MESSAGE);
 
   // ⚠️ SAVED FIRST, EMAILED SECOND, AND THE ORDER IS THE WHOLE DESIGN.
   // If this were email-first, a Gmail outage would lose the report and the

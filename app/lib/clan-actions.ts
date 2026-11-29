@@ -21,7 +21,7 @@ import {
   updateClanBanner,
 } from "./clans";
 import { getSessionUserId } from "./session";
-import { checkClanJoinAllowed, humanDelay, recordFailedClanJoin } from "./throttle";
+import { checkClanJoinAllowed, clanKey, clearClanJoin, humanDelay, recordFailedClanJoin } from "./throttle";
 import { containsProfanity, PROFANITY_REJECTION_MESSAGE } from "./cleanName";
 
 export type ClanFormState = { formError?: string } | null;
@@ -107,7 +107,8 @@ export async function joinClanAction(
   const userId = await getSessionUserId();
   if (!userId) return { formError: "Please log in first." };
 
-  const clanId = String(formData.get("clanId") ?? "");
+  // Canonical, so "ABC…", "{abc…}" and "abc…" are one clan to the limit below.
+  const clanId = clanKey(String(formData.get("clanId") ?? ""));
   const password = String(formData.get("password") ?? "");
   if (!clanId || !password) return { formError: "Please enter the clan's password." };
 
@@ -127,6 +128,7 @@ export async function joinClanAction(
 
   if (!result.ok) {
     if (result.error === "WRONG_PASSWORD") await recordFailedClanJoin(clanId);
+    else await clearClanJoin(clanId);
 
     const messages: Record<typeof result.error, string> = {
       NOT_FOUND: "That clan doesn't exist any more.",
@@ -136,6 +138,7 @@ export async function joinClanAction(
     return { formError: messages[result.error] };
   }
 
+  await clearClanJoin(clanId);
   revalidatePath(`/clans/${clanId}`);
   redirect(`/clans/${clanId}`);
 }

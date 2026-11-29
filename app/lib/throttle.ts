@@ -199,30 +199,9 @@ async function readCounter(key: string): Promise<Counter | null> {
   };
 }
 
-async function writeCounter(key: string, counter: Counter): Promise<void> {
-  if (!USING_DATABASE) {
-    memory.set(key, counter);
-    return;
-  }
-
-  // `resolution=merge-duplicates` is PostgREST's way of saying "insert, or
-  // update if this key already exists" — one round trip instead of a read, a
-  // decision and a write. It also removes a race: two failures arriving at the
-  // same instant can't both insert a first row and have one of them fail.
-  const response = await supabase("login_throttle", {
-    method: "POST",
-    headers: { Prefer: "resolution=merge-duplicates" },
-    body: JSON.stringify({
-      key,
-      failures: counter.failures,
-      last_failure_at: new Date(counter.lastFailureAt).toISOString(),
-      locked_until: counter.lockedUntil
-        ? new Date(counter.lockedUntil).toISOString()
-        : null,
-    }),
-  });
-  if (!response.ok) throw new Error(`throttle write: HTTP ${response.status}`);
-}
+// (writeCounter used to live here. Every write now goes through bump(): the
+// database's atomic function on the live site, a synchronous Map write on a
+// laptop — see the notes on each.)
 
 async function clearCounter(key: string): Promise<void> {
   if (!USING_DATABASE) {
@@ -310,7 +289,8 @@ export async function checkLoginAllowed(email: string): Promise<ThrottleVerdict>
     const byIp = await checkKey(`ip:${await clientIp()}`, now);
     if (!byIp.allowed) return byIp;
 
-    return await checkKey(`email:${email.trim().toLowerCase()}`, now);
+    // Counted now, cleared by clearLoginFailures on success — see reserve().
+    return await reserve(`email:${email.trim().toLowerCase()}`, now, EMAIL_TIERS, EMAIL_QUIET_SECONDS);
   } catch (error) {
     // ── FAIL OPEN, ON PURPOSE ────────────────────────────────────────────────
     // If the database is unreachable we let the attempt through rather than
@@ -340,10 +320,10 @@ export async function recordFailedLogin(email: string): Promise<void> {
   const now = Date.now();
 
   try {
-    await Promise.all([
-      bump(`email:${email.trim().toLowerCase()}`, now, EMAIL_TIERS, EMAIL_QUIET_SECONDS),
-      bump(`ip:${await clientIp()}`, now, IP_TIERS, IP_QUIET_SECONDS),
-    ]);
+    // The email was already counted by checkLoginAllowed (reserve()), so
+    // only the IP is counted here; counting the email again would double it.
+    void email;
+    await bump(`ip:${await clientIp()}`, now, IP_TIERS, IP_QUIET_SECONDS);
   } catch (error) {
     console.error("[throttle] could not record failure:", error);
   }
@@ -385,7 +365,7 @@ async function bump(
   now: number,
   tiers: Tier[],
   quietSeconds: number,
-): Promise<void> {
+): Promise<Counter> {
   if (USING_DATABASE) {
     const response = await supabase("rpc/bump_login_throttle", {
       method: "POST",
@@ -407,10 +387,20 @@ async function bump(
           : `throttle bump: HTTP ${response.status} ${body.slice(0, 200)}`,
       );
     }
-    return;
+    // The function returns the row as it stands after this bump.
+    const row = (await response.json()) as { failures: number; last_failure_at: string; locked_until: string | null };
+    return {
+      failures: Number(row?.failures) || 0,
+      lastFailureAt: row?.last_failure_at ? new Date(row.last_failure_at).getTime() : now,
+      lockedUntil: row?.locked_until ? new Date(row.locked_until).getTime() : 0,
+    };
   }
 
-  const existing = await readCounter(key);
+  // ⚠️ Read straight from the Map, with no await between this read and the
+  // write below. "One event loop, nothing to race" was not true: forty
+  // attempts awaiting their way through here interleave at every await, all
+  // read 0, and all write 1. Synchronous is what makes it atomic here.
+  const existing = memory.get(key) ?? null;
 
   // Forgotten only after a stretch of QUIET — see the note on the constants.
   const forgotten =
@@ -419,7 +409,7 @@ async function bump(
   const failures = forgotten ? 1 : existing.failures + 1;
   const lockSeconds = lockoutFor(tiers, failures);
 
-  await writeCounter(key, {
+  const after: Counter = {
     failures,
     lastFailureAt: now,
     // Never shorten a lockout that is already running.
@@ -427,7 +417,44 @@ async function bump(
       existing?.lockedUntil ?? 0,
       lockSeconds ? now + lockSeconds * 1000 : 0,
     ),
-  });
+  };
+  memory.set(key, after);
+  return after;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ⚠️ COUNTING THE GUESS BEFORE CHECKING IT (bug check, 2026-11-12)
+//
+// bump() made the COUNT atomic, but the limit was still check-then-record:
+// read the counter, verify the password, and only then count a failure. Forty
+// guesses sent at once all read "not locked" before any had been counted, so
+// all forty were checked — measured: 40 parallel wrong logins, 40 answers, no
+// lockout, against a limit of 6. The same shape guarded the clan passwords
+// (four characters) and the developer code.
+//
+// So for the TARGET being guessed at (an email, a clan, an account's dev
+// code) the attempt is counted first, as a failure, and a success clears it
+// afterwards. A request is refused if it finds the counter more than
+// RACE_SLACK above what it read a moment before — that only happens when
+// other attempts on the same target are in flight at the same instant. Two is
+// enough slack for a double-click; it is not enough for a script.
+//
+// The IP counters stay record-after-failure: a school shares one address, and
+// thirty right passwords in a lesson must not lock the classroom out.
+// ─────────────────────────────────────────────────────────────────────────────
+const RACE_SLACK = 2;
+
+async function reserve(key: string, now: number, tiers: Tier[], quietSeconds: number): Promise<ThrottleVerdict> {
+  const before = await readCounter(key);
+  if (before && before.lockedUntil > now) {
+    return { allowed: false, retryAfterSeconds: Math.ceil((before.lockedUntil - now) / 1000) };
+  }
+  const after = await bump(key, now, tiers, quietSeconds);
+  const baseline = !before || now - before.lastFailureAt > quietSeconds * 1000 ? 0 : before.failures;
+  if (after.failures > baseline + RACE_SLACK) {
+    return { allowed: false, retryAfterSeconds: after.lockedUntil > now ? Math.ceil((after.lockedUntil - now) / 1000) : 5 };
+  }
+  return { allowed: true };
 }
 
 // Called after a SUCCESSFUL login.
@@ -494,12 +521,33 @@ const CLAN_JOIN_TIERS: Tier[] = [
 ];
 const CLAN_JOIN_QUIET_SECONDS = 60 * 60;
 
+/**
+ * ⚠️ One clan, one counter. Postgres accepts the same uuid in capitals, in
+ * braces or without hyphens, so keying the limit on the raw text gave every
+ * spelling its own fresh counter for the same clan. Canonical form here.
+ */
+export function clanKey(clanId: string): string {
+  const hex = String(clanId).toLowerCase().replace(/[{}-]/g, "");
+  return /^[0-9a-f]{32}$/.test(hex)
+    ? `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`
+    : String(clanId).toLowerCase();
+}
+
+/** A join that did not fail on the password: its reserved attempt is not a guess. */
+export async function clearClanJoin(clanId: string): Promise<void> {
+  try {
+    await clearCounter(`clanjoin-clan:${clanKey(clanId)}`);
+  } catch (error) {
+    console.error("[throttle] could not clear clan-join count:", error);
+  }
+}
+
 export async function checkClanJoinAllowed(clanId: string): Promise<ThrottleVerdict> {
   const now = Date.now();
   try {
     const byIp = await checkKey(`clanjoin-ip:${await clientIp()}`, now);
     if (!byIp.allowed) return byIp;
-    return await checkKey(`clanjoin-clan:${clanId}`, now);
+    return await reserve(`clanjoin-clan:${clanKey(clanId)}`, now, CLAN_JOIN_TIERS, CLAN_JOIN_QUIET_SECONDS);
   } catch (error) {
     // Fail open, for the identical reason checkLoginAllowed does — see its
     // comment. A clan leaderboard is lower-stakes than an account, so this
@@ -511,10 +559,8 @@ export async function checkClanJoinAllowed(clanId: string): Promise<ThrottleVerd
 
 export async function recordFailedClanJoin(clanId: string): Promise<void> {
   try {
-    await Promise.all([
-      bump(`clanjoin-clan:${clanId}`, Date.now(), CLAN_JOIN_TIERS, CLAN_JOIN_QUIET_SECONDS),
-      bump(`clanjoin-ip:${await clientIp()}`, Date.now(), CLAN_JOIN_TIERS, CLAN_JOIN_QUIET_SECONDS),
-    ]);
+    void clanId; // counted already by checkClanJoinAllowed — see reserve()
+    await bump(`clanjoin-ip:${await clientIp()}`, Date.now(), CLAN_JOIN_TIERS, CLAN_JOIN_QUIET_SECONDS);
   } catch (error) {
     console.error("[throttle] could not record failed clan join:", error);
   }
@@ -683,19 +729,25 @@ export async function checkDevAccessAllowed(userId: string): Promise<ThrottleVer
   try {
     const byIp = await checkKey(`devaccess-ip:${await clientIp()}`, now);
     if (!byIp.allowed) return byIp;
-    return await checkKey(`devaccess-user:${userId}`, now);
+    return await reserve(`devaccess-user:${userId}`, now, DEV_ACCESS_TIERS, DEV_ACCESS_QUIET_SECONDS);
   } catch (error) {
     console.error("[throttle] dev-access check failed, allowing attempt:", error);
     return { allowed: true };
   }
 }
 
+export async function clearDevAccessAttempts(userId: string): Promise<void> {
+  try {
+    await clearCounter(`devaccess-user:${userId}`);
+  } catch (error) {
+    console.error("[throttle] could not clear dev-access count:", error);
+  }
+}
+
 export async function recordFailedDevAccess(userId: string): Promise<void> {
   try {
-    await Promise.all([
-      bump(`devaccess-user:${userId}`, Date.now(), DEV_ACCESS_TIERS, DEV_ACCESS_QUIET_SECONDS),
-      bump(`devaccess-ip:${await clientIp()}`, Date.now(), DEV_ACCESS_TIERS, DEV_ACCESS_QUIET_SECONDS),
-    ]);
+    void userId; // counted already by checkDevAccessAllowed — see reserve()
+    await bump(`devaccess-ip:${await clientIp()}`, Date.now(), DEV_ACCESS_TIERS, DEV_ACCESS_QUIET_SECONDS);
   } catch (error) {
     console.error("[throttle] could not record failed dev-access attempt:", error);
   }

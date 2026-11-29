@@ -94,9 +94,6 @@ export async function requestPasswordReset(
     const user = await findUserByEmail(email);
 
     if (user && !user.deletedAt) {
-      const token = await createResetToken(user.id);
-      const link = `${SITE_URL}/reset-password?token=${encodeURIComponent(token)}`;
-      const message = resetEmail(user.name, link);
 
       // ─── THE EMAIL IS SENT AFTER THE ANSWER, NOT BEFORE IT ─────────────
       //
@@ -118,8 +115,16 @@ export async function requestPasswordReset(
       // because neither of them is waiting for a mail server. That the
       // person also stops staring at a spinner is a bonus rather than the
       // point.
+      //
+      // ⚠️ AND THE TOKEN IS MADE AFTER IT TOO (bug check, 2026-11-12). Making
+      // it is two database round trips that only a REAL account pays for, so
+      // with it before the answer the stopwatch still told the two apart —
+      // the same leak, smaller.
       after(async () => {
         try {
+          const token = await createResetToken(user.id);
+          const link = `${SITE_URL}/reset-password?token=${encodeURIComponent(token)}`;
+          const message = resetEmail(user.name, link);
           await sendEmail({ to: user.email, ...message });
         } catch (error) {
           console.error("[reset] sending the email failed:", error);

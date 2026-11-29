@@ -5,7 +5,7 @@
 
 import { getSessionUserId } from "./session";
 import { grantDevAccess, isDevCode } from "./dev-access";
-import { checkDevAccessAllowed, recordFailedDevAccess, throttleMessage } from "./throttle";
+import { checkDevAccessAllowed, clearDevAccessAttempts, recordFailedDevAccess, throttleMessage } from "./throttle";
 
 export async function unlockDevAccess(
   code: string,
@@ -22,6 +22,7 @@ export async function unlockDevAccess(
     return { ok: false, error: "That code isn't right." };
   }
 
+  await clearDevAccessAttempts(userId);
   await grantDevAccess(userId);
   return { ok: true };
 }

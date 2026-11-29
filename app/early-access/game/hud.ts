@@ -550,14 +550,25 @@ export function drawQuiz(x: Ctx, q: QuizView) {
   const AF = touch ? 32 : 19, NF = touch ? 22 : 17;
   const HEAD = touch ? 124 : 112, FOOTF = touch ? 20 : 13, TIMEF = touch ? 19 : 15;
   const PW = touch ? 1200 : stomp || nade ? 760 : 680, X = W / 2 - PW / 2, Y = touch ? 16 : stomp || nade ? 80 : 150;
-  x.font = `bold ${QF}px ${FONT}`; const lines = wrap(x, q.question, PW - 64).slice(0, 3);
+  // ⚠️ THE QUESTION USED TO BE CUT TO THREE LINES WITH NO SIGN OF IT: 237 to
+  // 509 questions in the bank ran longer, and "A car travels 63 miles…
+  // Calculate the upper" was all that was drawn of one. The type now steps
+  // down until the question fits in three lines, and if it still will not,
+  // the panel takes a fourth. Nothing is ever cut. (Bug check, 2026-11-12.)
+  let qf = QF, lines: string[] = [];
+  for (; qf >= Math.round(QF * 0.72); qf -= 2) {
+    x.font = `bold ${qf}px ${FONT}`; lines = wrap(x, q.question, PW - 64);
+    if (lines.length <= 3) break;
+  }
+  if (qf < Math.round(QF * 0.72)) { qf += 2; x.font = `bold ${qf}px ${FONT}`; lines = wrap(x, q.question, PW - 64); }
+  const qlh = Math.round(QLH * qf / QF);
   // Room for the model answer, but only when there is one to show. Measuring
   // it here rather than guessing keeps the panel the same size as before on
   // every right answer, which is most of them.
   const wrong = q.picked !== null && q.picked !== q.correct;
   x.font = `${WF}px ${FONT}`;
   const whyLines = wrong && q.why ? wrap(x, q.why, PW - 124).slice(0, WMAX) : [];
-  const PH = (HEAD - 112) + 300 + (ROW - 64) * 2 + lines.length * QLH + (whyLines.length ? 34 + whyLines.length * WLH : 0);
+  const PH = (HEAD - 112) + 300 + (ROW - 64) * 2 + lines.length * qlh + (whyLines.length ? 34 + whyLines.length * WLH : 0);
   // the debrief is green: it is the one panel in the game that is entirely on
   // your side — nothing is lost by it and nothing is shooting at you
   const accent = stomp ? "#ffd65a" : nade ? "#8ba179" : debrief ? "#2fd48a" : terminal ? "#ff8a5c" : CYAN;
@@ -604,9 +615,9 @@ export function drawQuiz(x: Ctx, q: QuizView) {
     else if (i === q.index) { x.strokeStyle = accent; x.lineWidth = 3; x.stroke(); }
     else { x.fillStyle = "#2a3647"; x.fill(); }
   }
-  x.fillStyle = "#ffffff"; x.font = `bold ${QF}px ${FONT}`;
-  lines.forEach((l, i) => x.fillText(l, X + 30, Y + (HEAD + 20) + i * QLH));
-  const oy = Y + HEAD + lines.length * QLH;
+  x.fillStyle = "#ffffff"; x.font = `bold ${qf}px ${FONT}`;
+  lines.forEach((l, i) => x.fillText(l, X + 30, Y + (HEAD + 20) + i * qlh));
+  const oy = Y + HEAD + lines.length * qlh;
   lastChoiceBoxes = [];
   q.choices.forEach((o, i) => {
     const bx = X + 30 + (i % 2) * ((PW - 72) / 2 + 12), by = oy + Math.floor(i / 2) * ROW, bw = (PW - 72) / 2;
@@ -616,10 +627,25 @@ export function drawQuiz(x: Ctx, q: QuizView) {
     x.beginPath(); x.roundRect(bx, by, bw, BOXH, 12); x.fill();
     x.strokeStyle = reveal && isRight ? GOOD : "#3f4b5c"; x.lineWidth = 2; x.stroke();
     x.fillStyle = accent; x.font = `bold ${NF}px ${FONT}`; x.fillText(String(i + 1), bx + 16, by + BOXH / 2 + NF / 3);
-    x.fillStyle = "#ffffff"; x.font = `bold ${AF}px ${FONT}`;
-    let text = o; while (x.measureText(text).width > bw - 60 && text.length > 4) text = text.slice(0, -2);
-    if (text !== o) text = text.slice(0, -1) + "…";
-    x.fillText(text, bx + (touch ? 56 : 44), by + BOXH / 2 + AF / 3);
+    x.fillStyle = "#ffffff";
+    // ⚠️ A LONG ANSWER USED TO BE CUT TO FIT, AND TWO CUT ANSWERS COULD
+    // READ THE SAME: "Under First Past the Post, who wins a constituency?"
+    // drew "The candidate with the…" on two buttons, one of them right.
+    // Smaller type first, then two lines, and only then an ellipsis — on the
+    // second line, after the words that tell the answers apart.
+    const room = bw - 60, tx = bx + (touch ? 56 : 44);
+    let af = AF;
+    for (; af > Math.round(AF * 0.78); af--) { x.font = `bold ${af}px ${FONT}`; if (x.measureText(o).width <= room) break; }
+    x.font = `bold ${af}px ${FONT}`;
+    if (x.measureText(o).width <= room) x.fillText(o, tx, by + BOXH / 2 + af / 3);
+    else {
+      const two = wrap(x, o, room);
+      let second = two.slice(1).join(" ");
+      if (two.length > 2) { while (x.measureText(second + "…").width > room && second.length > 1) second = second.slice(0, -1); second += "…"; }
+      const lh = Math.round(af * 1.2);
+      x.fillText(two[0], tx, by + BOXH / 2 - lh / 2 + af / 3);
+      x.fillText(second, tx, by + BOXH / 2 + lh / 2 + af / 3);
+    }
   });
   // ⚠️ Why this is here at all: the right answer used to light up green for
   // 0.7 seconds and the game moved on, so a wrong answer told you nothing but

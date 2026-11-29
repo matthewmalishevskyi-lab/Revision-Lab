@@ -221,7 +221,7 @@ export async function consumeResetToken(token: string): Promise<ConsumeResult> {
     return { ok: false, reason: "EXPIRED" };
   }
 
-  await markUsed(tokenHash);
+  if (!(await markUsed(tokenHash))) return { ok: false, reason: "USED" };
   return { ok: true, userId: row.userId };
 }
 
@@ -258,13 +258,22 @@ async function findByHash(tokenHash: string): Promise<ResetRow | null> {
   return rows.find((r) => r.tokenHash === tokenHash) ?? null;
 }
 
-async function markUsed(tokenHash: string): Promise<void> {
+/**
+ * Spends a token, and says whether THIS call was the one that spent it.
+ *
+ * ⚠️ The PATCH used to be unconditional, so the read-check-write above it was
+ * the only guard — and three simultaneous uses of one link all passed the
+ * read and were all told ok (bug check, 2026-11-12). The database now does
+ * the deciding: only a row still unused and unexpired is updated, and a
+ * request that updates nothing lost the race.
+ */
+async function markUsed(tokenHash: string): Promise<boolean> {
   const usedAt = new Date().toISOString();
 
   if (USING_DATABASE) {
     const res = await supabase(
-      `password_resets?token_hash=eq.${encodeURIComponent(tokenHash)}`,
-      { method: "PATCH", body: JSON.stringify({ used_at: usedAt }) },
+      `password_resets?token_hash=eq.${encodeURIComponent(tokenHash)}&used_at=is.null&expires_at=gt.${encodeURIComponent(usedAt)}`,
+      { method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify({ used_at: usedAt }) },
     );
     // This one DOES throw. A token that cannot be marked used is a token that
     // can be used again, which is the single property this whole file exists
@@ -273,11 +282,16 @@ async function markUsed(tokenHash: string): Promise<void> {
     if (!res.ok) {
       throw new Error(`[password-reset] could not spend token: HTTP ${res.status} ${await res.text()}`);
     }
-    return;
+    const rows = (await res.json()) as unknown[];
+    return Array.isArray(rows) && rows.length > 0;
   }
 
+  // The JSON file is only ever a developer's laptop, where nobody is racing
+  // themselves; the guarantee that matters is the database one above.
   const rows = await readLocal();
   const row = rows.find((r) => r.tokenHash === tokenHash);
-  if (row) row.usedAt = usedAt;
+  if (!row || row.usedAt) return false;
+  row.usedAt = usedAt;
   await writeLocal(rows);
+  return true;
 }

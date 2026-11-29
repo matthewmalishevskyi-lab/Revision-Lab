@@ -1,5 +1,67 @@
 # Project Notes — Revision Lab (GCSE revision website)
 
+## A whole-site bug check: 31 bugs fixed (found 2026-11-12, landed 2026-11-29)
+
+Matthew: *"Check for any possible bugs please."* The fixes were first made on 12 November and then **lost**. The cloud workspace was reset before the laptop link came back, so they never reached GitHub. They were re-applied on 29 November from the saved list (`claude/bug-check-2026-11-12.md`) and pushed in two commits. ⚠️ **Lesson:** get work onto the laptop before starting anything else.
+
+**Method.**
+- A production build.
+- A crawl of all 697 routes at 320px, checking each for a 500, a console error, a hydration warning or sideways scroll.
+- The same crawl logged in.
+- Three read-only audits: marking and practice, accounts and server actions, and the game.
+
+Every lead was reproduced by running the real code before anything changed. Every fix has a named check, and each check was confirmed to fail on the old file.
+
+### ⚠️ Marking: wrong answers marked right, right answers marked wrong
+- **Every comma was deleted**, so a coordinate collapsed into one number: `-14` matched (-1, 4) and `37` matched (3, 7). 36 questions were affected.
+  - A comma is now removed only as a thousands separator.
+  - Between two numbers, a comma or a space separates them.
+- **The word-hyphen rule ate algebra**: `b-a` became `ba`. A hyphen between two single letters now stays; "x-ray" and "run-length" still fold.
+- **An iPhone's curly apostrophe** (’) was marked wrong. 61 questions were affected, 34 of them in French.
+- **`v-u/a` and `y-7/3` were wrong accept entries.** A new rule fails any accept list holding both `(a±b)/c` and its unbracketed form.
+
+### Practice, today's set, Revisit, the tests
+- **Show answer → type it → Check** was recorded as a correct first attempt. Revealing now spends the attempt.
+- **Today's set rebuilt itself on every load from live scores**, so "set done" never stuck. It now reads scores from before today (`{ beforeDay }`).
+- **The daily set and Revisit showed choices unshuffled.** The right answer was option A 56% of the time; it is 28% now.
+- **Revisit brought back open-ended misses auto-marked**, and it ignored the exam board. Both are fixed.
+- **The /today score** counted self-marked questions in its denominator. There were also two `id="answer"` elements on the page (now `useId`).
+- **Timed tests can be at most a quarter self-marked.** A PE test could previously be scored out of 2.
+- **Flashcard faces are now `aria-hidden`** when turned away.
+- **Headings now break inside a long word** instead of overflowing at 320px.
+- **The game no longer turns "roughly / about / give an example" numbers into buttons.**
+
+### Accounts and security
+- ⚠️ **Parallel guesses beat the rate limits**: 40 at once got 40 answers against a limit of 6.
+  - The target's attempt (email, clan, dev code) is now counted FIRST (`reserve()`), and a success clears it.
+  - A request is refused if the counter jumped more than two past what it read.
+  - IP counters stay record-after-failure, so a classroom is never locked out.
+  - The in-memory bump is now synchronous.
+- **A reset link could be used three times at once.** The PATCH is now conditional (`used_at=is.null`).
+- **The reset token is now made after the reply**, which closes a timing leak.
+- **Scheduling a deletion now bumps the session version**, which signs out every device.
+- **The clan-join limit is keyed on the canonical uuid** (`clanKey`).
+- **Type guards were added** on three actions that threw a 500.
+- **`unstable_rethrow`** is now in `getCurrentUser`.
+- ⚠️ **`PRIVACY_PURGE_FIX.sql` (Matthew to run once).** The nightly erase used to leave flashcards, clan memberships, reset tokens and quiz names behind. The new script hands clans on first, then deletes. It was tested on Postgres 16.
+
+### The game
+- **Long questions now shrink, then take a fourth line.** 596 used to be cut.
+- **Answer labels now shrink, then wrap, then take an ellipsis**, so they are never identical. 26 used to be.
+- **Unasked owed questions go back on the list** when a clip fills early.
+- **R charges the gun that is short.**
+- **Saves pauses every quiz on a phone.**
+- **A stomp can no longer repeat a question.**
+- **The grenade cost text is now read from `NADE_QUIZ_QS`.**
+- **A held Enter no longer skips the grade screen.**
+
+### Not fixed, noted for Matthew
+- Admin access is keyed on an unverified email. Move it to an `ADMIN_USER_ID` setting.
+- Live quiz room codes can be enumerated from the play page.
+- Live quiz players are told right or wrong before the reveal.
+- XP has no rate limit.
+- Registration says whether an email exists. This is a deliberate trade-off.
+
 ## Explain further, stage 2: "Why it works" for all of biology (2026-11-11)
 
 Matthew: *"how about you do explain further stage 2?"* The panel already

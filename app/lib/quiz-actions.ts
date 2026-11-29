@@ -117,6 +117,10 @@ export async function joinQuizAction(
   code: string,
   guestName: string,
 ): Promise<JoinQuizResult> {
+  // A Server Action can be called with anything; a number here threw a 500.
+  if (typeof code !== "string" || typeof guestName !== "string") {
+    return { ok: false, error: "Room codes are 6 digits — check what you typed." };
+  }
   const trimmedCode = code.trim();
   if (!/^\d{6}$/.test(trimmedCode)) {
     return { ok: false, error: "Room codes are 6 digits — check what you typed." };

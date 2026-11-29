@@ -538,11 +538,19 @@ export function purgeDateFor(deletedAt: string): Date {
   );
 }
 
+// ⚠️ Scheduling a deletion signs out EVERY device, not just this one (bug
+// check, 2026-11-12). It bumps the session version the way a password change
+// does; before, a second browser stayed logged in and kept using an account
+// the privacy page says is hidden "immediately". Logging back in during the
+// grace period still works — that is how a deletion is cancelled.
 async function setDeletedAt(userId: string, value: string | null): Promise<void> {
   if (USING_DATABASE) {
+    const current = value ? await findUserById(userId) : null;
     const res = await supabase(`users?id=eq.${encodeURIComponent(userId)}`, {
       method: "PATCH",
-      body: JSON.stringify({ deleted_at: value }),
+      body: JSON.stringify(
+        current ? { deleted_at: value, session_version: current.sessionVersion + 1 } : { deleted_at: value },
+      ),
     });
     if (!res.ok) {
       throw new Error(describeFailure("deletion flag", res.status, await res.text()));
@@ -554,6 +562,7 @@ async function setDeletedAt(userId: string, value: string | null): Promise<void>
   const user = users.find((u) => u.id === userId);
   if (!user) throw new Error("NO_SUCH_USER");
   user.deletedAt = value;
+  if (value) user.sessionVersion = (user.sessionVersion ?? 1) + 1;
   await writeUsers(users);
 }
 

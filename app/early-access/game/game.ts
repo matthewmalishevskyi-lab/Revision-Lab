@@ -76,7 +76,11 @@ type Zone = "head" | "torso" | "legs";
 /** A grenade that has been pulled but not thrown: the aim it was pulled with,
  *  held while the question is answered. See throwGrenade(). */
 type PendingNade = { c: number; s: number; up: number; vx: number; vy: number };
-type Quiz = { kind: "reload" | "stomp" | "nade" | "debrief" | "terminal"; qs: Question[]; index: number; time: number; per: number; picked: number | null; feedback: number; results: boolean[]; target: Alien | null; nade?: PendingNade; terminal?: Terminal };
+type Quiz = { kind: "reload" | "stomp" | "nade" | "debrief" | "terminal"; qs: Question[]; index: number; time: number; per: number; picked: number | null; feedback: number; results: boolean[]; target: Alien | null; nade?: PendingNade; terminal?: Terminal;
+  /** A reload charges THIS gun, chosen when R was pressed (not whatever is in your hand). */
+  gun?: "pistol" | "rifle";
+  /** Questions this reload took off the owed list — any left unasked go back. */
+  fromOwed?: Question[] };
 /** The Director, deck 10's boss. `shield` is how many seconds of world time
  *  his shield has left DOWN — 0 means it is up and nothing hurts him. */
 type Boss = { x: number; y: number; face: number; hp: number; room: string | null; awake: boolean; dead: boolean; shield: number; phase: number; cooldown: number; strafe: number; strafeT: number; hurt: number };
@@ -490,7 +494,11 @@ export class Game {
    *  mouse, so the run clock and every alien wait while you choose a slot. */
   pauseForMenu() {
     this.menuOpen = true;
-    if (this.mode === "play") { this.pausedFrom = "play"; this.mode = "paused"; }
+    // ⚠️ Every live mode, the same list as losing the mouse. Only "play" used
+    // to pause, and a phone never loses a mouse — so on a phone a reload kept
+    // its clock running under the menu, and a stomp timed out and threw you
+    // off while you chose a save slot. (Bug check, 2026-11-12.)
+    if (this.mode === "play" || this.mode === "reload" || this.mode === "stomp" || this.mode === "nade" || this.mode === "debrief") { this.pausedFrom = this.mode; this.mode = "paused"; }
     this.keys.clear(); this.stickTouch = null; this.lookTouch = null; this.heldButtons.clear();
     if (document.pointerLockElement === this.ov) document.exitPointerLock();
   }
@@ -721,6 +729,10 @@ export class Game {
     // ⚠️ Checked BEFORE the jump/stomp handler below, or SPACE would make you
     // jump while the panel is up rather than dismissing it.
     if (this.quiz && this.quiz.picked !== null && this.quiz.feedback > 0 && (k === " " || k === "enter")) { this.quiz.feedback = 0; return; }
+    // ⚠️ Not on a repeat and not in the first 0.9 s, as the touch screen
+    // already did: the Enter that answered the last question is still held,
+    // and its repeats skipped the grade before it could be read.
+    if ((this.mode === "dead" || this.mode === "complete") && k === "enter" && (e.repeat || this.screenLock > 0)) return;
     if (this.mode === "dead" && k === "enter") { this.loadLevel(this.levelIndex); this.mode = "play"; this.lock(); return; }
     if (this.mode === "complete" && k === "enter") {
       this.carry = { health: Math.max(this.p.health, 50), vest: this.p.vest, ammo: this.p.ammo, hasPistol: this.p.hasPistol, hasRifle: this.p.hasRifle, rifleAmmo: this.p.rifleAmmo, grenades: this.p.grenades, knife: KNIFE_USES };
@@ -1956,20 +1968,29 @@ export class Game {
     if (this.quiz) return;
     const r = this.reloadable();
     if (!r) { if (p.hasPistol || p.hasRifle) this.pickupMsg("Already full"); return; }
-    // R with the knife out means "get the gun you are charging ready"
-    if (p.weapon === "knife") p.weapon = r.which;
+    // R charges the gun that is short, so that is the gun you end up holding.
+    // ⚠️ It used to switch only from the knife: with a full blaster in hand
+    // and an empty rifle, R asked a question, a right answer charged the
+    // blaster (full, so nothing), and the reload closed with the rifle still
+    // empty. (Bug check, 2026-11-12.)
+    p.weapon = r.which;
     // ⚠️ owed questions first — but ONLY here. A grenade quiz ends on one wrong
     // answer, so serving it your known weak spots would quietly make grenades
     // harder the worse you are doing, which is the opposite of help.
-    const qs: Question[] = []; for (let i = 0; i < 3; i++) { const q = this.draw1("reload", qs, true); if (q) qs.push(q); }
+    const qs: Question[] = [], fromOwed: Question[] = [];
+    for (let i = 0; i < 3; i++) {
+      const before = this.owed.length;
+      const q = this.draw1("reload", qs, true);
+      if (q) { qs.push(q); if (this.owed.length < before) fromOwed.push(q); }
+    }
     if (!qs.length) { if (r.which === "rifle") p.rifleAmmo = RIFLE_MAG; else p.ammo = PISTOL_MAG; return; }
-    this.quiz = { kind: "reload", qs, index: 0, time: 10, per: 10, picked: null, feedback: 0, results: [], target: null };
+    this.quiz = { kind: "reload", qs, index: 0, time: 10, per: 10, picked: null, feedback: 0, results: [], target: null, gun: r.which, fromOwed };
     this.mode = "reload";
     this.hint("slowmo", `Thinking time — the deck runs at a third speed while a reload question is up. Your own clock doesn't.`);
   }
   private tryStomp() {
     const a = this.stompTarget(); if (!a || this.quiz) return;
-    const qs: Question[] = []; for (let i = 0; i < 3; i++) { const q = this.draw1("easy"); if (q) qs.push(q); }
+    const qs: Question[] = []; for (let i = 0; i < 3; i++) { const q = this.draw1("easy", qs); if (q) qs.push(q); }
     if (qs.length < 3) { this.kill(a); return; }
     this.quiz = { kind: "stomp", qs, index: 0, time: 5, per: 5, picked: null, feedback: 0, results: [], target: a };
     this.mode = "stomp"; this.beep(200, 600, 0.3, "square", 0.06);
@@ -2010,7 +2031,8 @@ export class Game {
     // a wrong answer charges nothing: get it right or use the knife
     if (q.kind === "reload" && right) {
       const p = this.p;
-      if (p.weapon === "rifle" && p.hasRifle) p.rifleAmmo = Math.min(RIFLE_MAG, p.rifleAmmo + RIFLE_PER_ANSWER);
+      const gun = q.gun ?? p.weapon;
+      if (gun === "rifle" && p.hasRifle) p.rifleAmmo = Math.min(RIFLE_MAG, p.rifleAmmo + RIFLE_PER_ANSWER);
       else if (p.hasPistol) p.ammo = Math.min(PISTOL_MAG, p.ammo + PISTOL_PER_ANSWER);
       else if (p.hasRifle) p.rifleAmmo = Math.min(RIFLE_MAG, p.rifleAmmo + RIFLE_PER_ANSWER);
     }
@@ -2061,7 +2083,14 @@ export class Game {
       // one go each, right or wrong — a debrief that re-queued its own misses
       // could never end, and the model answer has already been shown
       if (q.index === q.qs.length - 1) { this.quiz = null; this.completeLevel(); return; }
-    } else if (this.full(this.p.weapon) || q.index === q.qs.length - 1) { this.quiz = null; this.mode = "play"; return; }
+    } else if (this.full(q.gun ?? this.p.weapon) || q.index === q.qs.length - 1) {
+      // ⚠️ A clip that fills early leaves questions unasked. Any of them
+      // that were OWED — misses waiting for another go — go back on the
+      // list; they used to vanish, so "Before you go" never saw them.
+      const unasked = q.qs.slice(q.index + 1);
+      for (const o of [...(q.fromOwed ?? [])].reverse()) if (unasked.includes(o) && !this.owed.includes(o)) this.owed.unshift(o);
+      this.quiz = null; this.mode = "play"; return;
+    }
     q.index++; q.picked = null; q.time = q.per;
   }
 
@@ -2227,7 +2256,7 @@ export class Game {
       `R: answer questions to recharge your gun · E: use · JUMP${this.hasNades ? " · G: grenade" : ""}`,
       "Tap an answer to answer a question",
       ...(this.hasGun ? ["Two guns on this deck: ⇄ swaps between them. The blaster pays more per question, the rifle far more per second"] : []),
-      ...(this.hasNades ? ["A grenade costs THREE right answers: pull the pin and the whole deck freezes until you have answered them. One wrong and the pin goes back in"] : []),
+      ...(this.hasNades ? [`A grenade costs ${NADE_QUIZ_QS === 1 ? "ONE right answer" : `${NADE_QUIZ_QS} right answers`}: pull the pin and the whole deck freezes until you have answered ${NADE_QUIZ_QS === 1 ? "it" : "them"}. Get it wrong and the pin goes back in`] : []),
       ...(this.dim ? ["Most of the lights are out on this deck: stay in the dark and walk rather than run, and watch the SEEN bar under your sights"] : []),
       ...(this.boss ? ["The boss is shielded: nothing hurts him until you work a terminal (the E button) — three right answers drops it for eight seconds"] : []),
     ] : [
@@ -2235,7 +2264,7 @@ export class Game {
       `R: recharge your gun by answering questions · E: use${this.hasNades ? " · G: pull a grenade pin" : ""}`,
       `SPACE: jump, or jump on an alien from behind · 1 knife · 2 blaster${this.hasGun ? " · 3 rifle" : ""} · M sound · Esc pause`,
       ...(this.hasGun ? ["Where you hit matters: head hurts most, legs least — but a head shot alone will not drop one, you still have to land the second"] : []),
-      ...(this.hasNades ? ["A grenade costs THREE right answers: pull the pin and the whole deck freezes until you have answered them. One wrong and the pin goes back in"] : []),
+      ...(this.hasNades ? [`A grenade costs ${NADE_QUIZ_QS === 1 ? "ONE right answer" : `${NADE_QUIZ_QS} right answers`}: pull the pin and the whole deck freezes until you have answered ${NADE_QUIZ_QS === 1 ? "it" : "them"}. Get it wrong and the pin goes back in`] : []),
       ...(this.dim ? ["Most of the lights are out on this deck: stay in the dark and walk rather than run, and watch the SEEN bar under your sights"] : []),
       ...(this.boss ? ["The boss is shielded: nothing hurts him until you work a terminal (E) — three right answers drops it for eight seconds"] : []),
     ], this.touchDevice ? "Tap to start" : "Click to start");
