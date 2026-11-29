@@ -53,14 +53,44 @@
 // "01011100", because a missing leading zero on an 8-bit answer genuinely IS
 // wrong and examiners mark it as such. Forgiving about typing, strict about the
 // answer.
+//
+// ─────────────────────────────────────────────────────────────────────────────
+// ⚠️ THREE MORE OF THE SAME FAMILY (2026-11-12, found by a bug check that ran
+// this function on real accept lists rather than reading it)
+//
+//   1. EVERY comma was deleted, so a coordinate collapsed into one number:
+//      "(-1, 4)" became "(-14)", and a student typing -14 for the point
+//      (-1, 4) was marked CORRECT. 36 typed questions. A comma is now removed
+//      only as a THOUSANDS separator (a digit, a comma, exactly three digits);
+//      anywhere else between two numbers, a comma or a space is the separator
+//      it looks like, so "(3, 7)", "3,7" and "3 7" all mean the same pair and
+//      "37" does not.
+//   2. The word-hyphen rule also ate an ALGEBRA minus: "b-a" became "ba", so
+//      the vector b − a accepted "ba". A hyphen now goes only when at least
+//      one side is a whole word — "run-length", "x-ray", "e-safety" — never
+//      between two single letters, which is algebra.
+//   3. An iPhone types ’ for an apostrophe, and the accept lists hold '. So
+//      "je n’aime pas" was marked WRONG — 61 questions, 34 in French. Curly
+//      quotes are straightened first.
 export function normalise(text: string): string {
   return text
     .toLowerCase()
+    // Curly quotes are what a phone types; the accept lists hold straight ones.
+    .replace(/[‘’ʼ]/g, "'")
+    .replace(/[“”]/g, '"')
     // Unify the various dash characters people and word processors produce.
     .replace(/[–—−]/g, "-")
-    // Drop hyphens only where a letter sits on each side.
+    // Drop a word hyphen, but never one between two single letters (b-a).
+    .replace(/(?<![a-z])([a-z])-(?=[a-z](?![a-z]))/g, "$1\u0000")
     .replace(/(?<=[a-z])-(?=[a-z])/g, "")
-    .replace(/[\s,]/g, "")
+    .replace(/\u0000/g, "-")
+    // Between two numbers, a comma or a space separates them: (3, 7) is 3,7.
+    .replace(/(?<=\d)\s*[,\s]\s*(?=[-+]?\d)/g, ",")
+    // ...unless it is a thousands separator: 1,000 and 1 000 are 1000.
+    .replace(/(?<=\d),(?=\d{3}(?!\d))/g, "")
+    .replace(/\s/g, "")
+    // Any other comma is punctuation: "red, green" is "red green".
+    .replace(/(?<![\d)]),|,(?![-+(\d])/g, "")
     // A currency symbol in front of a number decorates it; £50 is 50.
     .replace(/^[£$€]/, "")
     // Trailing degree signs, percent signs and sentence punctuation, in any

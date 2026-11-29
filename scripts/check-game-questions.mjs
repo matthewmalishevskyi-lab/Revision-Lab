@@ -30,7 +30,7 @@ try {
   execFileSync(process.execPath, [
     "node_modules/typescript/bin/tsc",
     "app/lib/subjects.ts", "app/lib/content/index.ts", "app/lib/marks.ts",
-    "app/lib/difficulty.ts", "app/lib/shuffle.ts", "app/lib/normalise.ts", "app/lib/game-questions.ts",
+    "app/lib/difficulty.ts", "app/lib/shuffle.ts", "app/lib/normalise.ts", "app/lib/game-questions.ts", "app/lib/openEnded.ts",
     "app/lib/weightedShuffle.ts", "app/lib/gameSave.ts",
     "--outDir", out, "--module", "commonjs", "--target", "es2020",
     "--moduleResolution", "node", "--skipLibCheck",
@@ -38,6 +38,7 @@ try {
 
   const { buildGameQuestions, playableTopics, countGameQuestions } = require_(join(out, "game-questions.js"));
   const { normalise } = require_(join(out, "normalise.js"));
+  const { isOpenEnded } = require_(join(out, "openEnded.js"));
   const { SUBJECTS } = require_(join(out, "subjects.js"));
   const { TOPIC_CONTENT } = require_(join(out, "content", "index.js"));
 
@@ -56,6 +57,14 @@ try {
           if (!source) continue; // topped up from elsewhere in the subject
           const accepted = (source.accept ?? []).map(normalise);
           if (source.choices?.length >= 2) ready += 1; else built += 1;
+          // ⚠️ 2026-11-12: a number built into buttons must have ONE right
+          // value. "Give an example of erroneous data" made four valid
+          // answers into buttons; "roughly how many" put 500 beside 501.
+          if (!(source.choices?.length >= 2)) {
+            expect(!isOpenEnded(source), `${key}: an open-ended question was turned into buttons: "${q.question.slice(0, 50)}"`);
+            expect(!/\b(roughly|about|approximately|around|estimate|nearly|almost|example)\b/i.test(source.question),
+              `${key}: an estimate was turned into buttons, so a number one away counts as wrong: "${q.question.slice(0, 50)}"`);
+          }
           expect(q.choices.length >= 2 && q.choices.length <= 4, `${key}: ${q.choices.length} buttons on "${q.question.slice(0, 40)}"`);
           expect(q.correct >= 0 && q.correct < q.choices.length, `${key}: no correct button on "${q.question.slice(0, 40)}"`);
           expect(accepted.includes(normalise(q.choices[q.correct])), `${key}: the "correct" button is not an accepted answer: ${q.choices[q.correct]}`);

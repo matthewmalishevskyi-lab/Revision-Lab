@@ -553,9 +553,16 @@ export function Practice({
                         {!state.revealed && (
                           <button
                             type="button"
-                            onClick={() =>
-                              update(index, { revealed: true, status: "selfMarked" })
-                            }
+                            onClick={() => {
+                              // ⚠️ Revealing spends the first attempt. Without
+                              // this, Show answer → type it in → Check was
+                              // recorded as a CORRECT first attempt, in the
+                              // statistics and in mastery. The Check still
+                              // works on screen afterwards; it just isn't
+                              // measured — the same rule as a second try.
+                              if (autoMarked) setRecorded((previous) => new Set(previous).add(index));
+                              update(index, { revealed: true, status: "selfMarked", ...(autoMarked ? { recorded: true } : {}) });
+                            }}
                             className={
                               autoMarked
                                 ? "min-h-11 rounded-lg border border-black/10 px-3.5 py-2 text-sm font-medium transition hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10"

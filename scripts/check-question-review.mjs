@@ -176,6 +176,35 @@ try {
     expect(buildRevisitSet([], "2026-09-21").questions.length === 0, "an empty due list produced questions");
     const ghost = buildRevisitSet([{ subjectSlug: subject, topicSlug: topic, question: "gone", box: 1, dueAt: 0 }], "d");
     expect(ghost.questions.length === 0, "a question missing from the content was turned into a revisit question");
+
+    // ⚠️ Bug check 2026-11-12, three named cases.
+    // 1. An open-ended miss (recorded before such questions lost their Check)
+    //    must not come back auto-marked — "teacher" was called wrong again.
+    const ustedHit = Object.entries(TOPIC_CONTENT).flatMap(([k, c]) => (c.practice ?? []).map((p) => ({ k, p }))).find(({ p }) => /usted instead of t/i.test(p.question));
+    expect(ustedHit, "the founding open-ended question (usted instead of tú) has gone missing — pick another case");
+    if (ustedHit) {
+      const [sub, top] = ustedHit.k.split("/");
+      const open = buildRevisitSet([{ subjectSlug: sub, topicSlug: top, question: ustedHit.p.question, box: 1, dueAt: 0 }], "d");
+      expect(open.questions.length === 0, "an open-ended question came back in Revisit your mistakes, auto-marked");
+    }
+    // 2. A topic off the student's exam board stays off the revisit list too.
+    const offBoard = buildRevisitSet(many, "d", new Set(), new Set([`${subject}/${topic}`]));
+    expect(offBoard.questions.length === 0, "a mistake from a topic hidden by the student's exam board came back");
+    // 3. Choices are shuffled, seeded, the way Practice shows them — not in
+    //    content order, where the right answer is option A 39% of the time.
+    const mcq = Object.entries(TOPIC_CONTENT).flatMap(([k, c]) => (c.practice ?? []).filter((p) => p.choices?.length === 4 && p.accept).map((p) => ({ k, p }))).slice(0, 400);
+    let moved = 0, same = true;
+    for (const { k, p } of mcq) {
+      const [sub, top] = k.split("/");
+      const a = buildRevisitSet([{ subjectSlug: sub, topicSlug: top, question: p.question, box: 1, dueAt: 0 }], "d").questions[0];
+      const b = buildRevisitSet([{ subjectSlug: sub, topicSlug: top, question: p.question, box: 1, dueAt: 0 }], "d").questions[0];
+      if (!a) continue;
+      if (a.choices.join("|") !== p.choices.join("|")) moved++;
+      if (a.choices.join("|") !== b.choices.join("|")) same = false;
+      expect([...a.choices].sort().join("|") === [...p.choices].sort().join("|"), `shuffling lost or changed a choice on "${p.question.slice(0, 40)}"`);
+    }
+    expect(moved > mcq.length / 2, `only ${moved} of ${mcq.length} revisit questions had their choices shuffled`);
+    expect(same, "the revisit shuffle is not seeded — the server and the browser would disagree");
   }
 
   // ── Wiring ────────────────────────────────────────────────────────────────

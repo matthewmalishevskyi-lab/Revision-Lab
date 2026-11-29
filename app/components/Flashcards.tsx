@@ -185,6 +185,9 @@ export function Flashcards({
             // backfaceVisibility hidden means each face disappears when it
             // rotates away from you. Without it both sides show at once and
             // you get a mirrored mess halfway through the flip.
+            // The hidden face is hidden from screen readers too, or the
+            // definition is read out before the card is turned over.
+            aria-hidden={flipped}
             style={{ backfaceVisibility: "hidden" }}
           >
             <p className="text-xs font-semibold uppercase tracking-wider opacity-40">
@@ -197,6 +200,7 @@ export function Flashcards({
           {/* Back — the definition, pre-rotated so it lands the right way up */}
           <div
             className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-blue-500/20 bg-blue-50 p-6 text-center shadow-sm dark:border-white/10 dark:bg-blue-500/10"
+            aria-hidden={!flipped}
             style={{
               backfaceVisibility: "hidden",
               transform: "rotateY(180deg)",

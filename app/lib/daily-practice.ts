@@ -351,7 +351,9 @@ export function buildDailySet(input: {
           question: q.question,
           answer: q.answer,
           accept: q.accept,
-          choices: q.choices,
+          // ⚠️ Shuffled, seeded on the question as Practice does. Unshuffled,
+          // the right answer was option A in 56% of daily questions.
+          choices: q.choices && shuffleWithSeed(q.choices, seedFromText(q.question)),
           higherOnly: q.higherOnly,
           marks: marksFor(focus.subjectSlug, q),
           difficulty: level,

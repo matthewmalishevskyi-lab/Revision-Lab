@@ -102,15 +102,22 @@ export function pickToMarkBudget<T extends { accept?: string[]; question: string
   subjectSlug: string,
   budget: number,
   maxQuestions = 50,
+  // ⚠️ At most this share of the marks may be questions the site cannot
+  // mark (no accept list). Without a cap a PE test averaged 7.9 of its 20
+  // marks self-marked, and one in the worst case was scored out of 2.
+  // Defaults to no cap, so callers opt in. (Bug check, 2026-11-12.)
+  maxSelfMarkedShare = 1,
 ): T[] {
   const picked: T[] = [];
-  let used = 0;
+  let used = 0, selfUsed = 0;
   for (const q of shuffled) {
     if (picked.length >= maxQuestions || used >= budget) break;
     const m = marksFor(subjectSlug, q);
     if (used + m > budget) continue;
+    if (!q.accept && selfUsed + m > budget * maxSelfMarkedShare) continue;
     picked.push(q);
     used += m;
+    if (!q.accept) selfUsed += m;
   }
   return picked;
 }

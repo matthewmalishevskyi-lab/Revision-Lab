@@ -135,9 +135,18 @@ try {
   function normalise(text) {
     return String(text)
       .toLowerCase()
+      .replace(/[‘’ʼ]/g, "'")
+      .replace(/[“”]/g, '"')
       .replace(/[–—−]/g, "-")
+      // a hyphen between two single letters is algebra (b-a), not a word hyphen
+      .replace(/(?<![a-z])([a-z])-([a-z])(?![a-z])/g, "$1\u0001$2")
       .replace(/(?<=[a-z])-(?=[a-z])/g, "")
-      .replace(/[\s,]/g, "")
+      .replace(/\u0001/g, "-")
+      // numbers separated by a comma or a space stay separate; thousands don't
+      .replace(/(\d)[\s,]+(?=[-+]?\d)/g, "$1,")
+      .replace(/(?<=\d),(?=\d{3}(?!\d))/g, "")
+      .replace(/\s/g, "")
+      .replace(/,(?![-+(\d])|(?<![\d)]),/g, "")
       .replace(/^[£$€]/, "")
       .replace(/[°%.!?]+$/, "");
   }
@@ -187,6 +196,17 @@ try {
   expect(normalise("45%") !== normalise("0.45"), "stripping % must not turn a percentage into a decimal");
   expect(normalise("1011100") !== normalise("01011100"), "a missing leading zero is a wrong answer, not a typo");
 
+  // ⚠️ 2026-11-12: three more from the same family, each a real question.
+  expect(!realMark("-14", ["(-1,4)", "-1,4"]), "REGRESSION: a coordinate's comma is being deleted, so -14 matches (-1, 4)");
+  expect(!realMark("37", ["(3, 7)"]), "REGRESSION: the pair (3, 7) accepts 37");
+  expect(realMark("(3 , 7)", ["(3,7)"]) && realMark("3 7", ["3,7"]), "a pair typed with spaces or a comma must still match");
+  expect(realMark("1,000", ["1000"]) && realMark("1 000", ["1000"]) && realMark("1,000,000", ["1000000"]), "thousands separators must still be ignored");
+  expect(!realMark("ba", ["b-a"]), "REGRESSION: an algebra minus between two letters is being stripped (b-a matched ba)");
+  expect(!realMark("2xy", ["2x-y"]), "REGRESSION: 2x-y matched 2xy");
+  expect(realMark("x ray", ["x-ray"]) && realMark("e safety", ["e-safety"]), "a word hyphen must still be optional");
+  expect(realMark("je n’aime pas", ["je n'aime pas"]), "REGRESSION: a phone's curly apostrophe is being marked wrong");
+  expect(realMark("red green blue", ["red, green, blue"]), "a comma between words is still only punctuation");
+
   // ── The accent rules ───────────────────────────────────────────────────────
   // ⚠️ Matthew's own report, kept here as the literal case: he typed "Tengo
   // dieciseis anos" — the right answer, on the keyboard he owns — and was
@@ -220,6 +240,8 @@ try {
     ["Tengo dieciseis anos", ["tengo dieciséis años"]], ["schon", ["schön"]],
     ["-3", ["3"]], ["230°", ["230"]], ["45%", ["0.45"]], ["run length encoding", ["run-length encoding"]],
     ["01011100", ["1011100"]], ["francais", ["français"]],
+    ["-14", ["(-1,4)"]], ["(3, 7)", ["(3,7)"]], ["1 000", ["1000"]], ["1,000,000", ["1000000"]], ["ba", ["b-a"]],
+    ["2x-y", ["2xy"]], ["x-ray", ["x ray"]], ["je n’aime", ["je n'aime"]], ["red, green", ["red green"]], ["v-u/a", ["vu/a"]],
   ]) {
     expect(marks(typed, accept) === realMark(typed, accept),
       `the checker and app/lib/normalise.ts disagree about "${typed}" vs ${JSON.stringify(accept)}`);
@@ -383,6 +405,20 @@ try {
           const pqNorm = c.practice.map((p) => normalise(p.question));
           expect(new Set(pqNorm).size === pqNorm.length,
             at("two practice questions differ only by punctuation or capitals, so the student is asked the same thing twice"));
+
+          // ⚠️ 2026-11-12: "(v-u)/a" sat beside "v-u/a" in one accept list.
+          // Brackets change what an expression MEANS — v − u/a is not
+          // (v − u)/a — so an entry that is another entry with its brackets
+          // dropped, around a + or − before a division or a power, accepts a
+          // wrong answer.
+          for (const p of c.practice) {
+            const acc = (p.accept ?? []).map((a) => normalise(a));
+            for (const a of acc) {
+              if (!/\([^()]*[-+][^()]*\)[/^]/.test(a)) continue;
+              const bare = a.replace(/[()]/g, "");
+              expect(!acc.includes(bare), at(`accept list holds both "${a}" and "${bare}", which mean different things: "${p.question.slice(0, 50)}"`));
+            }
+          }
 
           for (const p of c.practice) {
             // An answer panel should teach, not just confirm. "A noun." tells a

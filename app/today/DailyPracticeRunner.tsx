@@ -11,7 +11,7 @@
 // set and wrong on the topic page for the identical answer, which is worse
 // than either rule being wrong on its own.
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import Link from "next/link";
 import { markAnswer, normalise } from "../lib/normalise";
 import { HigherBadge } from "../components/HigherBadge";
@@ -38,6 +38,10 @@ export function DailyPracticeRunner({
   variant?: "daily" | "revisit";
 }) {
   const [at, setAt] = useState(0);
+  // /today shows two runners when there are mistakes to revisit, so the
+  // answer box's id must be unique to this one or each label points at the
+  // other's box.
+  const answerId = useId();
   const [typed, setTyped] = useState("");
   const [states, setStates] = useState<State[]>(() => set.questions.map(() => "unanswered"));
   /** Which questions have already been sent to the database. See settle(). */
@@ -232,9 +236,9 @@ export function DailyPracticeRunner({
           </ul>
         ) : q.accept && !q.selfMarked ? (
           <div className="mt-5 flex flex-wrap gap-2">
-            <label className="sr-only" htmlFor="answer">Your answer</label>
+            <label className="sr-only" htmlFor={answerId}>Your answer</label>
             <AnswerBox
-              id="answer"
+              id={answerId}
               value={shownInput}
               onChange={setTyped}
               onSubmit={check}
@@ -321,7 +325,10 @@ export function DailyPracticeRunner({
             {variant === "revisit" ? "Mistakes revisited" : <>That is today&apos;s set done</>}
           </h2>
           <p className="mt-2 tabular-nums opacity-70">
-            {right} of {set.questions.length} right.
+            {/* Out of the questions the site can mark: a self-marked one can
+                never be "correct", so counting it made a perfect run 9 of 10. */}
+            {right} of {set.questions.filter((x) => x.accept && !x.selfMarked).length} right
+            {set.questions.some((x) => !x.accept || x.selfMarked) ? " (the rest you marked yourself)" : ""}.
           </p>
           {/* ⚠️ No grade, no prediction, no "you are on track for a 6".
               Matthew's own rule: we are not qualified to mark extended answers,

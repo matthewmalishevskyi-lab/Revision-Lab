@@ -1055,8 +1055,14 @@ export type TopicAccuracy = {
 // topic anywhere on the site" rather than only "weakest topic in a subject
 // you've already finished", which is all chooseNextUp/weakestTopic above
 // ever needed.
-export async function getTopicAccuracies(userId: string): Promise<TopicAccuracy[]> {
-  const rows = await readActivity(userId);
+export async function getTopicAccuracies(
+  userId: string,
+  // Only count answers from before this UK day (YYYY-MM-DD). Today's practice
+  // passes today, so the set it builds this morning is the set it shows
+  // tonight — answering it must not reshuffle it. See daily-practice-server.ts.
+  { beforeDay }: { beforeDay?: string } = {},
+): Promise<TopicAccuracy[]> {
+  const rows = (await readActivity(userId)).filter((r) => !beforeDay || dayKey(new Date(r.created_at)) < beforeDay);
 
   const bySubjectTopic = new Map<
     string,
@@ -1095,8 +1101,11 @@ export async function getTopicAccuracies(userId: string): Promise<TopicAccuracy[
 // nextTopic; re-derived here rather than threaded through Progress's return
 // shape, because the queue needs it flattened across every subject at once,
 // not nested one level down inside each SubjectProgress.
-export async function getTouchedTopics(userId: string): Promise<Set<string>> {
-  const rows = await readActivity(userId);
+export async function getTouchedTopics(
+  userId: string,
+  { beforeDay }: { beforeDay?: string } = {},
+): Promise<Set<string>> {
+  const rows = (await readActivity(userId)).filter((r) => !beforeDay || dayKey(new Date(r.created_at)) < beforeDay);
   return new Set(rows.map((r) => `${r.subject}/${r.topic}`));
 }
 

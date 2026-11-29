@@ -95,7 +95,7 @@ export default async function ExamPage({ params, searchParams }: Props) {
     );
     // Only topics on the student's exam board — see lib/examBoards.ts.
     const pool = collectQuestionPool(subject.slug, yearsToInclude, await viewerHiddenTopics());
-    questions = pickToMarkBudget(shuffle(pool), subject.slug, MARK_BUDGET);
+    questions = pickToMarkBudget(shuffle(pool), subject.slug, MARK_BUDGET, undefined, 0.25);
   }
 
   return (

@@ -11,6 +11,7 @@
 //    So: invent students across the whole range, run the real algorithm, and
 //    assert the things that must be true for ALL of them.
 
+import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -252,6 +253,54 @@ try {
         "a brand-new student's set contains an optional subject, or is empty");
     }
     console.log(`History gate: checked at ${OPTIONAL_SUBJECT_THRESHOLD} (locked) and ${OPTIONAL_SUBJECT_THRESHOLD + 1} (unlocked), and over 500 students who never took it.`);
+  }
+
+  // ── Bug check, 2026-11-12 ────────────────────────────────────────────────
+  // 1. Today's choices are shuffled, as Practice's are. In content order the
+  //    right answer is option A 39% of the time; unshuffled, the daily set
+  //    measured 56%.
+  {
+    let mc = 0, first = 0;
+    for (let n = 0; n < 300; n++) {
+      const set = buildDailySet({ userId: `shuffle-${n}`, scores: [], touched: new Set(), date: "2026-11-12" });
+      for (const q of set.questions) {
+        if (!q.choices || !q.accept) continue;
+        mc++;
+        if (q.accept.some((a) => a.trim().toLowerCase() === String(q.choices[0]).trim().toLowerCase())) first++;
+      }
+    }
+    expect(mc > 50, `only ${mc} multiple-choice questions in 300 daily sets — the shuffle check has nothing to check`);
+    expect(first / mc < 0.4, `the right answer is option A in ${Math.round((100 * first) / mc)}% of daily questions — are the choices being shuffled?`);
+    console.log(`Daily choices: the right answer is first in ${Math.round((100 * first) / mc)}% of ${mc}.`);
+  }
+  // 2. A timed test may be at most a quarter self-marked when asked to be.
+  //    A PE test averaged 7.9 of its 20 marks unmarkable, and could be scored
+  //    out of 2.
+  {
+    // Its own compile: examPool imports a type from a component, which pulls
+    // the React graph into a type-check this suite does not need.
+    const out2 = join(out, "exam");
+    execFileSync(process.execPath, [
+      "node_modules/typescript/bin/tsc", "app/lib/examPool.ts", "--outDir", out2, "--rootDir", "app",
+      "--module", "commonjs", "--target", "es2020", "--moduleResolution", "node", "--skipLibCheck",
+      "--jsx", "preserve", "--noCheck", "--esModuleInterop",
+    ], { stdio: "inherit" });
+    const { collectQuestionPool, pickToMarkBudget } = require_(join(out2, "lib", "examPool.js"));
+    const { getSubject } = require_(join(out2, "lib", "subjects.js"));
+    const { marksFor } = require_(join(out2, "lib", "marks.js"));
+    const { shuffle } = require_(join(out2, "lib", "shuffle.js"));
+    for (const slug of ["physical-education", "business", "english"]) {
+      const pool = collectQuestionPool(slug, getSubject(slug).years);
+      let worst = 0;
+      for (let n = 0; n < 200; n++) {
+        const qs = pickToMarkBudget(shuffle(pool), slug, 20, undefined, 0.25);
+        const selfMarks = qs.filter((q) => !q.accept).reduce((t, q) => t + marksFor(slug, q), 0);
+        worst = Math.max(worst, selfMarks);
+      }
+      expect(worst <= 5, `${slug}: a 20-mark test had ${worst} self-marked marks (at most 5 allowed)`);
+    }
+    const exam = readFileSync("app/subjects/[subject]/exam/page.tsx", "utf8");
+    expect(/pickToMarkBudget\(.*,\s*0\.25\)/.test(exam), "the timed test no longer caps its self-marked share");
   }
 
   if (failures > 0) {

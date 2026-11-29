@@ -20,9 +20,14 @@ export function todayKey(now: Date = new Date()): string {
 export async function getDailySet(userId: string): Promise<DailySet> {
   // Both readers already exist and both are cheap: they fold the same
   // `activity` rows the progress page reads, and Supabase is asked once.
+  // ⚠️ Scores as they stood BEFORE today. Built from live scores, the set
+  // rebuilt itself on every load: get today's five number questions right,
+  // reload, and the focus moved to another topic and half the questions
+  // changed — the "set done" screen could never stick. (Bug check 2026-11-12.)
+  const date = todayKey();
   const [accuracies, touched, hidden] = await Promise.all([
-    getTopicAccuracies(userId),
-    getTouchedTopics(userId),
+    getTopicAccuracies(userId, { beforeDay: date }),
+    getTouchedTopics(userId, { beforeDay: date }),
     getHiddenTopics(userId),
   ]);
 
@@ -36,7 +41,7 @@ export async function getDailySet(userId: string): Promise<DailySet> {
     })),
     touched,
     hidden,
-    date: todayKey(),
+    date,
   });
 }
 
@@ -45,6 +50,6 @@ export async function getDailySet(userId: string): Promise<DailySet> {
  * nothing is due, or on any failure — the section then simply does not appear.
  */
 export async function getRevisitSet(userId: string, today: DailySet): Promise<DailySet> {
-  const due = await getDueQuestions(userId);
-  return buildRevisitSet(due, today.date, new Set(today.questions.map((q) => q.question)));
+  const [due, hidden] = await Promise.all([getDueQuestions(userId), getHiddenTopics(userId)]);
+  return buildRevisitSet(due, today.date, new Set(today.questions.map((q) => q.question)), hidden ?? new Set());
 }

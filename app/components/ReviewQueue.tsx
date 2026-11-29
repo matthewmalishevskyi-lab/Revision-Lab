@@ -103,6 +103,9 @@ export function ReviewQueue({ cards }: { cards: QueueCard[] }) {
         >
           <div
             className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-black/5 bg-white p-6 text-center shadow-sm dark:border-white/10 dark:bg-white/10"
+            // The hidden face is hidden from screen readers too, or the
+            // definition is read out before the card is turned over.
+            aria-hidden={flipped}
             style={{ backfaceVisibility: "hidden" }}
           >
             <p
@@ -117,6 +120,7 @@ export function ReviewQueue({ cards }: { cards: QueueCard[] }) {
 
           <div
             className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-blue-500/20 bg-blue-50 p-6 text-center shadow-sm dark:border-white/10 dark:bg-blue-500/10"
+            aria-hidden={!flipped}
             style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
           >
             <p className="text-xs font-semibold uppercase tracking-wider opacity-40">

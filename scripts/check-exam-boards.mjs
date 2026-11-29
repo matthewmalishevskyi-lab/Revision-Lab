@@ -149,7 +149,12 @@ try {
   }
   const pool = code("app/lib/examPool.ts");
   expect(/if \(hidden\.has\(`\$\{subjectSlug\}\/\$\{topic\.slug\}`\)\) return \[\];/.test(pool), "collectQuestionPool ignores `hidden`");
-  expect(/hidden,\s*date: todayKey\(\)/.test(code("app/lib/daily-practice-server.ts")), "today's practice is built without the student's boards");
+  {
+    const daily = code("app/lib/daily-practice-server.ts");
+    expect(/getHiddenTopics\(userId\)/.test(daily) && /\bhidden,\s*date\b/.test(daily), "today's practice is built without the student's boards");
+    // 2026-11-12: the revisit list ignored the boards too.
+    expect(/buildRevisitSet\(due, today\.date,.*\bhidden\b/.test(daily), "Revisit your mistakes is built without the student's boards");
+  }
   expect(/!hidden\.has\(`\$\{t\.subjectSlug\}\/\$\{t\.topicSlug\}`\)/.test(code("app/lib/daily-practice.ts")), "buildDailySet ignores `hidden`");
   const queue = code("app/lib/revision-queue.ts");
   expect((queue.match(/hidden\.has\(/g) ?? []).length >= 2, "the revision queue can still suggest a topic off the student's board");

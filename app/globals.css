@@ -75,6 +75,16 @@ html {
   }
 }
 
+/* ⚠️ A long word in a big heading pushed the whole page sideways on a 320px
+   phone: "electromagnetism" and "Commercialisation" at text-4xl are wider
+   than the screen, and a clan name is whatever its leader typed. Headings
+   may break inside a word rather than overflow (bug check, 2026-11-12). */
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+}
+
 body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;

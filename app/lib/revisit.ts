@@ -9,6 +9,8 @@
 import { getTopicContent } from "./content";
 import { difficultyOf } from "./difficulty";
 import { marksFor } from "./marks";
+import { isOpenEnded } from "./openEnded";
+import { seedFromText, shuffleWithSeed } from "./shuffle";
 import { SUBJECTS } from "./subjects";
 import type { DailyQuestion, DailySet } from "./daily-practice";
 import type { DueQuestion } from "./question-review";
@@ -31,12 +33,16 @@ export function buildRevisitSet(
   // exactly as answering it here would, so showing it twice on one page is
   // just asking the same question twice.
   alreadyToday: Set<string> = new Set(),
+  // Topics off the student's exam board ("subject/topic"). The daily set
+  // already leaves them out; a revisit from one used to slip through.
+  hidden: ReadonlySet<string> = new Set(),
 ): DailySet {
   const questions: DailyQuestion[] = [];
 
   for (const d of due) {
     if (questions.length >= MAX_REVISIT) break;
     if (alreadyToday.has(d.question)) continue;
+    if (hidden.has(`${d.subjectSlug}/${d.topicSlug}`)) continue;
 
     const subject = SUBJECTS.find((s) => s.slug === d.subjectSlug);
     const topic = subject?.years.flatMap((y) => y.topics).find((t) => t.slug === d.topicSlug);
@@ -44,6 +50,12 @@ export function buildRevisitSet(
     // Only auto-marked questions can ever be WRONG — a self-marked one is
     // never recorded — but the content may have changed since, so check.
     if (!subject || !topic || !q || !q.accept) continue;
+    // ⚠️ An open-ended question lost its Check button in October (one of
+    // many right answers, so no list can mark it), but misses recorded
+    // before that still come back — auto-marked, so "teacher" was called
+    // wrong again and the question could never leave. Self-marked questions
+    // are never recorded, so the honest thing is not to bring it back.
+    if (isOpenEnded(q)) continue;
 
     questions.push({
       subjectSlug: subject.slug,
@@ -54,7 +66,9 @@ export function buildRevisitSet(
       question: q.question,
       answer: q.answer,
       accept: q.accept,
-      choices: q.choices,
+      // Shuffled, seeded on the question, as Practice does: in the content
+      // the right answer is option A 39% of the time.
+      choices: q.choices && shuffleWithSeed(q.choices, seedFromText(q.question)),
       higherOnly: q.higherOnly,
       marks: marksFor(subject.slug, q),
       difficulty: difficultyOf(subject.slug, q),

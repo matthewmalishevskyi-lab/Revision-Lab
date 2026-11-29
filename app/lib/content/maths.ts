@@ -7968,7 +7968,7 @@ export const MATHS: Record<string, TopicContent> = {
       { question: "On a number line, does an OPEN circle mean the value is included? Answer yes or no.",
         accept: ["no"], answer: "No. An open circle means excluded (< or >); a filled circle means included (≤ or ≥)." },
       { question: "Make x the subject of y = 3x + 7. What do you get for x?",
-        accept: ["(y-7)/3", "(y - 7)/3", "y-7/3"], answer: "x = (y − 7)/3. Subtract 7 from both sides, then divide everything by 3." },
+        accept: ["(y-7)/3", "(y - 7)/3"], answer: "x = (y − 7)/3. Subtract 7 from both sides, then divide everything by 3." },
       { question: "Solve 6x = 2x + 20", accept: ["5", "x=5", "x = 5"], answer: "x = 5. Subtract 2x to get 4x = 20." },
       { question: "Two lines cross at the point (3, 7). What is the solution to the simultaneous equations they represent?",
         accept: ["3,7", "(3,7)", "x=3 y=7", "x = 3, y = 7", "3 7"],
@@ -8086,7 +8086,6 @@ export const MATHS: Record<string, TopicContent> = {
         accept: [
           "(v-u)/a",
           "(v - u)/a",
-          "v-u/a",
         ],
         answer: "t = (v − u)/a. Subtracting u from both sides gives v − u = at, and dividing by a gives t = (v − u)/a.",
       },

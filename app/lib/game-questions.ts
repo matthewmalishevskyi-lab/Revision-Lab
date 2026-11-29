@@ -27,6 +27,7 @@
 import { getTopicContent } from "./content";
 import { difficultyOf } from "./difficulty";
 import { normalise } from "./normalise";
+import { isOpenEnded } from "./openEnded";
 import { shuffle } from "./shuffle";
 import { smoothedAccuracy } from "./daily-practice";
 import { getSubject } from "./subjects";
@@ -148,6 +149,9 @@ function sameShape(value: number, like: string): string {
  * makes — out by a place, off by one, halved, doubled, the sign dropped — and
  * never a value the question would accept.
  */
+/** A stem asking for an estimate, where a number one away is not wrong. */
+const APPROXIMATE = /\b(roughly|about|approximately|approximate|around|estimate|estimated|nearly|almost|example)\b/i;
+
 function numericChoices(rightText: string, accepted: string[]): string[] | null {
   const n = Number(rightText);
   if (!Number.isFinite(n)) return null;
@@ -193,6 +197,12 @@ function topicQuestions(subjectSlug: string, slug: string, title: string): Raw[]
       continue;
     }
     // written answer: only numbers can be turned into buttons safely
+    // ⚠️ ...and only when there is ONE right number. "Give an example of
+    // erroneous data for an age field" built -2, -5, -4 and -10 as buttons —
+    // all four valid answers, one of them "right". And "roughly how many"
+    // built 500 and 501 side by side. Neither is a question with one answer,
+    // and a miss goes into Revisit your mistakes. (Bug check, 2026-11-12.)
+    if (isOpenEnded(q) || APPROXIMATE.test(q.question)) continue;
     const rightText = accepted.find((a) => Number.isFinite(Number(a)));
     if (!rightText) continue;
     const wrong = numericChoices(rightText, accepted);
