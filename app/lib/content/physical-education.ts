@@ -69,8 +69,9 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
       {
         heading: "Lung volumes and the spirometer trace",
         points: [
-          "Tidal volume is the volume of air breathed in or out during one normal breath at rest.",
-          "Vital capacity is the maximum volume of air that can be forcibly breathed out after the deepest possible breath in.",
+          "Tidal volume is the volume of air breathed in or out per breath. It goes up during exercise.",
+          "Inspiratory reserve volume is the extra air you could still breathe in after a normal breath in. Expiratory reserve volume is the extra air you could still breathe out after a normal breath out. Both get smaller in exercise, because the bigger tidal volume uses them up.",
+          "Vital capacity is the maximum volume of air that can be forcibly breathed out after the deepest possible breath in. Edexcel asks for it by name; AQA asks for the other four.",
           "Residual volume is the volume of air that always remains in the lungs and can never be breathed out, no matter how hard someone exhales.",
           "A spirometer trace is a graph of lung volume against time, and during exercise it shows both tidal volume and breathing rate increasing.",
         ],
@@ -100,7 +101,7 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
       {
         term: "Tidal volume",
         definition:
-          "The volume of air breathed in or out during one normal, resting breath.",
+          "The volume of air breathed in or out per breath. It increases during exercise.",
       },
       {
         term: "Vital capacity",
@@ -495,8 +496,8 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
       {
         heading: "EPOC and oxygen debt",
         points: [
-          "EPOC (excess post-exercise oxygen consumption) is the extra oxygen the body consumes after exercise stops in order to return to a resting state.",
-          "Oxygen debt is the specific amount of oxygen needed to break down the lactic acid that has built up during anaerobic exercise.",
+          "EPOC (excess post-exercise oxygen consumption) is the extra oxygen the body takes in after exercise stops in order to recover. It is why you keep breathing hard after a sprint.",
+          "Oxygen debt is the older name for the same idea: the oxygen that has to be 'paid back' after anaerobic exercise has made lactic acid. AQA uses the two terms together and says EPOC is the up-to-date one.",
           "Recovery involves replenishing oxygen stores, removing lactic acid, and restoring fuel stores used during the activity.",
         ],
       },
@@ -533,7 +534,7 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
       {
         term: "Oxygen debt",
         definition:
-          "The amount of oxygen required after exercise to break down the lactic acid that has built up.",
+          "The older name for EPOC: the oxygen that must be 'paid back' after exercise, mainly to deal with the lactic acid that has built up.",
       },
       {
         term: "Active recovery",
@@ -568,9 +569,9 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
           "When asked to identify which system a performer uses, name the activity and explain why its duration and intensity make it mainly aerobic or mainly anaerobic.",
       },
       {
-        tip: "Do not confuse oxygen debt with EPOC",
+        tip: "Use the term EPOC, and know its old name",
         detail:
-          "Oxygen debt is specifically the oxygen needed to deal with lactic acid, while EPOC is the wider recovery process that also includes replenishing oxygen stores and fuel.",
+          "AQA treats EPOC and oxygen debt as the same thing, and calls oxygen debt an outdated term. Write EPOC, and explain it: anaerobic work makes lactic acid, so breathing stays fast afterwards to take in the extra oxygen needed.",
       },
       {
         tip: "Explain why lactic acid causes fatigue",
@@ -665,7 +666,7 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
         ],
         accept: ["The oxygen needed after exercise to break down lactic acid"],
         answer:
-          "Oxygen debt refers to the extra oxygen the body requires after exercise specifically to break down the lactic acid that built up during anaerobic effort.",
+          "Oxygen debt is the extra oxygen the body needs after exercise to break down the lactic acid that built up during anaerobic effort. Its modern name is EPOC.",
       },
       {
         question:
@@ -881,9 +882,9 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
           "Team sports use a mixture of both systems - players work aerobically during periods of jogging or standing and switch to anaerobic respiration only during short, intense bursts such as sprinting for the ball.",
       },
       {
-        wrong: "Oxygen debt and EPOC mean exactly the same thing.",
+        wrong: "EPOC and oxygen debt are two different things to learn.",
         right:
-          "Oxygen debt refers specifically to the oxygen needed to deal with lactic acid, whereas EPOC also includes replenishing oxygen stores in the blood and muscles and restoring fuel supplies.",
+          "At GCSE they are the same thing: the extra oxygen taken in after exercise to recover. Oxygen debt is the older name, and EPOC is the one to write in the exam.",
       },
       {
         wrong: "The aerobic energy system cannot work at all during short bursts of exercise.",
@@ -1322,7 +1323,7 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
   },
   "physical-education/components-of-fitness": {
     summary:
-      "There are ten components of fitness that examiners expect you to define precisely and illustrate with a sporting example: agility, balance, cardiovascular endurance, coordination, flexibility, muscular endurance, power, reaction time, strength and speed. You also need to know that power is the product of strength and speed, and be able to judge which components matter most for a given sporting action, since most real performances draw on several components working together rather than just one.",
+      "There are ten components of fitness that examiners expect you to define precisely and illustrate with a sporting example: agility, balance, cardiovascular endurance, coordination, flexibility, muscular endurance, power, reaction time, strength and speed. Edexcel adds an eleventh, body composition: how much of the body is fat, muscle and bone. You also need to know that power is the product of strength and speed, and be able to judge which components matter most for a given sporting action, since most real performances draw on several components working together rather than just one.",
     keyFacts: [
       {
         heading: "Components used mainly for skilled movement",
@@ -1762,7 +1763,7 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
   },
   "physical-education/fitness-testing": {
     summary:
-      "Fitness testing is used to identify strengths and weaknesses, monitor progress and help plan training. For the exam you need to know nine named tests and the specific component of fitness each one measures, be able to describe roughly how a few of the key tests are carried out, and understand the difference between reliability and validity as ways of evaluating how useful a test's results actually are. You should also be ready to give a sensible limitation of fitness testing when asked to evaluate it.",
+      "Fitness testing is used to identify strengths and weaknesses, monitor progress and help plan training. For the exam you need to know the eleven named AQA tests and the specific component of fitness each one measures, be able to describe roughly how a few of the key tests are carried out, and understand the difference between reliability and validity as ways of evaluating how useful a test's results actually are. You should also be ready to give a sensible limitation of fitness testing when asked to evaluate it.",
     keyFacts: [
       {
         heading: "Why we fitness test",
@@ -1773,7 +1774,7 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
         ],
       },
       {
-        heading: "The nine named fitness tests and what they measure",
+        heading: "The named fitness tests and what they measure",
         points: [
           "Illinois agility test measures agility.",
           "Stork stand measures balance.",
@@ -1784,6 +1785,9 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
           "Vertical jump test measures power.",
           "Ruler drop test measures reaction time.",
           "30 metre sprint test measures speed.",
+          "Handgrip dynamometer test measures strength.",
+          "One rep max test measures maximal strength: the heaviest weight that can be lifted once.",
+          "Edexcel uses some different tests: the Harvard step test and Cooper 12-minute run or swim for cardiovascular fitness, and one-minute press-ups and sit-ups for muscular endurance. Eduqas does not name a fixed list, so ask your teacher.",
         ],
       },
       {
@@ -4839,7 +4843,7 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
       {
         heading: "Obesity",
         points: [
-          "Obesity is a condition where a person has an excessive amount of body fat that begins to seriously harm their health.",
+          "Obesity is a condition where a person has an excessive amount of body fat that begins to seriously harm their health. It is usually measured as a body mass index (BMI) over 30, or more than 20% above the standard weight for their height.",
           "Obesity commonly develops through a combination of poor diet and a sedentary lifestyle, where energy intake regularly exceeds energy used.",
           "Obesity is linked to the same conditions caused by inactivity, including heart disease, hypertension and type 2 diabetes.",
         ],
@@ -5720,7 +5724,7 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
         heading: "A note on exam boards",
         points: [
           "AQA's own specification uses Accepted as the A in SMART, so this is the correct wording to use for an AQA GCSE PE exam.",
-          "Some other textbooks and exam boards use Achievable instead of Accepted, which means the same general idea of a realistic target but is worded differently.",
+          "Edexcel uses Specific, Measurable, Achievable, Realistic, Time-bound. OCR uses Specific, Measurable, Achievable, Recorded, Timed, so its R is a different idea: the goal is written down. Eduqas uses Agreed for the A.",
           "Students should always check which wording their own specification uses, since using the wrong exam board's version could cost marks in a specification-specific question.",
         ],
       },
@@ -5907,9 +5911,9 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
       {
         question:
           "Which word do some other exam boards use instead of Accepted in SMART?",
-        accept: ["achievable"],
+        accept: ["achievable", "agreed"],
         answer:
-          "Some other sources use Achievable instead of Accepted, carrying a similar meaning, but AQA GCSE PE students should use Accepted.",
+          "Edexcel and OCR use Achievable, and Eduqas uses Agreed. AQA GCSE PE students should write Accepted.",
       },
       {
         question:
@@ -7393,7 +7397,7 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
   },
   "physical-education/personality-and-motivation": {
     summary:
-      "Personality and motivation help explain why performers behave and respond differently in similar sporting situations. An INTROVERT tends to be quiet and reserved and often suits individual, low-arousal activities, while an EXTROVERT tends to be outgoing and sociable and often suits team or high-arousal activities. Aggression in sport can be DIRECT, aimed straight at an opponent, or INDIRECT, aimed at an object or through legitimate physical contact, and both differ from assertive play that stays within the rules. Motivation can be INTRINSIC, coming from inside the performer as personal enjoyment, satisfaction or pride, or EXTRINSIC, coming from outside rewards such as trophies, money or praise, and relying too heavily on extrinsic rewards can actually reduce a performer's intrinsic motivation over time.",
+      "Personality and motivation help explain why performers behave and respond differently in similar sporting situations. An INTROVERT tends to be quiet and reserved and often suits individual, low-arousal activities, while an EXTROVERT tends to be outgoing and sociable and often suits team or high-arousal activities. Aggression in sport can be DIRECT, which involves physical contact with an opponent, or INDIRECT, which involves no contact and is taken out on an object such as the ball. Both differ from assertive play, which is forceful but controlled. Motivation can be INTRINSIC, coming from inside the performer as personal enjoyment, satisfaction or pride, or EXTRINSIC, coming from outside rewards such as trophies, money or praise, and relying too heavily on extrinsic rewards can actually reduce a performer's intrinsic motivation over time.",
     keyFacts: [
       {
         heading: "Introvert and extrovert personalities",
@@ -7407,8 +7411,8 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
       {
         heading: "Direct and indirect aggression",
         points: [
-          "DIRECT aggression is aimed straight at an opponent with the intent to harm them, such as an off-the-ball punch in football, and is against the rules.",
-          "INDIRECT aggression is channelled through an object or through forceful but legal contact rather than aimed to injure a person directly, such as hitting a shuttlecock unusually hard in frustration.",
+          "DIRECT aggression involves physical contact with another person, such as a push or a punch in rugby. It is often against the rules, but the contact is what makes it direct.",
+          "INDIRECT aggression involves NO physical contact. It is taken out on an object to gain an advantage, such as smashing a tennis ball or shuttlecock extra hard during a rally.",
           "Both types of aggression differ from ASSERTIVE behaviour, which is fully within the rules and uses controlled, determined effort, such as a strong but fair rugby tackle.",
           "Aggression that breaks the rules can lead to penalties, cards or bans, so coaches often try to channel a player's frustration into assertive rather than aggressive play.",
         ],
@@ -7446,12 +7450,12 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
       {
         term: "Direct aggression",
         definition:
-          "Aggression aimed straight at an opponent with intent to cause harm, which breaks the rules of a sport.",
+          "An aggressive act that involves physical contact with another person, such as a push or a punch.",
       },
       {
         term: "Indirect aggression",
         definition:
-          "Aggression channelled through an object or forceful but legal play rather than directly at a person.",
+          "Aggression with no physical contact, taken out on an object to gain an advantage, such as hitting a tennis ball extra hard.",
       },
       {
         term: "Assertive behaviour",
@@ -7478,7 +7482,7 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
       {
         tip: "Never confuse aggression with assertion.",
         detail:
-          "Assertive play is legal and controlled, while aggression, whether direct or indirect, involves intent to harm or breaks the rules.",
+          "Assertive play is controlled and within the rules. Aggression is more forceful: direct means physical contact with a person, and indirect means no contact, with an object taking the force.",
       },
       {
         tip: "Give a real sporting example for aggression questions.",
@@ -7517,7 +7521,7 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
       },
       {
         question:
-          "Which type of aggression is aimed directly at an opponent with intent to cause harm?",
+          "Which type of aggression involves physical contact with an opponent, such as a push or a punch?",
         choices: [
           "Indirect aggression",
           "Assertive behaviour",
@@ -7526,7 +7530,7 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
         ],
         accept: ["Direct aggression"],
         answer:
-          "Direct aggression is correct because it involves an action aimed straight at another person with the intent to injure them, and it breaks the rules.",
+          "Direct aggression is correct because it involves physical contact with another person. Indirect aggression has no contact and is taken out on an object, such as the ball.",
       },
       {
         question:
@@ -7599,7 +7603,7 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
           "Give one difference between direct aggression and assertive behaviour.",
         accept: ["direct aggression intends harm and breaks rules, assertion stays within the rules", "assertion is legal, direct aggression is not"],
         answer:
-          "Direct aggression involves intent to harm and breaks the rules of the sport, while assertive behaviour is forceful but stays completely within the rules.",
+          "Direct aggression is physical contact such as a push or punch, often with intent to harm and against the rules, while assertive behaviour is forceful but controlled and stays within the rules.",
       },
       {
         question:
@@ -7618,7 +7622,7 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
         question:
           "Explain, using a sporting example, the difference between direct and indirect aggression.",
         answer:
-          "A full answer should give one clear example of each, such as an off-the-ball strike for direct aggression aimed at a person, and an unusually hard but legal shot for indirect aggression channelled through an object rather than a person. Mark this one yourself.",
+          "A full answer should give one clear example of each, such as a punch or push for direct aggression, which involves physical contact, and smashing the ball extra hard for indirect aggression, which is taken out on an object with no contact. Mark this one yourself.",
       },
       {
         question:
@@ -7779,7 +7783,7 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
       {
         wrong: "Aggression and assertive behaviour are the same thing.",
         right:
-          "Assertive behaviour stays within the rules and is not intended to harm, while aggression, direct or indirect, involves intent to harm or breaks the rules.",
+          "Assertive behaviour is controlled, stays within the rules and is not intended to harm. Aggression is either direct (physical contact with a person) or indirect (no contact, taken out on an object).",
       },
       {
         wrong: "Extroverts always perform better than introverts in sport.",
@@ -7789,7 +7793,7 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
       {
         wrong: "Indirect aggression is not really aggression because no person is targeted.",
         right:
-          "Indirect aggression is still a form of aggression, just channelled through an object or overly forceful legal play rather than aimed directly at a person.",
+          "Indirect aggression is still aggression. It is taken out on an object, such as the ball, with no physical contact with a person.",
       },
       {
         wrong: "Extrinsic motivation is always bad for a performer.",
@@ -8675,7 +8679,7 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
         heading: "Etiquette",
         points: [
           "ETIQUETTE is the unwritten code of conduct within a sport that is not enforced by the rules but is expected by tradition.",
-          "Examples include a golfer repairing a divot on the green or a football team kicking the ball out of play when an opponent is injured.",
+          "Examples include a golfer repairing a pitch mark on the green or a football team kicking the ball out of play when an opponent is injured.",
           "Breaking etiquette is not a rule violation, but it can damage a performer's reputation and the image of the sport.",
         ],
       },
@@ -8816,7 +8820,7 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
       },
       {
         question:
-          "A golfer repairing a divot on the green even though no rule requires it is an example of what?",
+          "A golfer repairing the mark their ball made on the green, even though no rule requires it, is an example of what?",
         choices: [
           "Etiquette",
           "Cheating",
@@ -8825,7 +8829,7 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
         ],
         accept: ["Etiquette"],
         answer:
-          "Etiquette is correct because repairing the divot is an unwritten, expected act of courtesy within golf rather than something enforced by the rules.",
+          "Etiquette is correct because repairing the mark is an unwritten, expected act of courtesy within golf rather than something enforced by the rules.",
       },
       {
         question:
@@ -8904,9 +8908,9 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
       {
         question:
           "Give one example of a breach of etiquette in a named sport.",
-        accept: ["not repairing a divot", "excessive celebration", "not shaking hands"],
+        accept: ["not repairing a divot", "not repairing a pitch mark", "not replacing a divot", "excessive celebration", "not shaking hands"],
         answer:
-          "Failing to repair a divot on a golf green is an example of a breach of etiquette, because it goes against the accepted unwritten courtesy of the sport without breaking a formal rule.",
+          "Failing to repair the mark your ball leaves on a golf green is an example of a breach of etiquette, because it goes against the accepted unwritten courtesy of the sport without breaking a formal rule.",
       },
       {
         question:
@@ -10815,10 +10819,10 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
       {
         heading: "Planes and axes",
         points: [
-          "SAGITTAL plane, about the FRONTAL (transverse) axis — forward and backward movement. Example: a somersault, or running.",
-          "FRONTAL plane, about the SAGITTAL axis — side-to-side movement. Example: a cartwheel, or a star jump.",
-          "TRANSVERSE plane, about the VERTICAL (longitudinal) axis — rotation. Example: a 360-degree twist in ice skating, or a discus turn.",
-          "A plane is the flat surface the movement travels along; the axis is the imaginary line it turns around. Name both, always.",
+          "SAGITTAL plane, about the TRANSVERSE axis (Edexcel and Eduqas call it the FRONTAL axis) — forward and backward movement. Example: a somersault, or running.",
+          "FRONTAL plane, about the SAGITTAL axis (OCR calls this one the FRONTAL axis) — side-to-side movement. Example: a cartwheel, or a star jump.",
+          "TRANSVERSE plane, about the LONGITUDINAL axis (Edexcel and Eduqas say VERTICAL) — rotation. Example: a 360-degree twist in ice skating, or a discus turn.",
+          "A plane is the flat surface the movement travels along; the axis is the imaginary line it turns around. Name both, always — using your own exam board's name for the axis.",
         ],
       },
     ],
@@ -10883,7 +10887,7 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
       {
         tip: "Name the plane AND the axis together",
         detail:
-          "They always pair up. Sagittal plane with frontal axis, frontal plane with sagittal axis, transverse plane with vertical axis. Giving one earns half the marks at best.",
+          "They always pair up. On AQA: sagittal plane with transverse axis, frontal plane with sagittal axis, transverse plane with longitudinal axis. Edexcel says frontal axis and vertical axis for the first and last. Giving one of the pair earns half the marks at best.",
       },
       {
         tip: "Third class is the default in the body",
@@ -10946,26 +10950,26 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
           "In which plane and about which axis does a cartwheel occur?",
         choices: [
           "Frontal plane, sagittal axis",
-          "Sagittal plane, frontal axis",
-          "Transverse plane, vertical axis",
-          "Frontal plane, vertical axis",
+          "Sagittal plane, transverse (frontal) axis",
+          "Transverse plane, longitudinal (vertical) axis",
+          "Frontal plane, longitudinal (vertical) axis",
         ],
         accept: ["Frontal plane, sagittal axis"],
         answer:
-          "Frontal plane about the sagittal axis. The movement travels sideways, which is what defines the frontal plane.",
+          "Frontal plane about the sagittal axis. The movement travels sideways, which is what defines the frontal plane. (OCR calls this axis the frontal axis.)",
       },
       {
         question:
           "In which plane and about which axis does a forward somersault occur?",
         choices: [
-          "Sagittal plane, frontal axis",
+          "Sagittal plane, transverse (frontal) axis",
           "Frontal plane, sagittal axis",
-          "Transverse plane, vertical axis",
-          "Sagittal plane, vertical axis",
+          "Transverse plane, longitudinal (vertical) axis",
+          "Sagittal plane, longitudinal (vertical) axis",
         ],
-        accept: ["Sagittal plane, frontal axis"],
+        accept: ["Sagittal plane, transverse (frontal) axis"],
         answer:
-          "Sagittal plane about the frontal axis — the body rotates forwards, travelling in the front-to-back direction.",
+          "Sagittal plane about the transverse axis — the body rotates forwards, turning around a line that runs from hip to hip. Edexcel and Eduqas call it the frontal axis.",
       },
       {
         question:
@@ -11018,9 +11022,9 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
       {
         question:
           "Which axis pairs with the sagittal plane?",
-        accept: ["frontal axis", "frontal", "transverse axis"],
+        accept: ["transverse axis", "transverse", "frontal axis", "frontal"],
         answer:
-          "The frontal (also called transverse) axis. Sagittal plane movements such as a somersault rotate about it.",
+          "The transverse axis (Edexcel and Eduqas call it the frontal axis). Sagittal plane movements such as a somersault rotate about it.",
       },
       {
         question:
@@ -11045,7 +11049,7 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
         question:
           "Analyse a football kick in terms of plane, axis and lever class.",
         answer:
-          "The leg swings forwards and backwards, so the movement is in the sagittal plane about the frontal axis. At the knee the fulcrum is the joint, the effort comes from the quadriceps attaching just below the joint, and the load is the lower leg and ball — the effort is in the middle, making it a third class lever, which gives the foot the speed the kick needs. (Mark this one yourself.)",
+          "The leg swings forwards and backwards, so the movement is in the sagittal plane about the transverse axis (Edexcel says frontal axis). At the knee the fulcrum is the joint, the effort comes from the quadriceps attaching just below the joint, and the load is the lower leg and ball — the effort is in the middle, making it a third class lever, which gives the foot the speed the kick needs. (Mark this one yourself.)",
       },
       {
         question:
@@ -11070,14 +11074,14 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
         question: "A discus thrower spinning in the circle turns about which axis?",
         choices: [
           "Sagittal axis",
-          "Frontal axis",
+          "Transverse (frontal) axis",
           "Diagonal axis",
-          "Vertical axis",
+          "Longitudinal (vertical) axis",
         ],
         accept: [
-          "Vertical axis",
+          "Longitudinal (vertical) axis",
         ],
-        answer: "A spin turns about the vertical (longitudinal) axis, which runs from head to toe, in the transverse plane. The other two axes are frontal and sagittal.",
+        answer: "A spin turns about the vertical (longitudinal) axis, which runs from head to toe, in the transverse plane. The other two axes are transverse and sagittal.",
       },
       {
         question: "Which plane divides the body into left and right halves?",
@@ -11135,14 +11139,14 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
         question: "When running forwards, about which axis do the legs swing?",
         choices: [
           "Sagittal axis",
-          "Vertical axis",
-          "Frontal axis",
+          "Longitudinal (vertical) axis",
+          "Transverse (frontal) axis",
           "Diagonal axis",
         ],
         accept: [
-          "Frontal axis",
+          "Transverse (frontal) axis",
         ],
-        answer: "Running is forward and backward movement in the sagittal plane, which pairs with the frontal axis. The sagittal axis pairs with the frontal plane.",
+        answer: "Running is forward and backward movement in the sagittal plane, which pairs with the transverse axis (Edexcel says frontal axis). The sagittal axis pairs with the frontal plane.",
       },
       {
         question: "A third class lever always has a mechanical advantage of what?",
@@ -11160,15 +11164,15 @@ export const PHYSICAL_EDUCATION: Record<string, TopicContent> = {
       {
         question: "Which axis runs from head to toe through the body?",
         choices: [
-          "Vertical axis",
+          "Longitudinal (vertical) axis",
           "Sagittal axis",
-          "Frontal axis",
+          "Transverse (frontal) axis",
           "Diagonal axis",
         ],
         accept: [
-          "Vertical axis",
+          "Longitudinal (vertical) axis",
         ],
-        answer: "The vertical (longitudinal) axis runs head to toe, so spins and twists turn about it in the transverse plane. The frontal axis runs side to side.",
+        answer: "The vertical (longitudinal) axis runs head to toe, so spins and twists turn about it in the transverse plane. The transverse axis runs side to side.",
       },
       {
         question: "Which part of a second class lever sits in the middle?",

@@ -1109,6 +1109,11 @@ try {
       ["geography", /four Ps/i, "AQA's four are monitoring, prediction, protection and planning"],
       ["geography", /per head[^.]*adjusted for/i, "GNI per head is income ÷ population; adjusting for prices is a different measure"],
       ["geography", /usually a few weeks ahead/i, "the AQA booklet comes out 12 weeks before Paper 3"],
+      ["physical-education", /oxygen debt[^.]{0,60}whereas EPOC|confuse oxygen debt with EPOC/i, "AQA treats EPOC and oxygen debt as the same thing"],
+      ["physical-education", /legal contact rather than|legal play rather than/i, "indirect aggression involves no physical contact at all"],
+      ["physical-education", /nine named (fitness )?tests/i, "AQA names eleven tests, including handgrip and one rep max"],
+      ["physical-education", /divot on the green/i, "a divot is on the fairway; on the green it is a pitch mark"],
+      ["physical-education", /tidal volume is[^.]*at rest\./i, "tidal volume is per breath, at rest or not — that is why it can rise in exercise"],
     ];
     for (const [subject, pattern, right] of RETIRED) {
       for (const [key, content] of Object.entries(TOPIC_CONTENT)) {
