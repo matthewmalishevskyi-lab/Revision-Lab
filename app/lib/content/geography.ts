@@ -1770,7 +1770,7 @@ export const GEOGRAPHY: Record<string, TopicContent> = {
 
   "geography/maps-graphs-and-statistics": {
     summary:
-      "Roughly a tenth of the marks in GCSE Geography come from skills questions, and they are the most reliably winnable marks on the paper — because unlike a case study, nothing here depends on remembering the right example. Choosing the right graph, reading a scale correctly and calculating a mean or a median are rules, and rules can simply be learned.",
+      "About a quarter of the marks in GCSE Geography are for skills — maps, graphs, statistics and using evidence — and they are the most reliably winnable marks on the paper — because unlike a case study, nothing here depends on remembering the right example. Choosing the right graph, reading a scale correctly and calculating a mean or a median are rules, and rules can simply be learned.",
     keyFacts: [
       {
         heading: "Choosing the right graph",
@@ -1997,7 +1997,7 @@ export const GEOGRAPHY: Record<string, TopicContent> = {
       { question: "Explain why quoting a mean without a measure of spread can be misleading.",
         answer: "Because two datasets with an identical mean can be completely different. Two places might both average 12°C across the year: one could sit between 10°C and 14°C all year while the other swings from −10°C to 34°C, and the mean alone would make them look the same. The mean is also dragged by extremes, so a single very high or very low value can produce a figure that describes none of the actual data — as happens with incomes and settlement sizes. Quoting the range, or better the interquartile range, tells the reader how varied the underlying data was, which is what makes an average interpretable rather than merely arithmetic. (Mark this one yourself.)" },
       { question: "Explain why skills questions are the most reliably winnable marks in Geography.",
-        answer: "Because they do not depend on memory. A case study question can go wrong if you have revised a different example from the one that suits the question, and an explanation question can go wrong if you have half-remembered a process. Skills questions test rules that are always the same: percentage change is always divided by the original value, the median is always the middle of the ordered data, a choropleth always shades areas by value. Nothing changes between papers, so the same practice works every year. They also account for roughly a tenth of the total marks, which makes them a disproportionately good return on revision time compared with learning another case study. (Mark this one yourself.)" },
+        answer: "Because they do not depend on memory. A case study question can go wrong if you have revised a different example from the one that suits the question, and an explanation question can go wrong if you have half-remembered a process. Skills questions test rules that are always the same: percentage change is always divided by the original value, the median is always the middle of the ordered data, a choropleth always shades areas by value. Nothing changes between papers, so the same practice works every year. They also account for about a quarter of the total marks, which makes them a disproportionately good return on revision time compared with learning another case study. (Mark this one yourself.)" },
       {
         question: "Which graph is best for showing change over time?",
         choices: [
@@ -3567,10 +3567,11 @@ export const GEOGRAPHY: Record<string, TopicContent> = {
       {
         heading: "Managing hazards",
         points: [
-          "Prediction: monitoring to forecast when and where. Excellent for tropical storms, good for volcanoes, poor for earthquakes.",
+          "Monitoring: watching for warning signs — satellites for storms, seismometers and gas sensors for volcanoes. It is what makes prediction possible.",
+          "Prediction: using that monitoring to forecast when and where. Excellent for tropical storms, good for volcanoes, poor for earthquakes.",
           "Planning: land-use zoning, emergency plans, education and drills.",
           "Protection: earthquake-resistant buildings, sea defences, storm shelters, and reinforced infrastructure.",
-          "The four Ps are worth memorising as an answer structure: Prediction, Planning, Protection, Preparation.",
+          "Learn the four as an answer structure, MPPP: Monitoring, Prediction, Protection, Planning. Those are the four words the AQA specification uses.",
           "Cost is the constant limit. Everything above works, and every item costs money that poorer countries do not have — which is why development shapes outcomes more than magnitude does.",
         ],
       },
@@ -3592,9 +3593,9 @@ export const GEOGRAPHY: Record<string, TopicContent> = {
     ],
     examTips: [
       {
-        tip: "Use the four Ps as a structure",
+        tip: "Use MPPP as a structure",
         detail:
-          "Prediction, Planning, Protection, Preparation. Almost any 'how can this hazard be managed' question is answered by working through them with examples.",
+          "Monitoring, Prediction, Protection, Planning. Almost any 'how can this hazard be managed' question is answered by working through them with examples.",
       },
       {
         tip: "Separate hazard from disaster",
@@ -3722,9 +3723,9 @@ export const GEOGRAPHY: Record<string, TopicContent> = {
       { question: "Which management measure was taken on the Tone and Parrett after 2014?",
         accept: ["dredging", "dredged", "dredge"],
         answer: "Dredging, to restore channel capacity lost over roughly twenty years." },
-      { question: "Name one of the four Ps of hazard management.",
-        accept: ["prediction", "planning", "protection", "preparation"],
-        answer: "Prediction, Planning, Protection and Preparation." },
+      { question: "Name one of the four ways of reducing hazard risk (MPPP).",
+        accept: ["monitoring", "prediction", "protection", "planning", "preparation"],
+        answer: "Monitoring, Prediction, Protection and Planning. Preparation, such as drills, counts as part of planning." },
       { question: "Which hazard can be predicted best: earthquakes or tropical storms?",
         accept: ["tropical storms", "storms", "tropical storm"],
         answer: "Tropical storms, trackable by satellite for days. Earthquakes give almost no warning." },
@@ -3827,7 +3828,7 @@ export const GEOGRAPHY: Record<string, TopicContent> = {
         answer: "They are typhoons in the western Pacific, hurricanes in the Atlantic and cyclones in the Indian Ocean. Tornadoes are far smaller and form over land.",
       },
       {
-        question: "Which of the four Ps does building a sea wall belong to?",
+        question: "Which way of reducing hazard risk is building a sea wall?",
         choices: [
           "Prediction",
           "Planning",
@@ -5275,7 +5276,7 @@ export const GEOGRAPHY: Record<string, TopicContent> = {
       {
         heading: "Measuring development",
         points: [
-          "GNI per head is the total income of a country divided by its population, adjusted for what money actually buys locally.",
+          "GNI per head is the total income of a country, including money earned abroad, divided by its population. It is usually given in US dollars so countries can be compared.",
           "Single economic measures hide a great deal: a country can have a high average income and extreme inequality, or oil wealth alongside poor health and education.",
           "Social indicators are often more revealing: literacy rate, life expectancy, infant mortality, doctors per thousand people, access to clean water.",
           "The Human Development Index combines income, life expectancy and years of schooling into one figure between 0 and 1.",
@@ -5316,7 +5317,7 @@ export const GEOGRAPHY: Record<string, TopicContent> = {
       },
     ],
     flashcards: [
-      { term: "GNI per head", definition: "A country's total income divided by its population, adjusted for local purchasing power." },
+      { term: "GNI per head", definition: "A country's total income, including money earned abroad, divided by its population. Usually given in US dollars." },
       { term: "Human Development Index", definition: "A combined measure of income, life expectancy and schooling, scored between 0 and 1." },
       { term: "Infant mortality rate", definition: "Deaths under one year per thousand live births — a revealing indicator because it reflects health, nutrition and sanitation together." },
       { term: "Demographic transition model", definition: "A model describing how birth and death rates change as a country develops." },
@@ -6244,7 +6245,7 @@ export const GEOGRAPHY: Record<string, TopicContent> = {
       {
         tip: "Say why sea level rises for two reasons",
         detail:
-          "Thermal expansion of warming water, AND melting land ice. Most students give only the second, and the first is often the larger contributor so far.",
+          "Thermal expansion of warming water, AND melting land ice. Most students give only the second, but expansion caused about half of the rise since 1971. In recent years melting land ice has added more.",
       },
       {
         tip: "Name the injustice explicitly",
@@ -6585,7 +6586,7 @@ export const GEOGRAPHY: Record<string, TopicContent> = {
       { wrong: "\"The climate has always changed, so humans cannot be the cause now.\"",
         right: "Past natural change is well established and explains past variation. It does not explain warming that is far faster than orbital cycles while solar output has been flat." },
       { wrong: "\"Sea level rises only because ice melts.\"",
-        right: "Water expands as it warms, and thermal expansion has so far been a major contributor — often larger than melting land ice." },
+        right: "Water expands as it warms, and thermal expansion caused about half of the rise since 1971. In recent years melting land ice has become the larger share, so give both." },
       { wrong: "\"Flood defences are a way of tackling climate change.\"",
         right: "They are adaptation, not mitigation. They cope with the effects and do nothing about the emissions causing them." },
       { wrong: "\"A cold winter disproves global warming.\"",
@@ -6597,12 +6598,12 @@ export const GEOGRAPHY: Record<string, TopicContent> = {
 
   "geography/issue-evaluation": {
     summary:
-      "The pre-release paper, where you are given a resource booklet weeks in advance and then asked to weigh options and recommend one. It is unlike anything else in the course: there is no single right answer, and the marks go to the quality of the reasoning rather than to the choice. Which makes it the most predictable paper on the syllabus once you know what it is actually testing.",
+      "The decision-making part of AQA Paper 3, where you are given a resource booklet 12 weeks in advance and then asked to weigh options and recommend one. Edexcel B, OCR B and Eduqas B have a decision-making paper too, but you may see its resources for the first time in the exam — ask your teacher. It is unlike anything else in the course: there is no single right answer, and the marks go to the quality of the reasoning rather than to the choice. Which makes it the most predictable paper on the syllabus once you know what it is actually testing.",
     keyFacts: [
       {
         heading: "What the paper is",
         points: [
-          "A booklet of resources — maps, graphs, photographs, extracts, data tables — is released before the exam, usually a few weeks ahead.",
+          "A booklet of resources — maps, graphs, photographs, extracts, data tables — is released before the exam. On AQA it comes out 12 weeks ahead.",
           "It sets out a real geographical issue and normally offers two or three possible responses to it.",
           "The final question asks you to choose one and justify it, and it usually carries the largest single mark allocation on the paper.",
           "There is no correct option. Examiners mark the argument, the use of evidence and the recognition of drawbacks.",
@@ -7034,7 +7035,7 @@ export const GEOGRAPHY: Record<string, TopicContent> = {
 
   "geography/revision-and-exam-practice": {
     summary:
-      "Geography is examined across three papers with very different demands: physical processes, human issues, and a skills and decision-making paper. Revising it well means treating those differently rather than reading the whole folder from the start. This covers what each paper wants, how to revise case studies so they can actually be recalled, and the command words that decide what kind of answer earns marks.",
+      "Geography is examined across three papers with very different demands. On AQA those are physical processes, human issues, and a skills and decision-making paper; other boards also have three papers but divide the topics differently. Revising it well means treating those differently rather than reading the whole folder from the start. This covers what each paper wants, how to revise case studies so they can actually be recalled, and the command words that decide what kind of answer earns marks.",
     keyFacts: [
       {
         heading: "What the papers ask for",
@@ -7043,7 +7044,7 @@ export const GEOGRAPHY: Record<string, TopicContent> = {
           "Human geography: urban change, economic development, resources. Marks come from case studies with real places and figures.",
           "The skills and issue evaluation paper: map and graph work, statistics, and a decision to justify from pre-release material.",
           "Every paper carries skills questions — grid references, graph reading, calculations — which are the same rules regardless of topic.",
-          "Roughly a tenth of the total marks are skills, and they need no memory at all, which makes them the best return on revision time.",
+          "About a quarter of the total marks (25%) are for skills, and they need very little memory, which makes them the best return on revision time.",
         ],
       },
       {
@@ -7124,7 +7125,7 @@ export const GEOGRAPHY: Record<string, TopicContent> = {
       {
         tip: "Prioritise skills questions when time is short",
         detail:
-          "They are roughly a tenth of the marks, need no memory, and the rules never change between papers. The best return on revision time in the subject.",
+          "They are about a quarter of the marks, need very little memory, and the rules never change between papers. The best return on revision time in the subject.",
       },
       {
         tip: "Always reach a judgement on 'assess' questions",
@@ -7191,7 +7192,7 @@ export const GEOGRAPHY: Record<string, TopicContent> = {
         question:
           "Why do skills questions offer the best return on revision time?",
         steps: [
-          "They are worth roughly a tenth of the total marks across the papers.",
+          "They are worth about a quarter of the total marks across the papers.",
           "They depend on rules rather than memory: percentage change is always divided by the original, eastings always come first.",
           "Those rules never change between papers or years, so practice transfers completely.",
           "They cannot be undermined by having revised a different case study from the one the question suits.",
@@ -7199,7 +7200,7 @@ export const GEOGRAPHY: Record<string, TopicContent> = {
           "And they are the marks most often thrown away carelessly, by reversing a grid reference or forgetting a unit.",
         ],
         answer:
-          "Because they are around a tenth of the marks, rest on rules that never change rather than on memory, transfer completely between papers, and are quick to practise — and they are the marks most often lost to carelessness rather than ignorance.",
+          "Because they are about a quarter of the marks, rest on rules that never change rather than on memory, transfer completely between papers, and are quick to practise — and they are the marks most often lost to carelessness rather than ignorance.",
       },
     ],
 
@@ -7229,8 +7230,8 @@ export const GEOGRAPHY: Record<string, TopicContent> = {
         accept: ["3", "4", "three", "four", "3-4"],
         answer: "Three or four. Specific numbers turn a claim into evidence." },
       { question: "Roughly what fraction of Geography marks are skills questions?",
-        accept: ["a tenth", "tenth", "10%", "1/10"],
-        answer: "About a tenth — and they need no memory at all, which makes them the best return on revision time." },
+        accept: ["a quarter", "quarter", "25%", "1/4", "one quarter"],
+        answer: "About a quarter (25%) — and they need very little memory, which makes them the best return on revision time." },
       { question: "What is testing yourself from memory called?",
         accept: ["retrieval practice", "retrieval", "self testing", "testing yourself"],
         answer: "Retrieval practice — far more effective than rereading, which only builds familiarity." },
@@ -7423,7 +7424,7 @@ export const GEOGRAPHY: Record<string, TopicContent> = {
         accept: [
           "1 hour 30 minutes",
         ],
-        answer: "Papers 1 and 2 are an hour and a half each. Paper 3 is shorter, at one hour and fifteen minutes.",
+        answer: "All three AQA papers are an hour and a half. Paper 3 used to be one hour fifteen, so older past papers may show the shorter time.",
       },
       {
         question: "Which command word asks you to back up a choice or view with evidence?",

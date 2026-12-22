@@ -1098,6 +1098,27 @@ try {
     console.log(`\n"Why it works": ${whyCount} written explanations; complete for ${WHY_COMPLETE.join(", ")}.`);
   }
 
+  // ── Claims checked against the exam boards and found wrong ─────────────────
+  // Each of these was on the site until the December 2026 content check and
+  // contradicts a published specification. If one comes back — pasted from old
+  // notes, or written again from memory — this fails and says what is right.
+  {
+    const RETIRED = [
+      ["geography", /paper 3 is shorter/i, "AQA Paper 3 has been 1 h 30 min since 2024, the same as Papers 1 and 2"],
+      ["geography", /(a|roughly a|around a|about a) tenth of the (total )?marks/i, "skills (AO4) are 25% of the marks, not a tenth"],
+      ["geography", /four Ps/i, "AQA's four are monitoring, prediction, protection and planning"],
+      ["geography", /per head[^.]*adjusted for/i, "GNI per head is income ÷ population; adjusting for prices is a different measure"],
+      ["geography", /usually a few weeks ahead/i, "the AQA booklet comes out 12 weeks before Paper 3"],
+    ];
+    for (const [subject, pattern, right] of RETIRED) {
+      for (const [key, content] of Object.entries(TOPIC_CONTENT)) {
+        if (!key.startsWith(`${subject}/`)) continue;
+        const hit = JSON.stringify(content).match(pattern);
+        expect(!hit, `${key} says "${hit?.[0]}" again — ${right}`);
+      }
+    }
+  }
+
   // ── Summary ────────────────────────────────────────────────────────────────
   console.log("\n| Subject | Topics | Worked ex. | Auto-marked | Self-marked | Mistakes | Flashcards |");
   console.log("|---|---|---|---|---|---|---|");
