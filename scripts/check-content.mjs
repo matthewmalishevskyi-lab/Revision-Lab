@@ -1113,6 +1113,7 @@ try {
       ["physical-education", /legal contact rather than|legal play rather than/i, "indirect aggression involves no physical contact at all"],
       ["physical-education", /nine named (fitness )?tests/i, "AQA names eleven tests, including handgrip and one rep max"],
       ["physical-education", /divot on the green/i, "a divot is on the fairway; on the green it is a pitch mark"],
+      ["chemistry", /any required practical can appear in either paper/i, "each practical sits in the paper that covers its topic"],
       ["physical-education", /tidal volume is[^.]*at rest\./i, "tidal volume is per breath, at rest or not — that is why it can rise in exercise"],
     ];
     for (const [subject, pattern, right] of RETIRED) {
@@ -1121,6 +1122,26 @@ try {
         const hit = JSON.stringify(content).match(pattern);
         expect(!hit, `${key} says "${hit?.[0]}" again — ${right}`);
       }
+    }
+  }
+
+  // ── Higher-only chemistry must say so ───────────────────────────────────────
+  // AQA marks these sections "HT only". They were shown to Foundation students
+  // with no badge until December 2026 — time spent learning something that is
+  // not in their exam.
+  {
+    const HT = [
+      ["chemistry/acids-and-alkalis", /partially ionised|factor of 10\b|fully ionised/i],
+      ["chemistry/energy-changes", /energy to break bonds/i],
+      ["chemistry/using-the-earths-resources", /^PHYTOMINING|^BIOLEACHING/],
+      ["chemistry/formulae-and-equations", /HALF EQUATION|OIL RIG/],
+      ["chemistry/quantitative-chemistry", /AVOGADRO|LIMITING REACTANT/],
+      ["chemistry/reversible-reactions", /Le Chatelier/],
+    ];
+    for (const [key, pattern] of HT) {
+      const blocks = (TOPIC_CONTENT[key]?.keyFacts ?? []).filter((b) => b.points.some((p) => pattern.test(p)));
+      expect(blocks.length > 0, `${key}: no key fact matches ${pattern} — has it been removed or reworded?`);
+      for (const b of blocks) expect(b.higherOnly, `${key} / "${b.heading}" is Higher tier only on AQA but has no badge`);
     }
   }
 

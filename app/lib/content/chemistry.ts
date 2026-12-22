@@ -3799,10 +3799,18 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         ],
       },
       {
-        heading: "Types of reaction and half equations",
+        heading: "Oxidation and reduction",
         points: [
-          "OXIDATION is the gain of oxygen, or the LOSS of electrons.",
-          "REDUCTION is the loss of oxygen, or the GAIN of electrons.",
+          "OXIDATION is the gain of oxygen. Magnesium burning to magnesium oxide is oxidised.",
+          "REDUCTION is the loss of oxygen. Iron oxide turning into iron is reduced.",
+          "The two happen together: whatever takes the oxygen is oxidised, and whatever loses it is reduced.",
+        ],
+      },
+      {
+        heading: "Higher tier: electrons and half equations",
+        higherOnly: true,
+        points: [
+          "OXIDATION is also the LOSS of electrons, and REDUCTION is the GAIN of electrons.",
           "OIL RIG: Oxidation Is Loss, Reduction Is Gain — of electrons.",
           "A HALF EQUATION shows what happens to one species, with electrons written in.",
           "For example: Na → Na⁺ + e⁻ is oxidation; Cl₂ + 2e⁻ → 2Cl⁻ is reduction.",
@@ -3936,13 +3944,13 @@ export const CHEMISTRY: Record<string, TopicContent> = {
           "Conservation of mass. Atoms are rearranged, never created or destroyed, so the total mass cannot change.",
       },
       {
-        question: "What does OIL RIG stand for regarding oxidation?",
+        question: "What does OIL RIG stand for regarding oxidation?", higherOnly: true,
         accept: ["oxidation is loss", "loss of electrons", "oxidation is loss of electrons", "is loss"],
         answer:
           "Oxidation Is Loss (of electrons); Reduction Is Gain. Oxidation can also mean gaining oxygen, and both definitions are examinable.",
       },
       {
-        question: "Is losing electrons oxidation or reduction?",
+        question: "Is losing electrons oxidation or reduction?", higherOnly: true,
         accept: ["oxidation", "oxidised", "oxidation is loss"],
         answer:
           "Oxidation — remember OIL RIG. Gaining electrons is reduction, which is the reverse.",
@@ -4043,7 +4051,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "H2O and H2O2 are water and hydrogen peroxide. Only the big numbers in front may be changed.",
       },
       {
-        question: "What is an IONIC equation?",
+        question: "What is an IONIC equation?", higherOnly: true,
         choices: [
           "One showing only the species that actually change",
           "One with all state symbols removed",
@@ -4119,7 +4127,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "6. The two FeCl₃ need six chlorine atoms, so 2 × 3 = 6 molecules of HCl, and those also supply the six hydrogens for three waters.",
       },
       {
-        question: "Work out which element is oxidised in the reaction Zn + CuSO₄ → ZnSO₄ + Cu.",
+        question: "Work out which element is oxidised in the reaction Zn + CuSO₄ → ZnSO₄ + Cu.", higherOnly: true,
         accept: [
           "zinc",
           "zn",
@@ -4171,7 +4179,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "The atoms do balance — two hydrogens and two oxygens on each side — so balancing alone cannot catch this mistake. The problem is that the product is wrong: burning hydrogen makes water, H₂O, not hydrogen peroxide. Balancing numbers may be adjusted freely, but the formula of a substance is fixed by the bonding between its atoms and cannot be invented to make an equation work. The correct equation is 2H₂ + O₂ → 2H₂O. (Mark this one yourself.)",
       },
       {
-        question: "Explain what a spectator ion is, and why writing a precipitation reaction as an ionic equation is more useful than writing the full one.",
+        question: "Explain what a spectator ion is, and why writing a precipitation reaction as an ionic equation is more useful than writing the full one.", higherOnly: true,
         answer: "A spectator ion is one that is present in solution before and after the reaction and is not changed by it, such as the sodium and nitrate ions when silver nitrate meets sodium chloride. Leaving them in clutters the equation with species that take no part. The ionic equation Ag⁺(aq) + Cl⁻(aq) → AgCl(s) shows only what actually changes: two free ions combining into an insoluble solid. It also makes clear that any soluble silver salt with any soluble chloride would give the same precipitate. (Mark this one yourself.)",
       },
       {
@@ -4831,21 +4839,21 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "Mr = 12 + (2 x 16) = 44. Count every atom in the formula: the small 2 applies to the oxygen only, so there are two oxygens and one carbon.",
       },
       {
-        question: "How many moles are there in 88 g of CO2? (Mr = 44). Give the number only.",
+        question: "How many moles are there in 88 g of CO2? (Mr = 44). Give the number only.", higherOnly: true,
         accept: [
           "2",
         ],
         answer: "moles = mass ÷ Mr = 88 ÷ 44 = 2 mol. This is the single most useful equation in the whole topic, so learn the triangle: mass on top, moles and Mr underneath.",
       },
       {
-        question: "What is the mass of 0.5 mol of NaCl? (Mr = 58.5). Give the number of grams only.",
+        question: "What is the mass of 0.5 mol of NaCl? (Mr = 58.5). Give the number of grams only.", higherOnly: true,
         accept: [
           "29.25",
         ],
         answer: "mass = moles x Mr = 0.5 x 58.5 = 29.25 g. Rearranging is easier if you write the equation out first rather than trying to do it in your head.",
       },
       {
-        question: "0.5 mol of a solute is dissolved to make 250 cm3 of solution. What is the concentration in mol/dm3? Give the number only.",
+        question: "0.5 mol of a solute is dissolved to make 250 cm3 of solution. What is the concentration in mol/dm3? Give the number only.", higherOnly: true,
         accept: [
           "2",
         ],
@@ -4911,7 +4919,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "High atom economy means less waste, which matters for cost and the environment. It is a property of the equation, not of the practical work.",
       },
       {
-        question: "Which quantity is the LIMITING reactant?",
+        question: "Which quantity is the LIMITING reactant?", higherOnly: true,
         choices: [
           "The one completely used up first",
           "The one present in the greatest mass",
@@ -5016,11 +5024,11 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "Percentage yield compares what you actually got with what that reaction could have given, so it says nothing about how much of the reactant mass was destined to become waste. Atom economy compares the mass of the useful product with the mass of everything produced, so a low value means most of the raw material ends up as by-product no matter how well the reaction runs. A process could convert 95% of its theoretical yield and still throw away three quarters of the atoms it started with. That means higher raw material costs, more waste to dispose of and a worse environmental footprint. (Mark this one yourself.)",
       },
       {
-        question: "Explain what is meant by the limiting reactant, and why adding more of the other reactant does not increase the mass of product.",
+        question: "Explain what is meant by the limiting reactant, and why adding more of the other reactant does not increase the mass of product.", higherOnly: true,
         answer: "The limiting reactant is the one that is completely used up first, and it therefore fixes how much product can be made. Once it has gone the reaction stops, however much of the other reactant is still sitting in the flask. The extra reactant is said to be in excess and simply remains unchanged at the end. This is why a reacting mass calculation must always be based on the limiting reactant, not on whichever mass the question gives first. (Mark this one yourself.)",
       },
       {
-        question: "Explain why relative formula mass has no units while the mass of one mole of the same substance is measured in grams.",
+        question: "Explain why relative formula mass has no units while the mass of one mole of the same substance is measured in grams.", higherOnly: true,
         answer: "Relative formula mass is a ratio: it compares the mass of a formula unit with one twelfth of the mass of a carbon-12 atom. Dividing a mass by a mass cancels the units, so Mr is just a number and writing grams after it is wrong. Molar mass is a different quantity — the mass of 6.02 × 10²³ formula units — and that is a real mass, measured in grams per mole. The two share the same numerical value, which is why they are so easily confused. (Mark this one yourself.)",
       },
       {
@@ -5418,7 +5426,8 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         ],
       },
       {
-        heading: "Strong and weak acids",
+        heading: "Higher tier: strong and weak acids",
+        higherOnly: true,
         points: [
           "A STRONG acid is fully ionised in water — every molecule releases its H⁺. Hydrochloric, nitric and sulfuric acids are strong.",
           "A WEAK acid is only partially ionised. Ethanoic, citric and carbonic acids are weak.",
@@ -5573,13 +5582,13 @@ export const CHEMISTRY: Record<string, TopicContent> = {
           "Magnesium chloride, plus hydrogen gas. The metal gives the first name and the acid gives the second.",
       },
       {
-        question: "What is an acid that is fully ionised in water called?",
+        question: "What is an acid that is fully ionised in water called?", higherOnly: true,
         accept: ["strong", "a strong acid", "strong acid"],
         answer:
           "A strong acid — hydrochloric, nitric and sulfuric are the three to know. Weak acids such as ethanoic are only partially ionised.",
       },
       {
-        question: "Is 'concentrated' the same as 'strong'? Answer yes or no.",
+        question: "Is 'concentrated' the same as 'strong'? Answer yes or no.", higherOnly: true,
         accept: ["no", "n"],
         answer:
           "No. Strong describes how fully the acid ionises; concentrated describes how much is dissolved in a given volume. A dilute strong acid is perfectly possible.",
@@ -5603,7 +5612,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
           "To make certain every bit of acid reacts, so none is left to contaminate the salt. The leftover solid base is then filtered off.",
       },
       {
-        question: "If pH falls from 4 to 3, by what factor does the hydrogen ion concentration increase? Give the number only.",
+        question: "If pH falls from 4 to 3, by what factor does the hydrogen ion concentration increase? Give the number only.", higherOnly: true,
         accept: ["10", "ten"],
         answer:
           "10. Each whole pH unit represents a tenfold change in hydrogen ion concentration, which is why the scale is so compressed.",
@@ -5614,28 +5623,28 @@ export const CHEMISTRY: Record<string, TopicContent> = {
           "Warm the dilute sulfuric acid gently, then add copper oxide a little at a time, stirring, until no more dissolves — this excess guarantees all the acid has reacted, so none is left to contaminate the product. Filter the mixture to remove the unreacted copper oxide, keeping the blue filtrate. Heat the filtrate gently until the solution is saturated, showing crystals beginning to form at the edge, then stop heating and leave it to crystallise slowly. Finally pat the crystals dry between filter papers. Mark this one yourself: excess and the REASON for it, filtering, crystallising and drying are the four stages worth credit.",
       },
       {
-        question: "How many moles of NaOH are in 25.0 cm3 of 0.100 mol/dm3 solution? Give the number only.",
+        question: "How many moles of NaOH are in 25.0 cm3 of 0.100 mol/dm3 solution? Give the number only.", higherOnly: true,
         accept: [
           "0.0025",
         ],
         answer: "moles = concentration x volume in dm3 = 0.100 x 0.0250 = 0.0025 mol. Dividing the cm3 by 1000 first is the step people forget under time pressure.",
       },
       {
-        question: "0.0025 mol of HCl is contained in 20.0 cm3 of solution. What is its concentration in mol/dm3? Give the number only.",
+        question: "0.0025 mol of HCl is contained in 20.0 cm3 of solution. What is its concentration in mol/dm3? Give the number only.", higherOnly: true,
         accept: [
           "0.125",
         ],
         answer: "concentration = moles ÷ volume = 0.0025 ÷ 0.0200 = 0.125 mol/dm3. This is the second half of every titration calculation.",
       },
       {
-        question: "What is the concentration in g/dm3 of a 0.5 mol/dm3 solution of NaOH? (Mr = 40). Give the number only.",
+        question: "What is the concentration in g/dm3 of a 0.5 mol/dm3 solution of NaOH? (Mr = 40). Give the number only.", higherOnly: true,
         accept: [
           "20",
         ],
         answer: "Multiply by the Mr: 0.5 x 40 = 20 g/dm3. Converting between mol/dm3 and g/dm3 is one multiplication in one direction and one division in the other.",
       },
       {
-        question: "How many moles are in 50 cm3 of a 2.0 mol/dm3 solution? Give the number only.",
+        question: "How many moles are in 50 cm3 of a 2.0 mol/dm3 solution? Give the number only.", higherOnly: true,
         accept: [
           "0.1",
         ],
@@ -5688,7 +5697,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "Hydrochloric gives chlorides, sulfuric gives sulfates, nitric gives nitrates. The acid decides the second half of the salt's name.",
       },
       {
-        question: "What distinguishes a STRONG acid from a CONCENTRATED one?",
+        question: "What distinguishes a STRONG acid from a CONCENTRATED one?", higherOnly: true,
         choices: [
           "Strong means fully ionised; concentrated means a lot of acid per volume",
           "They mean the same thing",
@@ -5701,7 +5710,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "You can have a dilute strong acid or a concentrated weak one. Strength is about ionisation, concentration is about amount.",
       },
       {
-        question: "As pH DECREASES by 1, the hydrogen ion concentration:",
+        question: "As pH DECREASES by 1, the hydrogen ion concentration:", higherOnly: true,
         choices: [
           "Increases tenfold",
           "Decreases tenfold",
@@ -5811,7 +5820,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         higherOnly: true,
       },
       {
-        question: "Explain the difference between a strong acid and a concentrated acid, and why a dilute strong acid can have a lower pH than a concentrated weak one.",
+        question: "Explain the difference between a strong acid and a concentrated acid, and why a dilute strong acid can have a lower pH than a concentrated weak one.", higherOnly: true,
         answer: "Strong describes how completely the acid ionises in water: a strong acid releases all of its hydrogen ions, while a weak acid only partly ionises and sits in equilibrium with un-ionised molecules. Concentrated describes how many moles of acid there are per dm³ of solution, which is about amount, not behaviour. pH depends only on the hydrogen ion concentration actually present. So a dilute strong acid that fully ionises can produce more hydrogen ions than a much more concentrated weak acid that barely ionises at all. (Mark this one yourself.)",
       },
       {
@@ -6242,9 +6251,9 @@ export const CHEMISTRY: Record<string, TopicContent> = {
       {
         heading: "Oxidation, reduction and rusting",
         points: [
-          "OXIDATION is loss of electrons or gain of oxygen; REDUCTION is gain of electrons or loss of oxygen.",
-          "OIL RIG: Oxidation Is Loss, Reduction Is Gain — of electrons.",
-          "In a displacement reaction one metal is oxidised while the other is reduced — a REDOX reaction.",
+          "OXIDATION is gain of oxygen; REDUCTION is loss of oxygen.",
+          "Higher tier: oxidation is also loss of electrons and reduction is gain of electrons — OIL RIG.",
+          "Higher tier: in a displacement reaction one metal is oxidised while the other is reduced — a REDOX reaction.",
           "RUSTING needs BOTH water AND oxygen. Remove either and iron does not rust.",
           "Prevention: barrier methods such as paint, oil or plastic; or sacrificial protection with a more reactive metal.",
           "GALVANISING coats iron with zinc, which is more reactive and so corrodes instead — sacrificial protection.",
@@ -6368,7 +6377,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
           "No. Copper, silver and gold sit below hydrogen and do not react with dilute acids — which is why copper is safe for water pipes.",
       },
       {
-        question: "In a displacement reaction, is the more reactive metal oxidised or reduced?",
+        question: "In a displacement reaction, is the more reactive metal oxidised or reduced?", higherOnly: true,
         accept: ["oxidised", "oxidized", "oxidation"],
         answer:
           "Oxidised — it loses electrons to form a positive ion. The less reactive metal's ion gains those electrons and is reduced.",
@@ -6392,7 +6401,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
           "Paint, oil, grease or a plastic coating. All work by keeping water and oxygen away from the iron surface.",
       },
       {
-        question: "Does reduction mean gaining or losing electrons?",
+        question: "Does reduction mean gaining or losing electrons?", higherOnly: true,
         accept: ["gaining", "gain", "gaining electrons", "gain of electrons", "gains"],
         answer:
           "Gaining — remember OIL RIG: Reduction Is Gain. In the oxygen sense, reduction is the LOSS of oxygen, which is worth keeping straight.",
@@ -6408,7 +6417,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
           "Set up three test tubes, each with an iron nail. In the first, leave the nail in ordinary water with air above it — this is the control and the nail should rust. In the second, use water that has been boiled to remove dissolved oxygen and cover it with a layer of oil to stop air redissolving, so the nail has water but no oxygen. In the third, place the nail in dry air with a drying agent such as calcium chloride and a bung, so it has oxygen but no water. After several days only the first nail should have rusted, showing that both are needed. Mark this one yourself: three tubes, each removing one variable, plus the expected result, is full marks.",
       },
       {
-        question: "What happens to a metal atom when it is OXIDISED?",
+        question: "What happens to a metal atom when it is OXIDISED?", higherOnly: true,
         choices: [
           "It loses electrons",
           "It gains electrons",
@@ -6573,7 +6582,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "Both coatings start as a barrier that keeps oxygen and water away from the iron. Zinc is more reactive than iron, so where the coating is broken the zinc loses electrons in preference and corrodes instead, and the iron is protected sacrificially. Tin is less reactive than iron, so at a scratch it is the iron that loses electrons, and the iron actually corrodes faster than it would with no coating at all. The barrier matters for both, but only zinc keeps working once that barrier fails. (Mark this one yourself.)",
       },
       {
-        question: "Explain, in terms of electrons, why a displacement reaction between a metal and a salt solution is a redox reaction, and why it is always the more reactive metal that is oxidised.",
+        question: "Explain, in terms of electrons, why a displacement reaction between a metal and a salt solution is a redox reaction, and why it is always the more reactive metal that is oxidised.", higherOnly: true,
         answer: "The metal atoms give up electrons to become positive ions, which is oxidation, and the metal ions already in solution take those electrons and become atoms, which is reduction. Both happen in the same reaction, so it is a redox reaction. Reactivity is essentially a measure of how readily a metal loses electrons, so the more reactive metal is the one that gives them up. The less reactive metal's ions accept them and are deposited as the solid element. (Mark this one yourself.)",
       },
       {
@@ -7135,7 +7144,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
           "Oxygen. Sulfate is not a halide, so the default applies and oxygen is produced from the hydroxide ions in the water.",
       },
       {
-        question: "Is the reaction at the cathode oxidation or reduction?",
+        question: "Is the reaction at the cathode oxidation or reduction?", higherOnly: true,
         accept: ["reduction", "reduced"],
         answer:
           "Reduction — positive ions GAIN electrons there. At the anode, negative ions lose electrons, which is oxidation.",
@@ -7160,35 +7169,35 @@ export const CHEMISTRY: Record<string, TopicContent> = {
           "In the solid, the aluminium and oxide ions are locked in fixed positions in the ionic lattice and cannot move. Electrolysis works by ions travelling to the electrodes, so if they cannot move, no current flows and no reaction happens. Melting the compound — or dissolving it — frees the ions so they can carry charge to the electrodes. Mark this one yourself: the mark is for ions being FREE TO MOVE, not just for 'it needs to be liquid'.",
       },
       {
-        question: "How many electrons are gained by each ion in the half equation Cu2+ + __ e- -> Cu? Give the number only.",
+        question: "How many electrons are gained by each ion in the half equation Cu2+ + __ e- -> Cu? Give the number only.", higherOnly: true,
         accept: [
           "2",
         ],
         answer: "2. The charge must balance: 2+ plus two negative electrons gives a neutral copper atom. Positive ions gain electrons at the cathode, which is reduction.",
       },
       {
-        question: "Aluminium ions have a 3+ charge. How many moles of electrons are needed to produce 3 mol of aluminium? Give the number only.",
+        question: "Aluminium ions have a 3+ charge. How many moles of electrons are needed to produce 3 mol of aluminium? Give the number only.", higherOnly: true,
         accept: [
           "9",
         ],
         answer: "Each Al3+ needs 3 electrons, so 3 mol of aluminium needs 3 x 3 = 9 mol of electrons. That electron demand is exactly why aluminium extraction uses so much electricity.",
       },
       {
-        question: "0.5 mol of copper is deposited at a cathode. What mass is this in grams? (Ar Cu = 63.5). Give the number only.",
+        question: "0.5 mol of copper is deposited at a cathode. What mass is this in grams? (Ar Cu = 63.5). Give the number only.", higherOnly: true,
         accept: [
           "31.75",
         ],
         answer: "mass = moles x Ar = 0.5 x 63.5 = 31.75 g.",
       },
       {
-        question: "What volume, in dm3, does 0.25 mol of chlorine gas occupy at room temperature and pressure? (1 mol = 24 dm3). Give the number only.",
+        question: "What volume, in dm3, does 0.25 mol of chlorine gas occupy at room temperature and pressure? (1 mol = 24 dm3). Give the number only.", higherOnly: true,
         accept: [
           "6",
         ],
         answer: "volume = moles x 24 = 0.25 x 24 = 6 dm3. The 24 dm3 figure applies to any gas at RTP, which is why the identity of the gas does not appear in the calculation.",
       },
       {
-        question: "In the half equation 2Cl- -> Cl2 + __ e-, how many electrons are released? Give the number only.",
+        question: "In the half equation 2Cl- -> Cl2 + __ e-, how many electrons are released? Give the number only.", higherOnly: true,
         accept: [
           "2",
         ],
@@ -7277,7 +7286,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "Oxygen. The negative ions available are OH⁻ and SO₄²⁻, and sulfate is too stable to be discharged, so hydroxide ions give up electrons instead: 4OH⁻ → O₂ + 2H₂O + 4e⁻.",
       },
       {
-        question: "Calculate the total number of electrons transferred when one formula unit of Al₂O₃ is fully electrolysed.",
+        question: "Calculate the total number of electrons transferred when one formula unit of Al₂O₃ is fully electrolysed.", higherOnly: true,
         accept: [
           "6",
         ],
@@ -7368,7 +7377,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "One cheap and effectively unlimited raw material, sea water, yields three products that are all in demand. Chlorine from the anode is used to sterilise drinking water and to make bleach and PVC. Hydrogen from the cathode is used in the manufacture of ammonia and as a fuel. The sodium hydroxide left in solution is used to make soaps, detergents and paper. Almost nothing is wasted, which is what makes the economics work. (Mark this one yourself.)",
       },
       {
-        question: "Explain why oxidation always happens at the anode and reduction always at the cathode, in terms of where electrons go.",
+        question: "Explain why oxidation always happens at the anode and reduction always at the cathode, in terms of where electrons go.", higherOnly: true,
         answer: "The power supply pulls electrons away from the anode, so that electrode is short of electrons and is positive. Negative ions are attracted to it and give up their electrons there, and loss of electrons is oxidation. The same electrons are pushed onto the cathode, making it negative, so positive ions are attracted and take electrons from it, and gain of electrons is reduction. The two must happen together, because every electron released at the anode is one delivered at the cathode. (Mark this one yourself.)",
       },
       {
@@ -7557,7 +7566,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         higherOnly: true,
       },
       {
-        question: "At the anode, negative ions:",
+        question: "At the anode, negative ions:", higherOnly: true,
         choices: [
           "Gain electrons",
           "Gain protons",
@@ -7773,7 +7782,8 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         ],
       },
       {
-        heading: "Bond energies",
+        heading: "Higher tier: bond energies",
+        higherOnly: true,
         points: [
           "BREAKING bonds is always ENDOTHERMIC — energy must be supplied.",
           "MAKING bonds is always EXOTHERMIC — energy is released.",
@@ -7870,13 +7880,13 @@ export const CHEMISTRY: Record<string, TopicContent> = {
           "Endothermic — the temperature FALLS, because energy is taken from the surroundings. Thermal decomposition is the classic example.",
       },
       {
-        question: "Is breaking a bond exothermic or endothermic?",
+        question: "Is breaking a bond exothermic or endothermic?", higherOnly: true,
         accept: ["endothermic"],
         answer:
           "Endothermic — energy must be supplied to pull a bond apart. Making bonds is exothermic, releasing energy. There are no exceptions.",
       },
       {
-        question: "Is making a bond exothermic or endothermic?",
+        question: "Is making a bond exothermic or endothermic?", higherOnly: true,
         accept: ["exothermic"],
         answer:
           "Exothermic — energy is released when a bond forms. This pair of facts underlies every bond energy calculation.",
@@ -7912,13 +7922,13 @@ export const CHEMISTRY: Record<string, TopicContent> = {
           "Exothermic. A negative value means energy was released to the surroundings. Always state which it is in words as well as the number.",
       },
       {
-        question: "Bonds broken need 500 kJ/mol and bonds made release 620 kJ/mol. Calculate the overall energy change. Give the number only, with its sign.",
+        question: "Bonds broken need 500 kJ/mol and bonds made release 620 kJ/mol. Calculate the overall energy change. Give the number only, with its sign.", higherOnly: true,
         accept: ["-120"],
         answer:
           "−120 kJ/mol. Energy change = broken − made = 500 − 620 = −120. Negative, so exothermic.",
       },
       {
-        question: "Bonds broken need 700 kJ/mol and bonds made release 640 kJ/mol. Calculate the overall energy change. Give the number only, with its sign.",
+        question: "Bonds broken need 700 kJ/mol and bonds made release 640 kJ/mol. Calculate the overall energy change. Give the number only, with its sign.", higherOnly: true,
         accept: ["60", "+60"],
         answer:
           "+60 kJ/mol. 700 − 640 = +60. Positive, so this reaction is endothermic and the surroundings would cool.",
@@ -7942,7 +7952,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
           "Thermal decomposition, or citric acid reacting with sodium hydrogencarbonate — the reaction used in sports injury cold packs.",
       },
       {
-        question: "Explain why a reaction is exothermic in terms of bond breaking and bond making. Write two or three sentences.",
+        question: "Explain why a reaction is exothermic in terms of bond breaking and bond making. Write two or three sentences.", higherOnly: true,
         answer:
           "Breaking the bonds in the reactants requires energy to be supplied, which is endothermic, while forming the bonds in the products releases energy, which is exothermic. In an exothermic reaction the energy released when the new bonds form is GREATER than the energy needed to break the old ones. The surplus is transferred to the surroundings, which is why the temperature rises and the overall energy change is negative. Mark this one yourself: the comparison between the two quantities is the mark, not just the definitions.",
       },
@@ -7952,7 +7962,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
           "A catalyst provides an alternative reaction pathway with a lower activation energy, so a greater proportion of the colliding particles have enough energy to react and the reaction proceeds faster. It is not used up in the process, so a small amount works indefinitely. The energy of the reactants and the energy of the products are unchanged — only the height of the hump between them is reduced — so the overall energy change is exactly the same as it would be without the catalyst. Mark this one yourself: the alternative pathway AND the unchanged start and end levels are both needed.",
       },
       {
-        question: "Breaking bonds requires 678 kJ and making bonds releases 862 kJ. What is the overall energy change in kJ/mol? Give the number, including the sign.",
+        question: "Breaking bonds requires 678 kJ and making bonds releases 862 kJ. What is the overall energy change in kJ/mol? Give the number, including the sign.", higherOnly: true,
         accept: [
           "-184",
         ],
@@ -7966,7 +7976,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "Exothermic. A negative value means more energy was released making bonds than was absorbed breaking them, so energy left the system and the surroundings warm up.",
       },
       {
-        question: "Breaking bonds absorbs 2000 kJ and forming bonds releases 2300 kJ. What is the energy change in kJ/mol? Give the number, including the sign.",
+        question: "Breaking bonds absorbs 2000 kJ and forming bonds releases 2300 kJ. What is the energy change in kJ/mol? Give the number, including the sign.", higherOnly: true,
         accept: [
           "-300",
         ],
@@ -7980,7 +7990,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "q = 50 x 4.2 x 20 = 4200 J. Note that m is the mass of the WATER being heated, not the mass of the reacting chemical.",
       },
       {
-        question: "Breaking bonds absorbs 1500 kJ and forming bonds releases 1200 kJ. What is the SIZE of the energy change in kJ/mol? Give the number only.",
+        question: "Breaking bonds absorbs 1500 kJ and forming bonds releases 1200 kJ. What is the SIZE of the energy change in kJ/mol? Give the number only.", higherOnly: true,
         accept: [
           "300",
         ],
@@ -8039,7 +8049,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "A catalyst is not consumed and does not change the overall energy change — only how easily the reaction gets started.",
       },
       {
-        question: "Bond breaking and bond making are, respectively:",
+        question: "Bond breaking and bond making are, respectively:", higherOnly: true,
         choices: [
           "Endothermic and exothermic",
           "Exothermic and endothermic",
@@ -8073,7 +8083,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "20°C. Rearranging q = mcΔT means dividing the energy by mass times specific heat capacity, so 4200 ÷ 210.",
       },
       {
-        question: "Burning 0.25 mol of a fuel releases 320 kJ. Calculate the energy released per mole, in kJ/mol.",
+        question: "Burning 0.25 mol of a fuel releases 320 kJ. Calculate the energy released per mole, in kJ/mol.", higherOnly: true,
         accept: [
           "1280",
         ],
@@ -8135,7 +8145,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         higherOnly: true,
       },
       {
-        question: "Explain how a reaction can be endothermic overall, given that making bonds always releases energy.",
+        question: "Explain how a reaction can be endothermic overall, given that making bonds always releases energy.", higherOnly: true,
         answer: "Every reaction both breaks bonds, which takes energy in, and makes bonds, which gives energy out, and the overall change is the difference between the two totals. If the energy needed to break the reactant bonds is greater than the energy released when the product bonds form, the reaction has to take the shortfall from its surroundings. That is what makes it endothermic, and why the temperature of the surroundings falls. Bond making is still exothermic — it is simply not enough to pay for the bond breaking. (Mark this one yourself.)",
       },
       {
@@ -8876,7 +8886,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "20 cm³. Rearranging, volume = rate × time, so 0.8 × 25 cm³ is collected.",
       },
       {
-        question: "Calculate the mean rate of reaction, in mol/s, if 0.06 mol of gas is produced in 150 s.",
+        question: "Calculate the mean rate of reaction, in mol/s, if 0.06 mol of gas is produced in 150 s.", higherOnly: true,
         accept: [
           "0.0004",
           "4x10^-4",
@@ -9562,7 +9572,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "Dynamic means still happening. Equilibrium means the rates match, so concentrations stay constant — not that they are equal to each other.",
       },
       {
-        question: "If the forward reaction is exothermic, RAISING the temperature will:",
+        question: "If the forward reaction is exothermic, RAISING the temperature will:", higherOnly: true,
         choices: [
           "Shift the equilibrium towards the reactants",
           "Shift it towards the products",
@@ -9575,7 +9585,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "The system opposes the change by favouring the endothermic direction, which here is the reverse reaction.",
       },
       {
-        question: "Increasing the pressure shifts a gaseous equilibrium towards:",
+        question: "Increasing the pressure shifts a gaseous equilibrium towards:", higherOnly: true,
         choices: [
           "The side with fewer gas molecules",
           "The side with more gas molecules",
@@ -9640,7 +9650,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         higherOnly: true,
       },
       {
-        question: "N₂ + 3H₂ ⇌ 2NH₃. Calculate the mass of ammonia that 28 tonnes of nitrogen would give at 100% conversion. (Mr: N₂ = 28, NH₃ = 17)",
+        question: "N₂ + 3H₂ ⇌ 2NH₃. Calculate the mass of ammonia that 28 tonnes of nitrogen would give at 100% conversion. (Mr: N₂ = 28, NH₃ = 17)", higherOnly: true,
         accept: [
           "34",
         ],
@@ -9685,7 +9695,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         higherOnly: true,
       },
       {
-        question: "A 2.0 dm³ vessel at equilibrium holds 0.80 mol of N₂O₄ and 0.40 mol of NO₂. Calculate the percentage of the molecules present that are NO₂, to one decimal place.",
+        question: "A 2.0 dm³ vessel at equilibrium holds 0.80 mol of N₂O₄ and 0.40 mol of NO₂. Calculate the percentage of the molecules present that are NO₂, to one decimal place.", higherOnly: true,
         accept: [
           "33.3",
         ],
@@ -9699,7 +9709,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "36%. The five water molecules weigh 5 × 18 = 90, and the whole crystal weighs 160 + 90 = 250. The water is therefore (90 ÷ 250) × 100 = 36% of the mass, which is the mass a heated sample should lose.",
       },
       {
-        question: "Explain why the Haber process uses a pressure of about 200 atmospheres rather than the highest pressure the equipment could manage.",
+        question: "Explain why the Haber process uses a pressure of about 200 atmospheres rather than the highest pressure the equipment could manage.", higherOnly: true,
         answer: "There are four molecules of gas on the reactant side and two on the product side, so higher pressure does shift the equilibrium towards ammonia and raise the yield. But very high pressures need thick-walled vessels and powerful compressors, which cost a great deal to build, to run and to maintain safely. Beyond a point the extra ammonia is worth less than the extra cost of getting it. About 200 atmospheres is the compromise where the value of the increased yield still outweighs what it takes to achieve. (Mark this one yourself.)",
       },
       {
@@ -9707,11 +9717,11 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "A catalyst lowers the activation energy for both the forward and the reverse reaction by the same amount, so it speeds both up equally and the position of equilibrium is unchanged. What it does change is how quickly equilibrium is reached, which matters enormously when the plant is running continuously. Without it the compromise temperature of 450°C would give an unworkably slow rate, and a higher temperature would lower the yield further. The catalyst therefore lets the plant use a cooler, higher-yielding temperature and still produce ammonia fast enough to be profitable. (Mark this one yourself.)",
       },
       {
-        question: "A sealed tube containing brown NO₂ in equilibrium with colourless N₂O₄ turns paler when stood in iced water. Explain what this shows about the forward reaction.",
+        question: "A sealed tube containing brown NO₂ in equilibrium with colourless N₂O₄ turns paler when stood in iced water. Explain what this shows about the forward reaction.", higherOnly: true,
         answer: "Paler means less of the brown NO₂ and more of the colourless N₂O₄, so cooling has shifted the position of equilibrium towards the products of the forward reaction. Lowering the temperature removes energy from the system, and the equilibrium responds by favouring the direction that releases energy. The forward reaction must therefore be the exothermic one, with a negative energy change. Warming the tube again would drive it back and the brown colour would deepen. (Mark this one yourself.)",
       },
       {
-        question: "Explain why adding more of one reactant to a reversible reaction at equilibrium increases the amount of product, in terms of the two rates.",
+        question: "Explain why adding more of one reactant to a reversible reaction at equilibrium increases the amount of product, in terms of the two rates.", higherOnly: true,
         answer: "At equilibrium the forward and reverse reactions are happening at exactly the same rate, so the amounts of everything stay constant. Adding more reactant raises the concentration on that side, so collisions between reactant particles become more frequent and the forward rate rises above the reverse rate. Product therefore builds up faster than it breaks down, until the rising product concentration has raised the reverse rate to match. A new equilibrium is then reached with more product present than before. (Mark this one yourself.)",
       },
       {
@@ -10246,7 +10256,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
       },
       {
         question: "What colour does bromine water turn when it reacts with an alkene?",
-        accept: ["colourless", "colorless", "clear", "decolourised"],
+        accept: ["colourless", "colorless", "decolourised", "decolorised"],
         answer:
           "Colourless, from orange. Note that 'clear' is not the same word as 'colourless' — orange bromine water is already clear.",
       },
@@ -10847,7 +10857,8 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         ],
       },
       {
-        heading: "Condensation polymerisation",
+        heading: "Higher tier: condensation polymerisation",
+        higherOnly: true,
         points: [
           "Condensation polymerisation involves monomers with TWO functional groups, one at each end.",
           "Each time a bond forms, a small molecule — usually WATER — is lost.",
@@ -10862,7 +10873,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
           "DNA is a polymer of nucleotides, arranged as two strands in a double helix.",
           "PROTEINS are polymers of amino acids.",
           "STARCH and CELLULOSE are polymers of glucose — the same monomer joined differently.",
-          "These are all natural condensation polymers, made in living organisms.",
+          "These are all natural polymers, made in living organisms.",
           "That the same monomer can build both digestible starch and indigestible cellulose is a good illustration of structure determining properties.",
         ],
       },
@@ -10959,7 +10970,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
           "One — just the polymer. Condensation polymerisation makes two, because a small molecule is lost each time a bond forms.",
       },
       {
-        question: "What small molecule is usually lost during condensation polymerisation?",
+        question: "What small molecule is usually lost during condensation polymerisation?", higherOnly: true,
         accept: ["water", "h2o", "h₂o"],
         answer:
           "Water. Losing a small molecule at every join is exactly what distinguishes condensation from addition polymerisation.",
@@ -11025,7 +11036,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
           "It saves raw materials and crude oil, uses less energy than making new plastic, and reduces the amount going to landfill.",
       },
       {
-        question: "Explain the difference between addition and condensation polymerisation. Write three sentences.",
+        question: "Explain the difference between addition and condensation polymerisation. Write three sentences.", higherOnly: true,
         answer:
           "In addition polymerisation the monomers are alkenes, and their carbon-carbon double bonds open up so the monomers join directly to one another — the polymer is the only product. In condensation polymerisation each monomer has two functional groups, and every time two monomers join a small molecule, usually water, is lost. So condensation produces two products, the polymer and the small molecule, whereas addition produces only one. Mark this one yourself: the number of products, and the need for a double bond in addition, are the two key differences.",
       },
@@ -11123,7 +11134,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "1500. Divide the mass of the whole chain by the mass of one unit: 42,000 ÷ 28. Chains of this length are why poly(ethene) is a solid while ethene is a gas.",
       },
       {
-        question: "Calculate how many water molecules are released when 50 monomer units join end to end to form one condensation polymer chain.",
+        question: "Calculate how many water molecules are released when 50 monomer units join end to end to form one condensation polymer chain.", higherOnly: true,
         accept: [
           "49",
         ],
@@ -11153,7 +11164,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "1.26 tonnes. Addition polymerisation keeps every atom, so the theoretical mass of polymer equals the mass of monomer, 1.4 tonnes, and the atom economy = 100%. At 90% yield the mass actually obtained is 0.90 × 1.4 = 1.26 tonnes.",
       },
       {
-        question: "A polyester chain forms from 200 monomers of Mr 166 and 200 of Mr 62, losing one water molecule at every link. Calculate the relative molecular mass of the chain. (Mr: H₂O = 18)",
+        question: "A polyester chain forms from 200 monomers of Mr 166 and 200 of Mr 62, losing one water molecule at every link. Calculate the relative molecular mass of the chain. (Mr: H₂O = 18)", higherOnly: true,
         accept: [
           "38418",
           "38,418",
@@ -11161,7 +11172,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "38,418. The monomers together weigh (200 × 166) + (200 × 62) = 33,200 + 12,400 = 45,600. Four hundred units joined in a chain make 400 − 1 = 399 links, so 399 × 18 = 7182 of water is lost. The chain is therefore 45,600 − 7182 = 38,418.",
       },
       {
-        question: "Glycine is an amino acid, H₂NCH₂COOH. Calculate the percentage by mass of nitrogen in it, to one decimal place. (Ar: H = 1, C = 12, N = 14, O = 16)",
+        question: "Glycine is an amino acid, H₂NCH₂COOH. Calculate the percentage by mass of nitrogen in it, to one decimal place. (Ar: H = 1, C = 12, N = 14, O = 16)", higherOnly: true,
         accept: [
           "18.7",
         ],
@@ -11190,7 +11201,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "Biodegradation depends on microorganisms having enzymes that fit the bonds in the polymer and can break them. Starch is built from glucose units joined by links that organisms have evolved to digest, because starch is a food, so the enzymes are widespread. Poly(ethene) is a long carbon chain with only strong, unreactive C–C and C–H bonds and no such links anywhere along it. No common enzyme recognises that structure, so the polymer stays intact in landfill and in the sea for a very long time. (Mark this one yourself.)",
       },
       {
-        question: "Explain why addition polymerisation has an atom economy of 100% while condensation polymerisation does not.",
+        question: "Explain why addition polymerisation has an atom economy of 100% while condensation polymerisation does not.", higherOnly: true,
         answer: "In addition polymerisation the monomers' double bonds simply open up and join, so the only product is the polymer and every atom from the monomers ends up in it. Atom economy is the mass of the wanted product over the mass of all products, which comes to 100% when there is nothing else formed. Condensation polymerisation joins two functional groups and expels a small molecule, usually water, at every link. That water is a second product carrying away some of the starting mass, so the atom economy is below 100%, though it is still high because water is light. (Mark this one yourself.)",
       },
       {
@@ -11224,7 +11235,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "It opens up, so each carbon can bond to a neighbouring monomer. That is how the long chain forms.",
       },
       {
-        question: "A polyester is made from a diol and a:",
+        question: "A polyester is made from a diol and a:", higherOnly: true,
         choices: [
           "Dicarboxylic acid",
           "Alkene",
@@ -11237,7 +11248,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "Dicarboxylic acid, which has a −COOH group at each end. Each link to a diol releases a water molecule.",
       },
       {
-        question: "Which type of polymerisation makes a polyester?",
+        question: "Which type of polymerisation makes a polyester?", higherOnly: true,
         choices: [
           "Addition",
           "Cracking",
@@ -11341,7 +11352,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "C₂H₄, because the repeating unit has the same atoms as the ethene monomer, just drawn with single bonds.",
       },
       {
-        question: "How many functional groups does each condensation monomer have?",
+        question: "How many functional groups does each condensation monomer have?", higherOnly: true,
         choices: [
           "One",
           "Three",
@@ -11406,7 +11417,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "DNA is built from four different nucleotide monomers (one for each base). About 20 different amino acids make up proteins.",
       },
       {
-        question: "An amino acid contains which two functional groups?",
+        question: "An amino acid contains which two functional groups?", higherOnly: true,
         choices: [
           "–OH and –COOH",
           "–NH₂ and –COOH",
@@ -11484,7 +11495,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "Open the C=C of CH₂=CHCl and you get –CH₂–CHCl–, so the monomer is chloroethene and the polymer is PVC. Ethene has no chlorine atom.",
       },
       {
-        question: "Amino acids join together to make proteins by which process?",
+        question: "Amino acids join together to make proteins by which process?", higherOnly: true,
         choices: [
           "Addition",
           "Condensation",
@@ -13054,13 +13065,20 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         ],
       },
       {
-        heading: "Alternative extraction and life cycle assessment",
+        heading: "Higher tier: phytomining and bioleaching",
+        higherOnly: true,
         points: [
           "PHYTOMINING uses plants to absorb metal compounds from low-grade ore; the plants are burned and the ash processed.",
           "BIOLEACHING uses bacteria to produce solutions containing metal compounds.",
           "Both avoid the enormous energy and landscape damage of traditional mining, but they are slow.",
           "The metal can then be obtained by displacement with scrap iron, or by electrolysis.",
+        ],
+      },
+      {
+        heading: "Life cycle assessment",
+        points: [
           "A LIFE CYCLE ASSESSMENT judges the environmental impact at every stage: raw materials, manufacture, use and disposal.",
+          "Water use, energy use and some waste can be measured fairly easily, so those parts are objective.",
           "LCAs involve judgement as well as data — some impacts are hard to quantify, so they can be biased or used selectively for marketing.",
         ],
       },
@@ -13171,25 +13189,25 @@ export const CHEMISTRY: Record<string, TopicContent> = {
           "Anaerobically — without oxygen. The effluent, by contrast, is treated aerobically. Swapping these is the commonest error here.",
       },
       {
-        question: "What is the process of using plants to absorb metal compounds from low-grade ore called?",
+        question: "What is the process of using plants to absorb metal compounds from low-grade ore called?", higherOnly: true,
         accept: ["phytomining"],
         answer:
           "Phytomining. The plants are harvested and burned, and the metal compounds are then extracted from the ash.",
       },
       {
-        question: "What is the process of using bacteria to extract metals from low-grade ore called?",
+        question: "What is the process of using bacteria to extract metals from low-grade ore called?", higherOnly: true,
         accept: ["bioleaching"],
         answer:
           "Bioleaching. The bacteria produce solutions containing metal compounds, from which the metal can be obtained by displacement or electrolysis.",
       },
       {
-        question: "Give one advantage of phytomining over traditional mining.",
+        question: "Give one advantage of phytomining over traditional mining.", higherOnly: true,
         accept: ["less energy", "less damage", "low grade ore", "less landscape damage", "cheaper", "less pollution", "uses low grade ore"],
         answer:
           "It uses far less energy, causes much less damage to the landscape, and can extract metal from ore too low-grade to mine conventionally.",
       },
       {
-        question: "Give one disadvantage of phytomining and bioleaching.",
+        question: "Give one disadvantage of phytomining and bioleaching.", higherOnly: true,
         accept: ["slow", "takes a long time", "slower", "time", "low yield", "takes years"],
         answer:
           "Both are slow compared with traditional mining. That is the main practical reason they have not replaced it entirely.",
@@ -13249,7 +13267,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "Recycling aluminium uses a small fraction of the energy of extracting it by electrolysis, which is where most of the saving comes from.",
       },
       {
-        question: "What is PHYTOMINING?",
+        question: "What is PHYTOMINING?", higherOnly: true,
         choices: [
           "Using plants to absorb metal compounds from low-grade ore",
           "Mining with heavy machinery",
@@ -13302,7 +13320,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "500 tonnes. Divide the copper wanted by the fraction present: 4 ÷ 0.008. Shifting five hundred tonnes of rock for four of metal is exactly why phytomining and bioleaching are being developed.",
       },
       {
-        question: "Ash from a phytomining crop is 25% copper by mass. Calculate the mass of copper in 12 tonnes of ash.",
+        question: "Ash from a phytomining crop is 25% copper by mass. Calculate the mass of copper in 12 tonnes of ash.", higherOnly: true,
         accept: [
           "3",
         ],
@@ -13332,7 +13350,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "Reduce, reuse, recycle. Not making the object at all saves every stage; reusing it avoids repeating the manufacture; recycling still needs collection, sorting, transport and reprocessing, so it saves the least = it comes last of the three.",
       },
       {
-        question: "A 50 tonne batch of ore contains 0.6% copper, and phytomining recovers 70% of it. Calculate the mass of copper obtained, in kg.",
+        question: "A 50 tonne batch of ore contains 0.6% copper, and phytomining recovers 70% of it. Calculate the mass of copper obtained, in kg.", higherOnly: true,
         accept: [
           "210",
         ],
@@ -13376,7 +13394,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "The UK has plentiful fresh water in rivers, reservoirs and aquifers, so the salt content is already low and the job is to remove solids and kill microorganisms. That needs only filtration through beds of sand and gravel, followed by sterilisation with chlorine, ozone or ultraviolet light, which is cheap and uses little energy. A hot, dry country may have no fresh source and must start from sea water, where the problem is dissolved salt that no filter bed will remove. Desalination by distillation or reverse osmosis is required, and both use a great deal of energy, which makes the water far more expensive. (Mark this one yourself.)",
       },
       {
-        question: "Explain why phytomining and bioleaching are becoming more attractive to the mining industry, despite being slow.",
+        question: "Explain why phytomining and bioleaching are becoming more attractive to the mining industry, despite being slow.", higherOnly: true,
         answer: "The high-grade ores that traditional smelting depends on are running out, and what is left is low-grade rock where the metal is too dilute for conventional extraction to pay. Phytomining uses plants to concentrate the metal, and bioleaching uses bacteria to produce a leachate solution, so both can work on material that would otherwise be waste. Neither needs the huge temperatures of a furnace, so energy use and carbon dioxide emissions are much lower, and large-scale quarrying and its landscape damage can be avoided. The slowness is a real disadvantage, but it is weighed against ore that could not be used at all. (Mark this one yourself.)",
       },
       {
@@ -13501,7 +13519,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "Sedimentation: the sludge sinks to the bottom and the liquid effluent sits above it.",
       },
       {
-        question: "In phytomining, what happens to the plants after they absorb metal?",
+        question: "In phytomining, what happens to the plants after they absorb metal?", higherOnly: true,
         choices: [
           "Burned",
           "Eaten",
@@ -13514,7 +13532,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "Burned, and the metal compounds are then extracted from the ash.",
       },
       {
-        question: "Copper in a bioleaching solution can be displaced by adding:",
+        question: "Copper in a bioleaching solution can be displaced by adding:", higherOnly: true,
         choices: [
           "Silver",
           "Gold",
@@ -13527,7 +13545,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "Scrap iron, because iron is more reactive than copper and displaces it from its compounds.",
       },
       {
-        question: "Phytomining and bioleaching are used to extract metal from:",
+        question: "Phytomining and bioleaching are used to extract metal from:", higherOnly: true,
         choices: [
           "High-grade ore",
           "Pure metal",
@@ -13605,7 +13623,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "Water is passed through filter beds to remove solids, then sterilised to kill microbes. Distillation and desalination are for salty water.",
       },
       {
-        question: "In bioleaching, bacteria produce a solution of metal compounds called:",
+        question: "In bioleaching, bacteria produce a solution of metal compounds called:", higherOnly: true,
         choices: [
           "Effluent",
           "Sludge",
@@ -13683,7 +13701,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
         answer: "Glass is crushed and melted to make new glass products, which needs less energy than making it from raw materials. Electrolysis is for extracting metals.",
       },
       {
-        question: "Phytomining and bioleaching are mainly used to extract which metal?",
+        question: "Phytomining and bioleaching are mainly used to extract which metal?", higherOnly: true,
         choices: [
           "Aluminium",
           "Iron",
@@ -13767,9 +13785,9 @@ export const CHEMISTRY: Record<string, TopicContent> = {
       {
         heading: "The required practicals",
         points: [
-          "Any required practical can appear in either paper.",
+          "Each practical is examined in the paper that covers its topic. On AQA, Paper 1 has making a salt, titration, electrolysis and temperature change; Paper 2 has rates, chromatography, tests for ions and water purification.",
           "Learn each as: the variables, the method in order, the expected results, and the main sources of error.",
-          "Making a soluble salt, titration, electrolysis, temperature change, rates of reaction, chromatography and water purification are the core ones.",
+          "Titration and tests for ions are in separate Chemistry only, not Combined Science.",
           "Be ready to identify an anomaly, suggest an improvement and name specific control variables.",
           "Know the safety precautions: eye protection, care with acids, and ventilation for chlorine.",
         ],
