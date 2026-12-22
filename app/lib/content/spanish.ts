@@ -6423,6 +6423,16 @@ export const SPANISH: Record<string, TopicContent> = {
       "This final revision topic focuses on exam technique — reading for gist versus detail, structuring an extended writing answer, and common exam command words — plus a grammar recap covering the imperfect tense for description in the past and simple subjunctive-flavoured set phrases used for opinions, and its practice questions deliberately mix content from right across the whole GCSE Spanish course.",
     keyFacts: [
       {
+        heading: "What the exam looks like now",
+        points: [
+          "GCSE Spanish changed for exams from summer 2026. Every board now has a DICTATION in the listening exam and a READ ALOUD task in the speaking exam.",
+          "Dictation: you write down short Spanish sentences you hear. On AQA you hear each one three times, and spelling counts.",
+          "Reading aloud: you read a short Spanish text out loud and are marked on pronunciation. On AQA you then answer four questions about its topic. The other speaking tasks are a role-play and talking about photos.",
+          "Reading includes a translation INTO English, and writing includes a translation INTO Spanish.",
+          "The words come from a set list: about 1,200 at Foundation and 1,700 at Higher. Your exam board publishes it for free, so it is the best thing to learn from.",
+        ],
+      },
+      {
         heading: "Reading for gist vs detail",
         points: [
           "Reading for gist means getting the overall topic and main idea of a text quickly, useful for matching headlines or general true/false questions.",
@@ -6443,6 +6453,7 @@ export const SPANISH: Record<string, TopicContent> = {
       {
         heading: "Common exam command words",
         points: [
+          "On the new AQA papers the instructions and questions are in English, so you will not meet these Spanish command words there. They are still worth knowing for class work and older papers.",
           "Describe (describe) asks for factual description, often of a picture or a person/place — usually answered with ser/estar/tener/hay plus adjectives.",
           "Compara (compare) asks you to directly contrast two things, ideally using structures like a diferencia de, mientras que or más...que.",
           "Da tu opinión sobre... (give your opinion on...) requires a clear opinion statement plus a justified reason, not just a description.",

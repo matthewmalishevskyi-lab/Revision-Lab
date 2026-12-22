@@ -879,7 +879,7 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
           "ZAKAH is giving a fixed share of surplus wealth to those in need, usually 2.5%.",
           "SAWM is fasting during the month of Ramadan from dawn until sunset.",
           "HAJJ is the pilgrimage to Makkah, expected once in a lifetime of those able to make it.",
-          "Shi'a Muslims observe the Ten Obligatory Acts, which include these duties alongside others.",
+          "Shi'a Muslims observe the Ten Obligatory Acts, which include salah, sawm, zakah and hajj, alongside others such as khums (a 20% tax) and jihad.",
         ],
       },
       {
@@ -955,7 +955,7 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
         question: "How many Pillars of Islam are there? Give the number only.",
         accept: ["5", "five"],
         answer:
-          "5 — Shahadah, Salah, Zakah, Sawm and Hajj. Shi'a Muslims follow the Ten Obligatory Acts, which include these duties.",
+          "5 — Shahadah, Salah, Zakah, Sawm and Hajj. Shi'a Muslims follow the Ten Obligatory Acts, which include the last four of these.",
       },
       {
         question: "What is the Muslim declaration of faith called?",
@@ -3958,7 +3958,7 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
           "MARRIAGE is a legally and, for believers, religiously recognised commitment between two people, traditionally understood by Christians and Muslims as intended to be lifelong.",
           "Christian weddings usually take place in a church and include vows made before God and the community; Muslim weddings (nikah) involve a marriage contract, a MAHR (a gift from the groom to the bride), and the consent of both parties.",
           "Purposes of marriage commonly cited include companionship, the proper context for sexual intimacy, and raising children within a stable, committed relationship.",
-          "The Church of England and most Christian denominations in England now conduct same-sex marriages or civil partnerships in some form, though Christian views on same-sex marriage remain divided — some churches fully affirm it, others do not permit it.",
+          "The Church of England and the Catholic Church do not marry same-sex couples (Church of England priests can say prayers of blessing for them in ordinary services). The Quakers, the Methodist Church and the United Reformed Church allow same-sex weddings. Christian views remain divided.",
           "Most traditional Islamic teaching holds that marriage should be between a man and a woman, though attitudes among individual Muslims, as in every religion, vary.",
           "Same-sex marriage has been legal in England and Wales since 2014; religious organisations are not required to conduct same-sex weddings, though some choose to.",
         ],
@@ -5873,7 +5873,7 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
           "POVERTY has many causes, including unemployment, low wages, disability, war, natural disaster, and unequal access to education and opportunity.",
           "EXPLOITATION is treating people unfairly to benefit from their work or vulnerability — for example paying unfairly low wages, unsafe working conditions, or human trafficking.",
           "Christian teaching commonly holds that wealth itself is not condemned, but the LOVE of money and failure to help those in need are — reflected in Jesus's teaching about the difficulty faced by 'a rich man' entering the kingdom of heaven and the parable of the rich fool.",
-          "Islamic teaching similarly holds wealth is a trust from Allah to be used responsibly, and strongly condemns exploitation, hoarding, and charging excessive interest (RIBA) as unjust.",
+          "Islamic teaching similarly holds wealth is a trust from Allah to be used responsibly, and strongly condemns exploitation, hoarding, and charging interest on loans (RIBA) as unjust.",
           "Both religions teach that helping the poor is not optional generosity but a genuine duty — expressed formally in Islam through Zakah, and in Christian tradition through TITHING and other giving.",
           "FAIR TRADE schemes, supported by many religious organisations, aim to ensure producers in poorer countries receive a fair price for their goods, addressing exploitation directly within global trade.",
         ],
@@ -5898,7 +5898,7 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
       { term: "Martin Luther King Jr", definition: "A Christian minister who led the US civil rights movement using religiously grounded non-violent protest." },
       { term: "Desmond Tutu", definition: "An Anglican archbishop and leading opponent of apartheid in South Africa, who later chaired its Truth and Reconciliation Commission." },
       { term: "Exploitation", definition: "Treating people unfairly to benefit from their work or vulnerability, such as unfair wages or unsafe conditions." },
-      { term: "Riba", definition: "Charging excessive interest, condemned as unjust in Islamic teaching." },
+      { term: "Riba", definition: "Interest charged on a loan, forbidden in Islamic teaching because it is seen as exploiting people in need." },
       { term: "Tithing", definition: "The Christian practice of giving a proportion of income, traditionally a tenth, to support the church and those in need." },
       { term: "Fair trade", definition: "Trade schemes ensuring producers in poorer countries receive a fair price for their goods, supported by many religious organisations." },
       { term: "Social justice", definition: "Fairness and equity in the distribution of wealth, opportunities and privileges within a society." },
@@ -5959,7 +5959,7 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
         answer: "Desmond Tutu, who later chaired South Africa's Truth and Reconciliation Commission.",
       },
       {
-        question: "What Islamic term describes charging excessive interest, condemned as unjust?",
+        question: "What Islamic term describes charging interest on loans, condemned as unjust?",
         accept: ["riba"],
         answer: "Riba — condemned in Islamic teaching as a form of exploitation.",
       },
@@ -6020,7 +6020,7 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
         question: "Which best describes fair trade schemes?",
         choices: [
           "Ensuring producers in poorer countries receive a fair price for their goods",
-          "A form of charging excessive interest",
+          "A form of charging interest on loans",
           "A religious ritual with no economic purpose",
           "A UK-only welfare programme",
         ],
@@ -6070,7 +6070,7 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
         accept: [
           "Sadaqah",
         ],
-        answer: "Sadaqah is any freely given charity or kind act. Khums is a required payment for Shi'a Muslims; riba is unfair interest, which Islam forbids.",
+        answer: "Sadaqah is any freely given charity or kind act. Khums is a required payment for Shi'a Muslims; riba is interest on loans, which Islam forbids.",
       },
       {
         question: "Which parable says whatever you do for the hungry or sick, you do for Jesus?",
@@ -6208,8 +6208,8 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
         right: "It means the right to practise, change or have no religion is protected — it does not require believers to abandon the conviction that their own faith is true.",
       },
       {
-        wrong: "Riba just means any interest at all, in any context.",
-        right: "Riba specifically refers to excessive or exploitative interest, condemned as unjust; the underlying concern is exploitation of the vulnerable, which is why it is treated so seriously.",
+        wrong: "Islam only forbids very high interest.",
+        right: "Most Muslim scholars teach that all interest on loans is riba and is forbidden, because it lets the rich profit from people in need. A minority argue the ban is only on exploitative interest.",
       },
     ],
   },
@@ -6589,24 +6589,24 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
 
   "religious-education/re-exam-practice": {
     summary:
-      "This topic is exam technique, not new content: how AQA Religious Studies A is structured, what each command word actually asks for, and how to answer the 5-mark 'contrasting beliefs' and 12-mark 'evaluate' questions that carry the most marks. It draws examples from across the whole RE course, so it doubles as a final synthesis of everything studied.",
+      "This topic is exam technique, not new content: how AQA Religious Studies A is structured, what each command word actually asks for, and how to answer the 6-mark 'explain two teachings' and 12-mark 'evaluate' questions that carry the most marks. It draws examples from across the whole RE course, so it doubles as a final synthesis of everything studied.",
     keyFacts: [
       {
         heading: "How the exam is structured",
         points: [
-          "AQA Religious Studies A is assessed by two papers: PAPER 1 covers the study of Christianity and Islam (beliefs, teachings and practices); PAPER 2 covers the six thematic studies.",
+          "AQA Religious Studies A is assessed by two papers: PAPER 1 covers the beliefs, teachings and practices of the two religions your school has chosen (this site covers Christianity and Islam); PAPER 2 has six themes, and you answer on FOUR of them.",
           "Each paper is split into sections, one per religion or theme, and each section follows the SAME pattern of question types and marks, so the technique learned for one applies to all of them.",
-          "Question types typically run: a 1-mark multiple choice, a 2-mark 'give two' question, a 4-mark 'explain two' question, a 5-mark question on contrasting beliefs, and a 12-mark evaluate question with 3 extra marks for spelling, punctuation and grammar and use of specialist vocabulary in Paper 2.",
+          "Since summer 2026 every section has five questions worth 1, 1, 4, 6 and 12 marks: a multiple choice, a 'give one', an 'explain two', an 'explain two' that also needs a source of authority, and an 'evaluate'. Up to 3 more marks are for spelling, punctuation and grammar in the 12-mark answers.",
           "Every topic studied — from what-is-religion through to sources of authority — can appear in either the beliefs/practices sections or woven into a thematic essay, which is why broad revision across all topics matters more in RE than memorising one topic deeply.",
           "Specialist vocabulary (tawhid, atonement, sanctity of life, and so on) is explicitly credited by examiners — using the correct term precisely is not decoration, it is markable content.",
-          "Time management matters: with several questions of increasing mark value in each section, spending too long on a 2-mark question at the expense of the 12-mark question is one of the most common ways marks are lost.",
+          "Time management matters: with several questions of increasing mark value in each section, spending too long on a 4-mark question at the expense of the 12-mark question is one of the most common ways marks are lost.",
         ],
       },
       {
         heading: "Command words",
         points: [
-          "'GIVE/NAME' (usually 1–2 marks) wants a short, direct fact — no explanation is needed or rewarded.",
-          "'EXPLAIN' (usually 4 or 5 marks) wants a point stated AND developed — a bare fact with no reasoning behind it will not access full marks.",
+          "'GIVE/NAME' (usually 1 mark) wants a short, direct fact — no explanation is needed or rewarded.",
+          "'EXPLAIN' (4 or 6 marks) wants a point stated AND developed — a bare fact with no reasoning behind it will not access full marks.",
           "'DESCRIBE/OUTLINE' wants accurate detail about a belief, teaching or practice, without necessarily requiring evaluation.",
           "'EVALUATE' (12 marks) wants arguments FOR and AGAINST a statement, reference to religious teaching, and a justified conclusion — description alone, however accurate, cannot reach the top band.",
           "Command words tell you exactly what the examiner is rewarding — writing a beautifully described answer to an 'evaluate' question, with no argument or conclusion, is a common way strong knowledge still loses marks.",
@@ -6614,12 +6614,12 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
         ],
       },
       {
-        heading: "The 5-mark 'contrasting beliefs' question",
+        heading: "The 4-mark and 6-mark 'explain two' questions",
         points: [
-          "This question type asks you to explain two beliefs that are similar or different between two religions (or two positions within one religion), WITH REFERENCE TO A SOURCE OF AUTHORITY.",
-          "A full-mark answer states each belief clearly, develops each with a sentence of explanation, and supports at least one of them with a named source of authority — a quotation, a named text, or a specific teaching.",
-          "'Reference to a source of authority' does not require a perfect word-for-word quotation — a clearly and correctly attributed teaching (for example, 'the Qur'an teaches...' or 'Jesus taught...') is enough to access that mark.",
-          "A common way to lose marks here is writing two beliefs that are not actually contrasting or comparable — read the question carefully to check both points genuinely relate to the same issue.",
+          "The 4-mark question asks for two ways a belief influences believers, or two DIFFERENT beliefs about an issue. Each one earns 1 mark if stated and 2 if explained in detail. No source is needed.",
+          "The 6-mark question asks for two teachings or beliefs AND tells you to refer to sacred writings or another source. The two beliefs earn up to 4 marks, and the source earns up to 2: name it and apply it to get both.",
+          "'Reference to a source of authority' does not require a perfect word-for-word quotation — a clearly and correctly attributed teaching (for example, 'the Qur'an teaches...' or 'Jesus taught...') is a start. Naming the source (the Qur'an, Genesis, the Sermon on the Mount) and saying what it shows is what earns both marks.",
+          "When the question says 'different beliefs', a common way to lose marks is giving two that agree. Check that your two points are about the same issue and really do differ.",
           "Example structure: 'Catholics believe X, based on [source]. In contrast, many Protestants believe Y, based on [source]. This shows...' — naming the SAME issue from two angles, not two unrelated facts.",
           "This is exactly the skill practised throughout this course whenever a topic said 'name the tradition, not just Christians' — the exam is directly testing that habit.",
         ],
@@ -6631,7 +6631,7 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
           "'Justified' means the conclusion follows from the arguments actually given in the answer — simply asserting an opinion at the end, unconnected to the points made, does not access the top marks.",
           "Each side of the argument should be at least TWO sentences: state the point, then explain WHY it supports or challenges the statement — a one-line assertion on each side will not reach the higher bands.",
           "Naming a specific belief, teaching, or named thinker (Aquinas, Hume, Martin Luther King Jr, a named quotation) on at least one side turns a general point into an evidenced one.",
-          "In Paper 2, three extra marks are available for the quality of written communication, including using specialist vocabulary accurately — so writing the strongest possible answer AND using key terms correctly both matter.",
+          "Up to three extra marks on each paper are for spelling, punctuation and grammar in the 12-mark answers, including using specialist vocabulary accurately — so writing the strongest possible answer AND using key terms correctly both matter.",
           "A workable closing sentence pattern: 'On balance, [X] is the stronger argument because...' — this shows the conclusion is REASONED, not just chosen at random at the end.",
         ],
       },
@@ -6648,15 +6648,15 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
       },
     ],
     flashcards: [
-      { term: "Paper 1", definition: "The AQA Religious Studies A paper covering the study of Christianity and Islam — beliefs, teachings and practices." },
-      { term: "Paper 2", definition: "The AQA Religious Studies A paper covering the six thematic studies." },
+      { term: "Paper 1", definition: "The AQA Religious Studies A paper on the beliefs, teachings and practices of the two religions your school studies, such as Christianity and Islam." },
+      { term: "Paper 2", definition: "The AQA Religious Studies A paper on the themes. There are six, and you answer on four." },
       { term: "Command word", definition: "The word in a question (give, explain, evaluate, and so on) that tells you exactly what kind of answer is required." },
       { term: "Evaluate", definition: "A command word requiring arguments for and against a statement, religious teaching, and a justified conclusion." },
       { term: "Justified conclusion", definition: "A final judgement that follows logically from the arguments actually given in the answer, not an unconnected opinion." },
-      { term: "Source of authority", definition: "A scripture, named teaching, or quotation used to support a stated belief, required for full marks on the 5-mark contrasting beliefs question." },
+      { term: "Source of authority", definition: "A scripture, named teaching, or quotation used to support a stated belief, worth up to 2 marks on the 6-mark question." },
       { term: "Specialist vocabulary", definition: "Correctly used technical religious terms (such as tawhid or atonement), explicitly credited by examiners." },
-      { term: "Contrasting beliefs question", definition: "A 5-mark question asking for two similar or different beliefs between or within religions, with reference to a source of authority." },
-      { term: "SPaG marks", definition: "Extra marks available in Paper 2 for accurate spelling, punctuation, grammar and specialist vocabulary." },
+      { term: "6-mark question", definition: "The AQA question asking you to explain two teachings or beliefs and refer to sacred writings or another source of authority. The source is worth up to 2 of the marks." },
+      { term: "SPaG marks", definition: "Up to 3 extra marks, given on the 12-mark answers, for accurate spelling, punctuation, grammar and specialist vocabulary." },
       { term: "Attribution", definition: "Naming WHO holds a belief (a denomination, a named scholar, a named tradition) rather than stating it as an unattributed fact — rewarded across every RE question type." },
       { term: "Developed point", definition: "A point that is stated and then explained with a reason or example, rather than left as a bare, undeveloped fact." },
       { term: "Non-religious view", definition: "A Humanist or other non-religious perspective, creditable on evaluate questions across every theme when relevant." },
@@ -6693,7 +6693,7 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
       {
         question: "Which AQA paper covers the study of Christianity and Islam — beliefs, teachings and practices?",
         accept: ["paper 1"],
-        answer: "Paper 1. Paper 2 covers the six thematic studies instead.",
+        answer: "Paper 1. Paper 2 is the thematic studies: six themes, of which you answer four.",
       },
       {
         question: "What word in a question tells you exactly what kind of answer is required?",
@@ -6701,9 +6701,9 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
         answer: "The command word — for example 'explain' or 'evaluate' — and each one requires a different style and structure of answer.",
       },
       {
-        question: "How many marks is the 'contrasting beliefs, with reference to a source of authority' question typically worth?",
-        accept: ["5", "five", "5 marks"],
-        answer: "5 marks — it requires two beliefs, each developed, with at least one supported by a named source of authority.",
+        question: "How many marks is the AQA question that asks you to refer to sacred writings or another source of authority?",
+        accept: ["6", "six", "6 marks"],
+        answer: "6 marks — up to 4 for two developed beliefs or teachings, and up to 2 for naming a source of authority and applying it. (Before 2026 this question was worth 5.)",
       },
       {
         question: "How many marks is the 'evaluate' question typically worth in each section?",
@@ -6726,12 +6726,12 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
         answer: "Attribution — naming WHO holds a belief, rather than stating it as an unattributed fact true of an entire religion.",
       },
       {
-        question: "What does a 'give' or 'name' command word (usually worth 1–2 marks) require?",
+        question: "What does a 'give' or 'name' command word (usually worth 1 mark) require?",
         accept: ["a short, direct fact", "a brief fact with no explanation needed"],
         answer: "A short, direct fact — no development or explanation is needed or rewarded at this level.",
       },
       {
-        question: "Which best describes what an 'explain' question (usually 4 or 5 marks) requires?",
+        question: "Which best describes what an 'explain' question (4 or 6 marks) requires?",
         choices: [
           "A point stated AND developed with reasoning",
           "A single one-word answer",
@@ -6753,7 +6753,7 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
         answer: "Accurate description alone is not the same as argument — an evaluate answer must show HOW each point supports or challenges the statement given.",
       },
       {
-        question: "Which best describes what 'reference to a source of authority' requires on the 5-mark question?",
+        question: "Which best describes what 'reference to a source of authority' requires on the 6-mark question?",
         choices: [
           "A clearly and correctly attributed teaching, quotation or named text supporting a stated belief",
           "A perfect word-for-word quotation with page number",
@@ -6761,7 +6761,7 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
           "A source of authority is never required for this question type",
         ],
         accept: ["A clearly and correctly attributed teaching, quotation or named text supporting a stated belief"],
-        answer: "A precise quotation is not required — a clearly and correctly attributed teaching (such as 'the Qur'an teaches...') is enough to access the mark.",
+        answer: "A precise quotation is not required — a clearly and correctly attributed teaching (such as 'the Qur'an teaches...') can earn credit. Naming the source and applying it to your point earns both marks.",
       },
       {
         question: "Which best explains why broad revision across ALL topics matters in RE, more than in some other subjects?",
@@ -6791,8 +6791,8 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
         answer: "Read and identify the command word — 'explain' and 'evaluate' require completely different answers even on the identical topic, so this is the cheapest exam-technique improvement available.",
       },
       {
-        question: "Explain what a full-mark answer to a 5-mark contrasting beliefs question needs. Write three or four sentences.",
-        answer: "It needs two beliefs that genuinely relate to the same issue, each stated clearly and developed with a sentence of explanation. At least one of the beliefs should be supported by a named source of authority — a quotation, a named text, or a clearly attributed teaching. The two beliefs should be correctly attributed to a specific religion, denomination or tradition, rather than left as a vague, unattributed claim. Mark this one yourself: two developed, correctly attributed beliefs on the same issue, with at least one source of authority named, is the full answer.",
+        question: "Explain what a full-mark answer to a 6-mark 'explain two teachings' question needs. Write three or four sentences.",
+        answer: "It needs two beliefs or teachings that answer the question, each stated clearly and developed with a sentence of explanation, which earns up to 4 marks. It also needs a named source of authority, such as the Qur'an or Genesis, applied to one of the beliefs, which earns up to 2 more. The two beliefs should be correctly attributed to a specific religion, denomination or tradition, rather than left as a vague, unattributed claim. Mark this one yourself: two developed, correctly attributed beliefs, with a source of authority named and applied, is the full answer.",
       },
       {
         question: "'Exam technique matters as much as subject knowledge in RE.' Evaluate this statement, giving arguments for and against.",
@@ -6809,7 +6809,7 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
         accept: [
           "1 mark",
         ],
-        answer: "Each AQA section opens with a one-mark multiple-choice question. The 'give two' question that follows is worth two marks.",
+        answer: "Each AQA section opens with a one-mark multiple-choice question. The 'give one' question that follows is also worth one mark.",
       },
       {
         question: "How many marks is AQA's question asking you to explain how a belief influences believers?",
@@ -6822,7 +6822,7 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
         accept: [
           "4 marks",
         ],
-        answer: "It is worth four marks: two marks per way, one for the point and one for developing it. The five-mark question also needs a source of authority.",
+        answer: "It is worth four marks: two marks per way, one for the point and one for developing it. The six-mark question also needs a source of authority.",
       },
       {
         question: "How long is each AQA GCSE Religious Studies A exam paper?",
@@ -6864,7 +6864,7 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
         answer: "Evaluate means arguing for and against, then giving a justified conclusion. Explain only asks you to develop points, without a final judgement.",
       },
       {
-        question: "In 'explain two contrasting beliefs', which pair would work?",
+        question: "In 'explain two different beliefs' about one issue, which pair would work?",
         choices: [
           "Catholic v Protestant",
           "Two Catholic views",
@@ -6874,7 +6874,7 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
         accept: [
           "Catholic v Protestant",
         ],
-        answer: "Contrasting means the beliefs must differ, such as Catholic and Protestant views. Two similar points earn little, even if each is accurate.",
+        answer: "The beliefs must really differ, such as Catholic and Protestant views on contraception. Two points that agree earn little, even if each is accurate.",
       },
       {
         question: "What share of the AQA GCSE Religious Studies grade is each of the two papers worth?",
@@ -6890,7 +6890,7 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
         answer: "There are two papers of equal weight: Paper 1 on the religions and Paper 2 on the themes, so each counts for half of the grade.",
       },
       {
-        question: "On AQA's 5-mark 'explain two beliefs' question, how many marks is the source of authority?",
+        question: "On AQA's 6-mark 'explain two beliefs' question, how many marks is the source of authority?",
         choices: [
           "1",
           "2",
@@ -6898,9 +6898,9 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
           "5",
         ],
         accept: [
-          "1",
+          "2",
         ],
-        answer: "Each developed belief earns up to 2 marks, and the fifth mark is for a relevant source of authority, such as a Bible or Qur'an teaching.",
+        answer: "Each developed belief earns up to 2 marks, and the last 2 are for naming a source of authority, such as the Bible or the Qur'an, and applying it.",
       },
       {
         question: "On a 4-mark AQA RS question, how many marks can each fully developed point earn?",
@@ -6939,7 +6939,7 @@ export const RELIGIOUS_EDUCATION: Record<string, TopicContent> = {
         accept: [
           "24",
         ],
-        answer: "Each section has questions worth 1, 2, 4, 5 and 12 marks, which add up to 24. The 12-mark evaluate question is half of that.",
+        answer: "Each section has questions worth 1, 1, 4, 6 and 12 marks, which add up to 24. The 12-mark evaluate question is half of that.",
       },
     ],
     misconceptions: [

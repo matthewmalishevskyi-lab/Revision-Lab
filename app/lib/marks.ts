@@ -105,11 +105,12 @@ const TARIFFS: Record<string, readonly number[]> = {
   // AQA 8132. No 3, no 7, no 8.
   business: [1, 2, 4, 5, 6, 9, 12],
 
-  // AQA 8062. A genuinely fixed structure: every question is 1 + 2 + 4 + 5 + 12.
-  // ⚠️ AQA's own HTML scheme-of-assessment page says "1, 1, 4, 6 and 12" and
-  // is WRONG; the specification PDF and the real 2022 and 2023 papers all say
-  // 1, 2, 4, 5, 12.
-  "religious-education": [1, 2, 4, 5, 12],
+  // AQA 8062. A genuinely fixed structure: every section is 1 + 1 + 4 + 6 + 12.
+  // ⚠️ IT CHANGED IN SUMMER 2026. Papers up to 2025 were 1 + 2 + 4 + 5 + 12, so
+  // an old past paper will look as if this line is wrong. AQA's notice of 14
+  // March 2025 ("Assessment Updates for 2026") and its 2026 specimen papers
+  // are the source.
+  "religious-education": [1, 4, 6, 12],
 
   // AQA 8100.
   citizenship: [1, 2, 4, 6, 8, 12],

@@ -165,8 +165,8 @@ export const FRENCH: Record<string, TopicContent> = {
       },
       {
         question: "Translate into French: 'My name is Anne and I am from Canada.'",
-        accept: ["je m'appelle anne et je suis du canada", "je mappelle anne et je suis du canada"],
-        answer: "Je m'appelle Anne et je suis du Canada — using s'appeler for 'my name is' and être for 'I am from', since nationality and origin are lasting facts about identity. Du is used before Canada because le Canada is masculine.",
+        accept: ["je m'appelle anne et je suis du canada", "je mappelle anne et je suis du canada", "je m'appelle anne et je viens du canada"],
+        answer: "Je m'appelle Anne et je suis du Canada — using s'appeler for 'my name is' and être for 'I am from'. Je viens du Canada, with venir, is just as good. Du is used before Canada because le Canada is masculine.",
       },
       {
         question: "Which French phrase is a casual way to ask 'How are you?'",
@@ -848,7 +848,7 @@ export const FRENCH: Record<string, TopicContent> = {
           "Time expressions: le week-end (at the weekend), tous les jours (every day), une fois par semaine (once a week), de temps en temps (from time to time).",
           "Adverbs of frequency: toujours (always), souvent (often), rarement (rarely) — these usually go straight after the verb: je joue souvent au tennis.",
           "Ne...jamais (never) wraps around the verb like ne...pas: je ne joue jamais au rugby (I never play rugby).",
-          "After a negative like ne...jamais or ne...pas, du/de la/des usually shrinks to just de: je ne fais jamais de sport (not de la sport).",
+          "After a negative like ne...jamais or ne...pas, du/de la/des usually shrinks to just de: je ne fais jamais de sport (not du sport).",
         ],
       },
       {
@@ -890,7 +890,7 @@ export const FRENCH: Record<string, TopicContent> = {
       },
       {
         tip: "After a negative, du/de la/des collapse to de.",
-        detail: "Je ne fais jamais de sport (not de la sport) — this small shift is easy to forget under exam pressure but is tested specifically because it shows real control of negation, not just vocabulary.",
+        detail: "Je ne fais jamais de sport (not du sport) — this small shift is easy to forget under exam pressure but is tested specifically because it shows real control of negation, not just vocabulary.",
       },
       {
         tip: "Give a reason with parce que to lift a hobby answer from basic to strong.",
@@ -1181,7 +1181,7 @@ export const FRENCH: Record<string, TopicContent> = {
       },
       {
         wrong: "Du, de la and des stay the same after a negative sentence.",
-        right: "After ne...pas or ne...jamais, du/de la/des collapse to plain de: je ne fais jamais de sport, not de la sport.",
+        right: "After ne...pas or ne...jamais, du/de la/des collapse to plain de: je ne fais jamais de sport, not du sport.",
       },
       {
         wrong: "Faire only means 'to make', so it can't be used for sport and hobbies.",
@@ -1614,7 +1614,7 @@ export const FRENCH: Record<string, TopicContent> = {
       { term: "se doucher", definition: "To have a shower — regular reflexive -er verb: je me douche, tu te douches." },
       { term: "se coucher", definition: "To go to bed — regular reflexive -er verb: je me couche, ils se couchent." },
       { term: "se réveiller", definition: "To wake up — distinct from se lever (to get up); you can réveiller before you actually lever." },
-      { term: "s'habiller", definition: "To get dressed — s' is the elided reflexive pronoun me before a vowel." },
+      { term: "s'habiller", definition: "To get dressed — s' is the reflexive pronoun se, shortened before a vowel sound: elle s'habille." },
       { term: "se brosser les dents", definition: "To brush one's teeth — les dents stays plural and definite, unlike English 'my teeth' using a possessive." },
       { term: "la salle de bains", definition: "The bathroom — always written with a final -s on bains, even though it refers to one bathroom." },
       { term: "d'abord", definition: "First / first of all — used to open a sequence of actions in a routine description." },
@@ -2781,7 +2781,7 @@ export const FRENCH: Record<string, TopicContent> = {
     practice: [
       {
         question: "Translate into English: 'On mange des crêpes pour la Chandeleur.'",
-        accept: ["we eat crepes for candlemas", "we eat pancakes for candlemas", "people eat crepes for candlemas"],
+        accept: ["we eat crepes for candlemas", "we eat pancakes for candlemas", "people eat crepes for candlemas", "people eat pancakes for candlemas"],
         answer: "We eat crêpes for Candlemas (la Chandeleur) — on here means 'we/people' in general, a very common informal use of the pronoun.",
       },
       {
@@ -3837,7 +3837,7 @@ export const FRENCH: Record<string, TopicContent> = {
           "Meals: le petit-déjeuner (breakfast), le déjeuner (lunch), le dîner (dinner), un repas (a meal).",
           "Common foods: le pain (bread), le fromage (cheese), la viande (meat), le poisson (fish), les légumes (vegetables), les fruits (fruit).",
           "Drinks: l'eau (water), le jus d'orange (orange juice), le café, le thé; une boisson is the general word for 'a drink'.",
-          "Un plat means 'a dish/course'; le plat principal is the main course, une entrée is a starter (a false friend — it does NOT mean 'entrance').",
+          "Un plat means 'a dish/course'; le plat principal is the main course, une entrée is a starter. (The same word also means the entrance to a building, and it is a false friend for Americans, who use 'entrée' for the main course.)",
         ],
       },
       {
@@ -3878,7 +3878,7 @@ export const FRENCH: Record<string, TopicContent> = {
       },
     ],
     flashcards: [
-      { term: "une entrée", definition: "A starter (first course) — a false friend: it does NOT mean 'entrance', which is une entrée in a building sense is different context, but at a restaurant it always means starter." },
+      { term: "une entrée", definition: "A starter (first course) on a menu. The same word on a building or a sign means 'entrance', so use the context." },
       { term: "le plat principal", definition: "The main course — plat means dish/course, principal means main." },
       { term: "je voudrais", definition: "I would like — the conditional of vouloir, used as the standard polite way to order or request something." },
       { term: "l'addition, s'il vous plaît", definition: "The bill, please — the fixed phrase used to ask for the bill at the end of a meal in a restaurant." },
@@ -3901,8 +3901,8 @@ export const FRENCH: Record<string, TopicContent> = {
         detail: "Je ne mange pas de viande — not de la viande — follows the same rule as du/des collapsing to de after a negative that applies elsewhere in French grammar (like faire du sport → ne pas faire de sport).",
       },
       {
-        tip: "Don't confuse une entrée with 'an entrance' at a restaurant.",
-        detail: "In a restaurant context, une entrée always means a starter/first course. Assuming it means 'entrance' because of its resemblance to the English word is a classic false-friend trap.",
+        tip: "On a menu, une entrée is a starter.",
+        detail: "Une entrée can also mean an entrance, but in a restaurant question it means the first course. It never means the main course, which is le plat principal.",
       },
       {
         tip: "Use je voudrais rather than je veux when ordering.",
@@ -3925,7 +3925,7 @@ export const FRENCH: Record<string, TopicContent> = {
       },
       {
         question: "Translate into French: 'I don't eat meat.'",
-        accept: ["je ne mange pas de viande", "je ne mange pas de la viande"],
+        accept: ["je ne mange pas de viande"],
         answer: "Je ne mange pas de viande — after a negative, the partitive collapses to plain de, not de la.",
       },
       {
@@ -3957,7 +3957,7 @@ export const FRENCH: Record<string, TopicContent> = {
         question: "Which word correctly means 'a starter' in a restaurant context?",
         choices: ["une entrée", "une sortie", "un plat", "une addition"],
         accept: ["une entrée"],
-        answer: "Une entrée means a starter in a restaurant, despite looking like it should mean 'entrance'. Une sortie means an exit, un plat is a dish/course generally, and une addition is the bill.",
+        answer: "Une entrée means a starter in a restaurant (on a building the same word means 'entrance'). Une sortie means an exit, un plat is a dish/course generally, and une addition is the bill.",
       },
       {
         question: "Which sentence correctly uses the partitive article?",
@@ -4192,8 +4192,8 @@ export const FRENCH: Record<string, TopicContent> = {
         right: "French requires du/de la/des/de l' even in general statements — je mange du fromage, not je mange fromage — dropping it produces ungrammatical French even though the English equivalent has no article at all.",
       },
       {
-        wrong: "Une entrée means 'an entrance', matching its English-looking spelling.",
-        right: "In a restaurant context, une entrée means a starter/first course — a classic false-friend trap based on surface similarity to the English word.",
+        wrong: "On a menu, une entrée means 'an entrance' or the main course.",
+        right: "On a menu, une entrée means a starter. The word does mean 'entrance' on a building, but the main course is always le plat principal.",
       },
       {
         wrong: "Du, de la and des stay the same after a negative sentence.",
@@ -4599,7 +4599,7 @@ export const FRENCH: Record<string, TopicContent> = {
       {
         heading: "Subjects and qualifications vocabulary",
         points: [
-          "Une matière (a subject) and une filière (a stream/pathway, e.g. a science or literary specialism at lycée) are both important nouns for describing study choices.",
+          "Une matière (a subject) and une filière (a pathway: at lycée these are générale, technologique and professionnelle) are both important nouns for describing study choices.",
           "Un diplôme (a qualification/diploma), une note (a mark/grade — a false friend, it does not mean 'a note' you write), réussir un examen (to pass an exam), échouer à un examen (to fail an exam).",
           "Redoubler means 'to repeat a year' — a more established part of French school culture than in the UK, where a student who fails key exams may retake the whole year.",
           "S'inscrire à means 'to enrol in/register for', used for choosing subjects, a filière, or applying to a lycée or university.",
@@ -4624,7 +4624,7 @@ export const FRENCH: Record<string, TopicContent> = {
       { term: "redoubler", definition: "To repeat a year — a more established part of French school culture than in the UK; from double, reflecting doing the year again." },
       { term: "réussir / échouer à", definition: "To pass / to fail (an exam) — réussir un examen (pass), échouer à un examen (fail, note the à)." },
       { term: "une matière", definition: "A (school) subject — a false friend in other contexts, where matière can mean 'matter/material', but in school contexts it means subject." },
-      { term: "une filière", definition: "A stream/pathway of study — used for the specialism chosen at lycée, e.g. a scientific or literary filière." },
+      { term: "une filière", definition: "A pathway of study. At lycée the three are la filière générale, technologique and professionnelle. (The old science and literary streams ended with the 2021 bac.)" },
       { term: "le règlement", definition: "The rules/regulations — used for school rules specifically: respecter le règlement (to follow the rules)." },
       { term: "la pression", definition: "Pressure — used for academic/exam pressure: ressentir de la pression (to feel pressure)." },
       { term: "il faudrait", definition: "There should be / one ought to — the conditional of falloir, a softened way to suggest a change without sounding like a direct command." },
@@ -5796,7 +5796,7 @@ export const FRENCH: Record<string, TopicContent> = {
       },
       {
         question: "Translate into French: 'Thanks to volunteering, I have become more patient.'",
-        accept: ["grâce au bénévolat, je suis devenu(e) plus patient(e)", "grâce au bénévolat, je suis devenue plus patiente"],
+        accept: ["grâce au bénévolat, je suis devenu(e) plus patient(e)", "grâce au bénévolat, je suis devenue plus patiente", "grâce au bénévolat, je suis devenu plus patient"],
         answer: "Grâce au bénévolat, je suis devenu(e) plus patient(e) — grâce à contracts to grâce au before the masculine noun bénévolat, and credits a positive outcome.",
       },
       {
@@ -6102,7 +6102,7 @@ export const FRENCH: Record<string, TopicContent> = {
       { term: "de plus / en plus", definition: "Moreover / in addition — both add a further point onto an argument already being made." },
       { term: "donc / par conséquent", definition: "Therefore / consequently — both introduce a result or consequence following from what was just said." },
       { term: "sensibiliser les gens à...", definition: "To raise people's awareness of... — a useful, slightly advanced phrase for proposing an environmental solution." },
-      { term: "réduire les déchets", definition: "To reduce waste — réduire is a regular -re verb; a very common phrase in environmental discussion." },
+      { term: "réduire les déchets", definition: "To reduce waste — réduire is irregular (je réduis, nous réduisons, j'ai réduit); a very common phrase in environmental discussion." },
       { term: "les gaz à effet de serre", definition: "Greenhouse gases — literally 'gases with a greenhouse effect'; a technical but common GCSE phrase." },
       { term: "économiser l'énergie", definition: "To save energy — économiser is a regular -er verb, a false friend trap avoided here since it correctly means 'to save/economise', not 'to economise on quality'." },
     ],
@@ -6425,6 +6425,16 @@ export const FRENCH: Record<string, TopicContent> = {
       "This final topic is exam-skills focused rather than a new vocabulary area: how to approach the exam itself, plus a grammar recap of two things students often leave until too late — using the imperfect fluently for description, and simple set phrases with an opinion flavour like il est important que and bien que. The practice questions deliberately mix content from across the whole GCSE French course, the way a real exam paper does.",
     keyFacts: [
       {
+        heading: "What the exam looks like now",
+        points: [
+          "GCSE French changed for exams from summer 2026. Every board now has a DICTATION in the listening exam and a READ ALOUD task in the speaking exam.",
+          "Dictation: you write down short French sentences you hear. On AQA you hear each one three times, and spelling counts.",
+          "Reading aloud: you read a short French text out loud and are marked on pronunciation. On AQA you then answer four questions about its topic. The other speaking tasks are a role-play and talking about photos.",
+          "Reading includes a translation INTO English, and writing includes a translation INTO French.",
+          "The words come from a set list: about 1,200 at Foundation and 1,700 at Higher. Your exam board publishes it for free, so it is the best thing to learn from.",
+        ],
+      },
+      {
         heading: "Reading for gist vs detail",
         points: [
           "Reading for gist means getting the overall topic and general opinion of a text quickly, without translating every word — useful for the first read-through of any exam text.",
@@ -6445,6 +6455,7 @@ export const FRENCH: Record<string, TopicContent> = {
       {
         heading: "Common exam command words",
         points: [
+          "On the new AQA papers the instructions and questions are in English, so you will not meet these French command words there. They are still worth knowing for class work and older papers.",
           "Décris/décrivez (describe) asks for a factual account — what something is like — not an opinion.",
           "Compare/comparez (compare) asks for both similarities and differences, ideally using comparison connectives like alors que or par rapport à.",
           "Donne ton opinion sur / donnez votre opinion sur (give your opinion on) specifically requires a personal viewpoint with justification, not just facts.",

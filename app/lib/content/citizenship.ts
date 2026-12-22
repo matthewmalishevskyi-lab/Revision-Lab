@@ -1378,7 +1378,7 @@ export const CITIZENSHIP: Record<string, TopicContent> = {
         points: [
           "Parliament has three parts: the House of Commons, the House of Lords and the monarch.",
           "The HOUSE OF COMMONS contains 650 elected MPs, one for each constituency.",
-          "The HOUSE OF LORDS is unelected, made up of life peers, some hereditary peers and bishops.",
+          "The HOUSE OF LORDS is unelected, made up of life peers and 26 Church of England bishops. The last hereditary peers lost their seats in April 2026.",
           "The Lords scrutinise and revise legislation and can delay a bill, but cannot block one indefinitely.",
           "The party with a majority of MPs normally forms the government, and its leader becomes Prime Minister.",
           "The largest party not in government forms the OPPOSITION, whose job is to scrutinise and offer an alternative.",
@@ -1491,7 +1491,7 @@ export const CITIZENSHIP: Record<string, TopicContent> = {
         question: "Which chamber of Parliament is unelected?",
         accept: ["house of lords", "lords", "the house of lords", "the lords"],
         answer:
-          "The House of Lords. It is made up of life peers, some hereditary peers and bishops, and it scrutinises and revises legislation.",
+          "The House of Lords. It is made up of life peers and 26 bishops (hereditary peers lost their seats in April 2026), and it scrutinises and revises legislation.",
       },
       {
         question: "Can the House of Lords block a bill indefinitely? Answer yes or no.",
@@ -1549,7 +1549,7 @@ export const CITIZENSHIP: Record<string, TopicContent> = {
       {
         question: "Discuss the arguments for and against the UK having an unelected House of Lords.",
         answer:
-          "In favour: peers are appointed for expertise rather than popularity, so the chamber contains former judges, scientists, doctors and diplomats who improve the quality of legislation; because they do not face re-election they can take unpopular but sensible positions; and the Commons retains the final say, so the democratic mandate is not overridden. Against: it is difficult to justify unelected legislators in a democracy, particularly with places still reserved for hereditary peers and bishops; appointments are made largely on the advice of party leaders, which invites accusations of patronage; and other countries manage expert scrutiny through elected second chambers. Reform options include a fully elected chamber, a partly elected one, or simply reducing the size and removing the remaining hereditary places. A defensible judgement is that the revising function is genuinely valuable but its current composition is hard to defend on democratic grounds, so reform of membership is a stronger case than abolition. Mark this one yourself: full marks need both sides taken seriously plus a supported conclusion.",
+          "In favour: peers are appointed for expertise rather than popularity, so the chamber contains former judges, scientists, doctors and diplomats who improve the quality of legislation; because they do not face re-election they can take unpopular but sensible positions; and the Commons retains the final say, so the democratic mandate is not overridden. Against: it is difficult to justify unelected legislators in a democracy, particularly with 26 places still reserved for Church of England bishops; appointments are made largely on the advice of party leaders, which invites accusations of patronage; and other countries manage expert scrutiny through elected second chambers. Reform options include a fully elected chamber, a partly elected one, or simply reducing its size. One reform has already happened: the last hereditary peers lost their seats in April 2026. A defensible judgement is that the revising function is genuinely valuable but its current composition is hard to defend on democratic grounds, so reform of membership is a stronger case than abolition. Mark this one yourself: full marks need both sides taken seriously plus a supported conclusion.",
       },
       {
         question: "Which of these is an example of DIRECT democracy in the UK?",
@@ -1809,7 +1809,7 @@ export const CITIZENSHIP: Record<string, TopicContent> = {
       {
         heading: "Who can vote",
         points: [
-          "You must be 18 or over to vote in a UK general election, and registered on the electoral roll.",
+          "You must be 18 or over to vote in a UK general election, and registered on the electoral roll. A bill to lower the age to 16 was going through Parliament in 2026, so check whether it has become law.",
           "You must be a British, qualifying Commonwealth or Irish citizen resident in the UK.",
           "In Scotland and Wales, 16- and 17-year-olds can vote in devolved and local elections.",
           "People disqualified include convicted prisoners serving a sentence and members of the House of Lords for general elections.",
@@ -1834,7 +1834,7 @@ export const CITIZENSHIP: Record<string, TopicContent> = {
           "FIRST PAST THE POST (FPTP) is used for UK general elections: the candidate with the most votes in each constituency wins.",
           "A winning candidate does not need a majority — only more votes than anyone else.",
           "PROPORTIONAL REPRESENTATION (PR) systems allocate seats in closer proportion to total votes cast.",
-          "The Additional Member System is used for the Scottish Parliament and Senedd, mixing constituency and list seats.",
+          "The Additional Member System (AMS) is used for the Scottish Parliament, mixing constituency and list seats. The Welsh Senedd used it too until 2026, when it switched to a closed party list system: you vote for a party, and it fills its seats from its own list.",
           "The Single Transferable Vote is used for the Northern Ireland Assembly and Scottish local elections.",
           "Supplementary and preferential systems let voters rank candidates rather than choosing only one.",
         ],
@@ -1856,7 +1856,7 @@ export const CITIZENSHIP: Record<string, TopicContent> = {
       { term: "Constituency (elections)", definition: "One of 650 areas, each electing a single MP to the House of Commons." },
       { term: "First Past the Post", definition: "The system where the candidate with the most votes in a constituency wins, even without a majority." },
       { term: "Proportional representation", definition: "Any system allocating seats in closer proportion to the total votes each party receives." },
-      { term: "Additional Member System", definition: "A mixed system, used in Scotland and Wales, combining constituency seats with top-up list seats." },
+      { term: "Additional Member System", definition: "A mixed system, used for the Scottish Parliament, combining constituency seats with top-up list seats." },
       { term: "Single Transferable Vote", definition: "A system where voters rank candidates in multi-member areas, used in Northern Ireland." },
       { term: "Turnout", definition: "The percentage of registered voters who actually cast a vote in an election." },
       { term: "Proxy vote", definition: "A vote cast on your behalf by someone you have nominated." },
@@ -1880,7 +1880,7 @@ export const CITIZENSHIP: Record<string, TopicContent> = {
       {
         tip: "Name the system AND where it is used",
         detail:
-          "AMS in Scotland and Wales, STV in Northern Ireland, FPTP for Westminster. Pairing them earns the second mark.",
+          "AMS for the Scottish Parliament, closed party lists for the Welsh Senedd (since 2026), STV in Northern Ireland, FPTP for Westminster. Pairing them earns the second mark.",
       },
       {
         tip: "Learn three ways of voting",
@@ -1908,7 +1908,7 @@ export const CITIZENSHIP: Record<string, TopicContent> = {
         question: "What is the minimum age to vote in a UK general election? Give the number only.",
         accept: ["18"],
         answer:
-          "18. In Scotland and Wales, 16- and 17-year-olds can vote in devolved and local elections, but not in general elections.",
+          "18. In Scotland and Wales, 16- and 17-year-olds can vote in devolved and local elections, but not in general elections. A bill to lower the general election age to 16 was going through Parliament in 2026, so check whether it has become law.",
       },
       {
         question: "What is the official register of people entitled to vote called?",
@@ -1935,10 +1935,10 @@ export const CITIZENSHIP: Record<string, TopicContent> = {
           "Proportional representation. AMS and STV are both examples, though they work in quite different ways.",
       },
       {
-        question: "Which voting system is used for the Scottish Parliament and the Senedd?",
+        question: "Which voting system is used for the Scottish Parliament?",
         accept: ["additional member system", "ams", "additional member"],
         answer:
-          "The Additional Member System, which mixes constituency seats with additional list seats to make the overall result more proportional.",
+          "The Additional Member System, which mixes constituency seats with additional list seats to make the overall result more proportional. The Welsh Senedd used it too, until it moved to closed party lists in 2026.",
       },
       {
         question: "Which voting system is used for the Northern Ireland Assembly?",
@@ -2022,7 +2022,7 @@ export const CITIZENSHIP: Record<string, TopicContent> = {
         accept: [
           "The Single Transferable Vote",
         ],
-        answer: "STV lets voters rank candidates in multi-member constituencies, so several parties can win seats in the same area. Scotland and Wales use AMS.",
+        answer: "STV lets voters rank candidates in multi-member constituencies, so several parties can win seats in the same area. The Scottish Parliament uses AMS, and the Welsh Senedd uses a closed party list.",
       },
       {
         question: "Which of these is a way of voting in a UK general election?",
@@ -2113,7 +2113,7 @@ export const CITIZENSHIP: Record<string, TopicContent> = {
         accept: [
           "Party list seats",
         ],
-        answer: "Under AMS you vote for a constituency MP and for a party list, which tops up seats to be more proportional. Ranking candidates is STV.",
+        answer: "Under AMS you vote for a constituency member and for a party list, which tops up seats to be more proportional. Ranking candidates is STV.",
       },
       {
         question: "What is lobbying?",

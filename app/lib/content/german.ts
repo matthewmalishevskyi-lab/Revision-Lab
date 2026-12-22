@@ -97,7 +97,7 @@ export const GERMAN: Record<string, TopicContent> = {
         heading: "Numbers 0–31",
         points: [
           "0–10: null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn.",
-          "11–19 are built from -zehn: elf, zwölf, dreizehn, vierzehn, fünfzehn, sechzehn, siebzehn, achtzehn, neunzehn (only elf and zwölf don't follow the pattern).",
+          "11–19 are built from -zehn: elf, zwölf, dreizehn, vierzehn, fünfzehn, sechzehn, siebzehn, achtzehn, neunzehn (elf and zwölf don't follow the pattern, and sechzehn and siebzehn each lose a few letters: not sechszehn or siebenzehn).",
           "20 is zwanzig; 21–29 reverse the English order and fuse into one word — einundzwanzig is literally 'one-and-twenty', zweiundzwanzig 'two-and-twenty', and so on.",
           "30 is dreißig, spelled with an ß rather than -zig; the same reversed word order continues, so 31 is einunddreißig.",
         ],
@@ -105,7 +105,7 @@ export const GERMAN: Record<string, TopicContent> = {
     ],
     flashcards: [
       { term: "Hallo", definition: "Hello — the single most common greeting, used at any time of day." },
-      { term: "Wie heißt du?", definition: "What's your name? (informal) — literally 'how are you called?', from the reflexive-style verb heißen." },
+      { term: "Wie heißt du?", definition: "What's your name? (informal) — literally 'how are you called?', from the verb heißen (to be called)." },
       { term: "Ich heiße...", definition: "My name is... — literally 'I am called...'." },
       { term: "Woher kommst du?", definition: "Where are you from? (informal), using the verb kommen (to come)." },
       { term: "Ich komme aus England", definition: "I am from England — literally 'I come from England'; aus takes the dative but country names here need no article." },
@@ -1285,7 +1285,7 @@ export const GERMAN: Record<string, TopicContent> = {
         heading: "School subjects and their gender",
         points: [
           "Die Mathe (maths), die Kunst (art), die Musik (music) and die Geschichte (history) are feminine.",
-          "Der Sport (PE), der Erdkunde is actually feminine (die Erdkunde, geography) — gender doesn't follow any pattern from the English meaning and each subject must be learned individually.",
+          "Der Sport (PE), but die Erdkunde (geography) is feminine — you can't guess gender from the English meaning, so learn each subject with its article.",
           "Das Englisch, das Deutsch and das Französisch (the languages) are neuter when referring to the school subject.",
           "Most subject names are used without an article in a simple sentence about liking them — Ich mag Mathe, not Ich mag die Mathe — the article mainly matters when a subject is the specific subject of a sentence, e.g. Die Mathe ist schwierig.",
         ],
@@ -1337,7 +1337,7 @@ export const GERMAN: Record<string, TopicContent> = {
     examTips: [
       {
         tip: "Learn subject gender individually — don't guess from the English word.",
-        detail: "Die Mathe, die Erdkunde and das Englisch have three different genders with no shared pattern, so each subject needs to be memorised with its article the way any other noun would be.",
+        detail: "Die Mathe, die Erdkunde and das Englisch don't all share one gender: the first two are feminine and das Englisch is neuter. Each subject needs to be memorised with its article the way any other noun would be.",
       },
       {
         tip: "Push the verb to the end after weil, every time.",
@@ -1368,8 +1368,8 @@ export const GERMAN: Record<string, TopicContent> = {
       },
       {
         question: "Translate into German: 'I like history because it's interesting.'",
-        accept: ["ich mag geschichte, weil es interessant ist", "ich mag geschichte weil es interessant ist"],
-        answer: "Ich mag Geschichte, weil es interessant ist — weil sends ist to the very end of its clause.",
+        accept: ["ich mag geschichte, weil es interessant ist", "ich mag geschichte weil es interessant ist", "ich mag geschichte, weil sie interessant ist"],
+        answer: "Ich mag Geschichte, weil es interessant ist — weil sends ist to the very end of its clause. (Sie is also right, because die Geschichte is feminine.)",
       },
       {
         question: "Complete with the correct form of mögen: 'Er ____ Sport.'",
@@ -1688,7 +1688,7 @@ export const GERMAN: Record<string, TopicContent> = {
         points: [
           "Die Küche (kitchen), das Wohnzimmer (living room), das Schlafzimmer (bedroom), das Badezimmer (bathroom) and der Garten (garden) are the core rooms.",
           "Das Esszimmer (dining room) and der Flur (hallway) are also common, and der Keller (cellar/basement) is frequently mentioned in describing a whole house.",
-          "In + dative answers 'where' something is located: in der Küche (in the kitchen) — der becomes der again here only because Küche is feminine dative; in dem/im Wohnzimmer (in the living room) fuses in and dem into im.",
+          "In + dative answers 'where' something is located: in der Küche (in the kitchen) — die Küche becomes der Küche because feminine nouns take der in the dative; in dem/im Wohnzimmer (in the living room) fuses in and dem into im.",
           "Oben (upstairs) and unten (downstairs) are useful adverbs for describing which floor a room is on.",
         ],
       },
@@ -1707,7 +1707,7 @@ export const GERMAN: Record<string, TopicContent> = {
           "Es ist ein Uhr (it's one o'clock); for other hours, Es ist zwei Uhr, Es ist drei Uhr, and so on.",
           "Viertel nach (quarter past), halb (half past — but counts toward the NEXT hour: halb acht is half past seven, not half past eight), and Viertel vor (quarter to) are the key phrases.",
           "Um + time answers 'at what time': Ich frühstücke um Viertel nach sieben (I have breakfast at quarter past seven).",
-          "The 24-hour clock is common in written/formal contexts: seventeen Uhr dreißig for 17:30, useful for train timetables and formal schedules.",
+          "The 24-hour clock is common in written/formal contexts: siebzehn Uhr dreißig for 17:30, useful for train timetables and formal schedules.",
         ],
       },
       {
@@ -2131,8 +2131,8 @@ export const GERMAN: Record<string, TopicContent> = {
       { term: "müssen", definition: "Must/to have to — a modal verb; ich muss, du musst, er muss." },
       { term: "wollen", definition: "To want to — a modal verb; ich will, du willst, er will." },
       { term: "dürfen", definition: "To be allowed to — a modal verb; ich darf, du darfst, er darf." },
-      { term: "das Nominativ", definition: "The nominative case — marks the subject of a sentence, the one doing the action." },
-      { term: "das Akkusativ", definition: "The accusative case — marks the direct object; only der changes, becoming den." },
+      { term: "der Nominativ", definition: "The nominative case — marks the subject of a sentence, the one doing the action." },
+      { term: "der Akkusativ", definition: "The accusative case — marks the direct object; only der changes, becoming den." },
       { term: "der/den (masc. accusative)", definition: "The masculine article changes from der (nominative) to den (accusative) when the noun is a direct object." },
       { term: "das Verb an zweiter Stelle", definition: "Verb-second (V2) — the German rule that the conjugated verb is always the second grammatical element of a main clause." },
     ],
@@ -2147,7 +2147,7 @@ export const GERMAN: Record<string, TopicContent> = {
       },
       {
         tip: "Remember modal verbs lose their umlaut in the singular.",
-        detail: "Können becomes ich kann, not ich könne; müssen becomes ich muss, not ich müsse — this happens for all four common modals (können, müssen, wollen, dürfen already has no umlaut to lose in the infinitive but do check darf vs dürfen).",
+        detail: "Können becomes ich kann, not ich könne; müssen becomes ich muss, not ich müsse — the same happens with dürfen (ich darf). Wollen has no umlaut to lose, but it still changes its vowel: ich will.",
       },
       {
         tip: "Test verb-second by asking 'what is the first idea, and is the verb right after it?'",
@@ -3326,7 +3326,7 @@ export const GERMAN: Record<string, TopicContent> = {
         points: [
           "Ich möchte + infinitive (I would like to) expresses a wish: Ich möchte Medizin studieren (I would like to study medicine).",
           "Ich habe vor, + infinitive (I plan to/intend to) is a separable verb, vorhaben, used specifically for firmer intentions: Ich habe vor, im Ausland zu arbeiten (I plan to work abroad).",
-          "Vorhaben needs zu before the final infinitive when there's other material in the clause: habe vor, ... zu arbeiten — this zu + infinitive pattern is common after many intention expressions.",
+          "Vorhaben always needs zu before the infinitive: Ich habe vor zu arbeiten; Ich habe vor, im Ausland zu arbeiten — this zu + infinitive pattern is common after many intention expressions.",
           "Hoffentlich (hopefully) and Ich hoffe, dass... (I hope that...) are useful for softer, less certain future statements.",
         ],
       },
@@ -3363,7 +3363,7 @@ export const GERMAN: Record<string, TopicContent> = {
         detail: "Ich habe vor, im Ausland zu arbeiten reads as a more definite plan than Ich möchte im Ausland arbeiten, which is more of a wish — choosing the right one shows precision in expressing certainty.",
       },
       {
-        tip: "Don't forget zu before the final infinitive with vorhaben when other words come between.",
+        tip: "Don't forget zu before the infinitive with vorhaben.",
         detail: "Ich habe vor, nächstes Jahr im Ausland zu arbeiten needs zu directly before arbeiten — dropping it is a common mistake once a sentence gets longer than the simplest examples.",
       },
       {
@@ -3677,7 +3677,7 @@ export const GERMAN: Record<string, TopicContent> = {
       },
       {
         wrong: "Zu is optional before an infinitive after vorhaben, the way it sometimes feels optional in casual English.",
-        right: "Zu is required directly before the final infinitive once other words separate it from vorhaben — Ich habe vor, im Ausland zu arbeiten needs zu, and dropping it is a genuine grammar error, not just informal style.",
+        right: "Zu is always required directly before the infinitive after vorhaben — Ich habe vor, im Ausland zu arbeiten needs zu, and dropping it is a genuine grammar error, not just informal style.",
       },
     ],
   },
@@ -3689,7 +3689,7 @@ export const GERMAN: Record<string, TopicContent> = {
       {
         heading: "Devices and apps",
         points: [
-          "Das Handy (mobile phone), der Laptop, der Computer, das Tablet and die Kopfhörer (headphones, always plural) are core device vocabulary.",
+          "Das Handy (mobile phone), der Laptop, der Computer, das Tablet and die Kopfhörer (headphones, usually plural) are core device vocabulary.",
           "Die App (die Apps), die sozialen Medien (social media) and das Internet are the standard vocabulary for the online world.",
           "Herunterladen (to download) is separable: Ich lade eine App herunter (I download an app).",
           "Der Bildschirm (screen), die Tastatur (keyboard) and der Akku (battery) are useful hardware nouns beyond the device names themselves.",
@@ -3725,7 +3725,7 @@ export const GERMAN: Record<string, TopicContent> = {
     ],
     flashcards: [
       { term: "das Handy (die Handys)", definition: "Mobile phone — neuter noun; note it's a German-specific usage, not standard English 'handy'." },
-      { term: "die Kopfhörer (plural only)", definition: "Headphones — always used in the plural, like its English equivalent." },
+      { term: "die Kopfhörer (usually plural)", definition: "Headphones — usually said in the plural, like in English. The singular der Kopfhörer also exists and means one pair." },
       { term: "die sozialen Medien", definition: "Social media — plural phrase; sozial takes a plural adjective ending here." },
       { term: "herunterladen", definition: "To download — separable verb: Ich lade eine App herunter (I download an app)." },
       { term: "hochladen", definition: "To upload — separable verb, the counterpart of herunterladen." },
@@ -3759,8 +3759,8 @@ export const GERMAN: Record<string, TopicContent> = {
         detail: "Einerseits ist das Internet nützlich, andererseits verbringen viele Leute zu viel Zeit online shows a two-sided, exam-friendly opinion structure that examiners specifically reward.",
       },
       {
-        tip: "Remember die Kopfhörer is always plural, even for a single pair.",
-        detail: "There's no singular der Kopfhörer used to mean 'a pair of headphones' — treat it grammatically the way English treats 'headphones', always plural.",
+        tip: "Use die Kopfhörer with a plural verb.",
+        detail: "Meine Kopfhörer sind kaputt (my headphones are broken). The singular der Kopfhörer also exists, for one pair, but the plural is what you will usually see.",
       },
     ],
     practice: [
@@ -4059,8 +4059,8 @@ export const GERMAN: Record<string, TopicContent> = {
         right: "Zu is a required part of the structure, placed directly before the final infinitive — um Nachrichten zu schicken needs both um and zu; dropping either breaks the construction.",
       },
       {
-        wrong: "Die Kopfhörer can be used in the singular, der Kopfhörer, to mean one pair of headphones.",
-        right: "Kopfhörer is used in the plural to describe a pair of headphones, mirroring English usage — there's no natural singular form used this way.",
+        wrong: "Die Kopfhörer takes a singular verb, because it is one pair.",
+        right: "Die Kopfhörer is plural, so it takes a plural verb: Die Kopfhörer sind teuer. For a singular verb you need the singular form: Der Kopfhörer ist teuer.",
       },
       {
         wrong: "Dass clauses about technology keep the same word order as a normal main clause.",
@@ -4464,6 +4464,16 @@ export const GERMAN: Record<string, TopicContent> = {
       "Exam practice. This final topic is about exam technique rather than new vocabulary: how to read for gist versus detail, how to structure an extended writing answer, common exam command words, a grammar recap covering dative case basics and common dative prepositions, and the connectives that turn short, simple sentences into higher-scoring extended writing.",
     keyFacts: [
       {
+        heading: "What the exam looks like now",
+        points: [
+          "GCSE German changed for exams from summer 2026. Every board now has a DICTATION in the listening exam and a READ ALOUD task in the speaking exam.",
+          "Dictation: you write down short German sentences you hear. On AQA you hear each one three times, and spelling counts.",
+          "Reading aloud: you read a short German text out loud and are marked on pronunciation. On AQA you then answer four questions about its topic. The other speaking tasks are a role-play and talking about photos.",
+          "Reading includes a translation INTO English, and writing includes a translation INTO German.",
+          "The words come from a set list: about 1,200 at Foundation and 1,700 at Higher. Your exam board publishes it for free, so it is the best thing to learn from.",
+        ],
+      },
+      {
         heading: "Reading and listening exam technique",
         points: [
           "Read the question and any sub-headings BEFORE the German text, so you know what information you're scanning for.",
@@ -4484,6 +4494,7 @@ export const GERMAN: Record<string, TopicContent> = {
       {
         heading: "Common exam command words",
         points: [
+          "On the new AQA papers the instructions and questions are in English, so you will not meet these German command words there. They are still worth knowing for class work and older papers.",
           "Beschreib(e) (describe) asks for factual detail — what something is like, not your opinion of it.",
           "Vergleiche (compare) asks you to explicitly contrast two things, ideally using comparatives (größer als, besser als) and connectives like aber or während.",
           "Gib deine Meinung (give your opinion) specifically requires a personal view with a reason — a purely factual answer to this command word loses marks.",
@@ -4565,9 +4576,9 @@ export const GERMAN: Record<string, TopicContent> = {
         answer: "Dem — mit takes the dative, and der (masculine nominative) becomes dem in the dative.",
       },
       {
-        question: "Rewrite with correct word order: 'Obwohl es regnet ist, gehe ich raus.'",
-        accept: ["obwohl es regnet, gehe ich raus"],
-        answer: "Obwohl es regnet, gehe ich raus — obwohl sends the conjugated verb regnet to the end of its own clause; there's no auxiliary needed here since regnet is already the main verb.",
+        question: "Rewrite with correct word order: 'Obwohl es ist kalt, gehe ich raus.'",
+        accept: ["obwohl es kalt ist, gehe ich raus"],
+        answer: "Obwohl es kalt ist, gehe ich raus — obwohl sends the conjugated verb ist to the end of its own clause, and the main clause then starts with its verb, gehe.",
       },
       {
         question: "Complete with the correct form of sein: 'Es ___ trotzdem sehr interessant.' (it was, nevertheless, very interesting)",
