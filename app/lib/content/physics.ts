@@ -1631,7 +1631,7 @@ export const PHYSICS: Record<string, TopicContent> = {
           "Increasing the TEMPERATURE makes particles move faster, so collisions are harder and more frequent, raising pressure.",
           "Decreasing the VOLUME means the same particles hit the walls more often, so pressure rises.",
           "For a fixed mass of gas at constant temperature: pressure × volume = constant.",
-          "Compressing a gas quickly does work on it, which increases its internal energy and its temperature — as a bicycle pump demonstrates.",
+          "(Higher tier on AQA) Compressing a gas quickly does work on it, which increases its internal energy and its temperature — as a bicycle pump demonstrates.",
         ],
       },
     ],
@@ -5370,7 +5370,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         points: [
           "DIRECT CURRENT (dc) flows one way only — from a cell or battery.",
           "ALTERNATING CURRENT (ac) repeatedly changes direction — this is what mains supplies.",
-          "UK mains is about 230 V at a frequency of 50 Hz, meaning it changes direction 50 times per second.",
+          "UK mains is about 230 V at a frequency of 50 Hz, meaning the current goes through 50 complete cycles every second.",
           "The frequency is the number of complete cycles per second.",
           "Mains is ac because it is far easier to change the potential difference with transformers, which the National Grid depends on.",
         ],
@@ -5408,6 +5408,15 @@ export const PHYSICS: Record<string, TopicContent> = {
           "Domestic energy is billed in KILOWATT-HOURS: energy in kWh = power in kW × time in hours.",
           "The higher an appliance's power, the faster it transfers energy and the more it costs to run.",
           "Cost = energy in kWh × cost per kWh.",
+        ],
+      },
+      {
+        heading: "The National Grid",
+        points: [
+          "The NATIONAL GRID is the system of cables and transformers that links power stations to homes and factories.",
+          "STEP-UP transformers raise the potential difference before transmission, to as much as 400,000 V.",
+          "For the same power, a higher potential difference means a smaller CURRENT, so much less energy is wasted heating the cables (P = I² × R).",
+          "STEP-DOWN transformers lower the potential difference to a safer 230 V before the electricity reaches homes.",
         ],
       },
     ],
@@ -5494,7 +5503,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         question: "What is the frequency of the UK mains supply, in hertz? Give the number only.",
         accept: ["50"],
         answer:
-          "50 Hz — the current changes direction 50 times per second. That is what makes it alternating rather than direct current.",
+          "50 Hz — the current goes through 50 complete cycles every second. In each cycle it flows one way and then the other, which is what makes it alternating rather than direct.",
       },
       {
         question: "An appliance uses 230 V and 5 A. Calculate its power in watts. Give the number only.",
@@ -5952,7 +5961,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         accept: [
           "Changes direction",
         ],
-        answer: "Alternating current keeps reversing direction; UK mains does it 50 times a second. Flowing one way only is direct current.",
+        answer: "Alternating current keeps reversing direction; UK mains goes through 50 complete cycles every second. Flowing one way only is direct current.",
       },
       {
         question: "How many joules are there in 1 kilowatt-hour?",
@@ -6150,7 +6159,7 @@ export const PHYSICS: Record<string, TopicContent> = {
           "A horizontal line means the object is stationary.",
           "A straight sloping line means constant speed; a steeper line means faster.",
           "A CURVE means the speed is changing — the object is accelerating or decelerating.",
-          "For a curved graph, draw a TANGENT and find its gradient to get the speed at that instant.",
+          "(Higher tier on AQA) For a curved graph, draw a TANGENT and find its gradient to get the speed at that instant.",
         ],
       },
       {
@@ -6160,7 +6169,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         ],
         points: [
           "The GRADIENT of a velocity-time graph gives the ACCELERATION.",
-          "The AREA UNDER a velocity-time graph gives the DISTANCE travelled.",
+          "(Higher tier on AQA) The AREA UNDER a velocity-time graph gives the DISTANCE travelled.",
           "A horizontal line means constant velocity, so zero acceleration.",
           "A line sloping down means deceleration; a line crossing the axis means the direction reversed.",
           "Split an awkward area into triangles and rectangles, work out each, then add them.",
@@ -6277,13 +6286,13 @@ export const PHYSICS: Record<string, TopicContent> = {
           "−4 m/s². (8 − 20) ÷ 3 = −12 ÷ 3 = −4. The minus sign shows deceleration and is worth a mark.",
       },
       {
-        question: "An object accelerates uniformly from rest to 12 m/s in 6 s. Using the area of a triangle, find the distance in metres. Give the number only.",
+        question: "An object accelerates uniformly from rest to 12 m/s in 6 s. Using the area of a triangle, find the distance in metres. Give the number only.", higherOnly: true,
         accept: ["36"],
         answer:
           "36 m. Area = ½ × base × height = ½ × 6 × 12 = 36. Distance is always the AREA under a velocity-time graph.",
       },
       {
-        question: "An object moves at a constant 15 m/s for 8 s. Find the distance in metres from the area under the graph. Give the number only.",
+        question: "An object moves at a constant 15 m/s for 8 s. Find the distance in metres from the area under the graph. Give the number only.", higherOnly: true,
         accept: ["120"],
         answer:
           "120 m. Constant velocity gives a rectangle, so area = 15 × 8 = 120. No halving is needed for a rectangle.",
@@ -6307,7 +6316,7 @@ export const PHYSICS: Record<string, TopicContent> = {
           "Acceleration. The AREA under the same graph gives the distance travelled, which is the part students most often forget.",
       },
       {
-        question: "What does the area under a velocity-time graph represent?",
+        question: "What does the area under a velocity-time graph represent?", higherOnly: true,
         accept: ["distance", "distance travelled", "displacement", "the distance"],
         answer:
           "The distance travelled. Split awkward shapes into triangles and rectangles, calculate each, and add them together.",
@@ -6342,7 +6351,7 @@ export const PHYSICS: Record<string, TopicContent> = {
           "At the moment of jumping, the only significant force is weight, so there is a large resultant force downwards and the skydiver accelerates at about 9.8 m/s². As speed increases, air resistance increases, so the resultant force gets smaller and the acceleration decreases — the skydiver is still speeding up, but less rapidly. Eventually air resistance grows until it exactly balances weight, making the resultant force zero. By Newton's first law the velocity then stops changing, and the skydiver falls at a constant terminal velocity. Mark this one yourself: the decreasing acceleration stage is the one most answers miss.",
       },
       {
-        question: "Explain how you would find the speed of an object at a particular moment from a curved distance-time graph.",
+        question: "Explain how you would find the speed of an object at a particular moment from a curved distance-time graph.", higherOnly: true,
         answer:
           "A curve means the speed is changing, so the overall gradient would only give an average rather than the speed at that instant. Draw a tangent — a straight line just touching the curve at the point of interest — making it as long as the graph allows so that reading it is more accurate. Then find the gradient of that tangent by taking two points far apart on it and dividing the change in distance by the change in time. That gradient is the speed at that moment. Mark this one yourself: drawing a long tangent and taking two widely spaced points are both worth credit.",
       },
@@ -6360,7 +6369,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         answer: "A steeper line means faster. A horizontal line means stationary, and a curve means the speed is changing.",
       },
       {
-        question: "On a velocity-time graph, the AREA under the line represents:",
+        question: "On a velocity-time graph, the AREA under the line represents:", higherOnly: true,
         choices: [
           "Distance travelled",
           "Acceleration",
@@ -6458,7 +6467,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         answer: "40 m. Here v = 0, u = 20 and a = −5, so 0 − 400 = 2 × (−5) × s, giving −400 = −10s and s = 40 m.",
       },
       {
-        question: "A velocity-time graph rises in a straight line from rest to 18 m/s over 6 s, then stays flat at 18 m/s for 10 s. Calculate the total distance travelled.",
+        question: "A velocity-time graph rises in a straight line from rest to 18 m/s over 6 s, then stays flat at 18 m/s for 10 s. Calculate the total distance travelled.", higherOnly: true,
         accept: [
           "234",
           "234 m",
@@ -6499,7 +6508,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         answer: "Distance is a scalar that only ever accumulates: however an object moves, the total distance travelled cannot decrease, so the line is flat or rising. A velocity-time graph plots a vector, and velocity can fall as the object slows or even become negative when it reverses direction. A downward slope there means deceleration, and a line below the axis means travelling the other way. (Mark this one yourself.)",
       },
       {
-        question: "Explain why the area under a velocity-time graph gives the distance travelled.",
+        question: "Explain why the area under a velocity-time graph gives the distance travelled.", higherOnly: true,
         answer: "For any short strip of the graph the height is the velocity and the width is a small interval of time, and velocity multiplied by time is distance. Adding all those strips together adds up all the small distances, which is the total distance travelled. That is why the area is split into triangles and rectangles and summed, rather than a gradient being taken. (Mark this one yourself.)",
       },
       {
@@ -6785,7 +6794,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         answer: "Acceleration = change in velocity ÷ time. s ÷ t is speed, and m × v is momentum.",
       },
       {
-        question: "To find the speed at one instant on a curved distance-time graph, you draw a:",
+        question: "To find the speed at one instant on a curved distance-time graph, you draw a:", higherOnly: true,
         choices: [
           "Tangent",
           "Horizontal line",
@@ -6900,8 +6909,8 @@ export const PHYSICS: Record<string, TopicContent> = {
       {
         heading: "Inertia and mass",
         points: [
-          "INERTIA is the tendency of an object to stay in its current state of motion.",
-          "INERTIAL MASS is a measure of how difficult it is to change an object's velocity: m = F ÷ a.",
+          "(Higher tier on AQA) INERTIA is the tendency of an object to stay in its current state of motion.",
+          "(Higher tier on AQA) INERTIAL MASS is a measure of how difficult it is to change an object's velocity: m = F ÷ a.",
           "A larger mass needs a larger force to produce the same acceleration.",
           "Weight and mass are different: weight is a force in newtons, mass is in kilograms.",
           "On the Moon your mass is unchanged, but your weight is about a sixth.",
@@ -6909,6 +6918,7 @@ export const PHYSICS: Record<string, TopicContent> = {
       },
       {
         heading: "Momentum",
+        higherOnly: true,
         points: [
           "MOMENTUM = mass × velocity: p = m × v, measured in kg m/s.",
           "Momentum is a VECTOR, so direction matters and opposite directions have opposite signs.",
@@ -7022,19 +7032,19 @@ export const PHYSICS: Record<string, TopicContent> = {
           "5 m/s². a = F ÷ m = 400 ÷ 80 = 5. A larger mass would give a smaller acceleration for the same force.",
       },
       {
-        question: "Calculate the momentum of a 1,200 kg car travelling at 15 m/s. Give the number only, in kg m/s.",
+        question: "Calculate the momentum of a 1,200 kg car travelling at 15 m/s. Give the number only, in kg m/s.", higherOnly: true,
         accept: ["18000", "18,000"],
         answer:
           "18,000 kg m/s. p = mv = 1,200 × 15. Momentum is a vector, so direction matters in collision questions.",
       },
       {
-        question: "Calculate the momentum of a 0.5 kg ball moving at 8 m/s. Give the number only, in kg m/s.",
+        question: "Calculate the momentum of a 0.5 kg ball moving at 8 m/s. Give the number only, in kg m/s.", higherOnly: true,
         accept: ["4"],
         answer:
           "4 kg m/s. p = mv = 0.5 × 8 = 4. Small masses can still have appreciable momentum if they move fast.",
       },
       {
-        question: "A trolley of mass 4 kg has a momentum of 12 kg m/s. Calculate its velocity in m/s. Give the number only.",
+        question: "A trolley of mass 4 kg has a momentum of 12 kg m/s. Calculate its velocity in m/s. Give the number only.", higherOnly: true,
         accept: ["3"],
         answer:
           "3 m/s. Rearranging: v = p ÷ m = 12 ÷ 4 = 3. Momentum questions often require the equation rearranged.",
@@ -7058,7 +7068,7 @@ export const PHYSICS: Record<string, TopicContent> = {
           "They are equal in size and opposite in direction. Crucially they act on DIFFERENT objects, which is why they do not cancel out.",
       },
       {
-        question: "What is the tendency of an object to stay in its current state of motion called?",
+        question: "What is the tendency of an object to stay in its current state of motion called?", higherOnly: true,
         accept: ["inertia"],
         answer:
           "Inertia. Inertial mass measures how hard it is to change velocity, calculated as m = F ÷ a.",
@@ -7088,7 +7098,7 @@ export const PHYSICS: Record<string, TopicContent> = {
           "Crumple zones, airbags and seatbelts. All increase the time over which momentum changes, which reduces the force on the occupants.",
       },
       {
-        question: "Explain how a crumple zone reduces the force on the occupants of a car in a crash. Write three sentences.",
+        question: "Explain how a crumple zone reduces the force on the occupants of a car in a crash. Write three sentences.", higherOnly: true,
         answer:
           "In a collision the car's momentum must change to zero, and the force involved depends on how quickly that change happens. A crumple zone is designed to deform on impact, which extends the time over which the car comes to rest rather than stopping it abruptly. Because the same change of momentum now happens over a longer time, the rate of change of momentum is smaller, and therefore so is the force on the occupants. Mark this one yourself: the marks are for the SAME momentum change over a LONGER time giving a smaller force.",
       },
@@ -7124,7 +7134,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         answer: "The pair acts on DIFFERENT objects, which is why they do not cancel out. That detail is what examiners look for.",
       },
       {
-        question: "What does INERTIA describe?",
+        question: "What does INERTIA describe?", higherOnly: true,
         choices: [
           "The tendency of an object to resist a change in motion",
           "The speed of an object",
@@ -7264,7 +7274,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         higherOnly: true,
       },
       {
-        question: "Explain why inertial mass is defined as resultant force divided by acceleration rather than simply as the amount of matter.",
+        question: "Explain why inertial mass is defined as resultant force divided by acceleration rather than simply as the amount of matter.", higherOnly: true,
         answer: "Defining a quantity means saying how it is measured, and \"amount of matter\" gives no measurement procedure. Force divided by acceleration does: apply a known resultant force, measure the acceleration produced, and the ratio tells you how strongly the object resists having its velocity changed. It also makes the physical meaning explicit — a large inertial mass is one that accelerates very little for a given force. (Mark this one yourself.)",
       },
       {
@@ -8446,8 +8456,8 @@ export const PHYSICS: Record<string, TopicContent> = {
       {
         heading: "Generation, absorption and communication",
         points: [
-          "Radio waves can be produced by oscillations in an electrical circuit.",
-          "Absorbing radio waves in a receiving aerial creates an alternating current with the same frequency.",
+          "(Higher tier on AQA) Radio waves can be produced by oscillations in an electrical circuit.",
+          "(Higher tier on AQA) Absorbing radio waves in a receiving aerial creates an alternating current with the same frequency.",
           "Gamma rays originate from changes in the NUCLEUS of an atom.",
           "Changes in the energy levels of ELECTRONS produce visible light, ultraviolet and X-rays.",
           "Different substances absorb, transmit, refract or reflect electromagnetic waves depending on wavelength.",
@@ -8651,7 +8661,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         answer: "Microwaves are absorbed by water molecules in food. A grill uses infrared, which heats the surface instead.",
       },
       {
-        question: "Which types of electromagnetic radiation are ionising?",
+        question: "Which types of electromagnetic radiation can increase your risk of cancer?",
         choices: [
           "Ultraviolet, X-rays and gamma rays",
           "Radio and microwaves",
@@ -8661,7 +8671,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         accept: [
           "Ultraviolet, X-rays and gamma rays",
         ],
-        answer: "These carry enough energy to remove electrons from atoms, which can damage DNA and cause cancer.",
+        answer: "Ultraviolet damages skin cells and can cause skin cancer. X-rays and gamma rays are ionising, so they can damage DNA anywhere they reach in the body.",
       },
       {
         question: "Electromagnetic waves are all:",
@@ -8774,10 +8784,10 @@ export const PHYSICS: Record<string, TopicContent> = {
       },
       {
         question: "Explain why the risk of harm from electromagnetic radiation generally rises as you move up the spectrum.",
-        answer: "Each wave of higher frequency carries more energy, so what it can do on absorption changes in kind, not just in degree. Low-frequency radiation mostly heats tissue, which is why infrared burns the skin and microwaves can heat tissue underneath it. Ultraviolet, X-rays and gamma rays carry enough energy to ionise atoms, knocking electrons out and damaging DNA, so the risk becomes mutation and cancer rather than a burn. (Mark this one yourself.)",
+        answer: "Each wave of higher frequency carries more energy, so what it can do on absorption changes in kind, not just in degree. Low-frequency radiation mostly heats tissue, which is why infrared burns the skin and microwaves can heat tissue underneath it. Ultraviolet carries enough energy to damage skin cells, and X-rays and gamma rays can ionise atoms, knocking electrons out and damaging DNA, so the risk becomes mutation and cancer rather than a burn. (Mark this one yourself.)",
       },
       {
-        question: "Explain why a radio aerial absorbing a radio wave produces an alternating current of the same frequency as the wave.",
+        question: "Explain why a radio aerial absorbing a radio wave produces an alternating current of the same frequency as the wave.", higherOnly: true,
         answer: "A radio wave carries an oscillating electric field, and when it reaches the aerial that field pushes the free electrons in the metal back and forth along it. The electrons follow the field, so they reverse direction exactly as often as the field does. That oscillating flow of charge is an alternating current whose frequency must therefore match the frequency of the wave that produced it. (Mark this one yourself.)",
       },
       {
@@ -9181,9 +9191,9 @@ export const PHYSICS: Record<string, TopicContent> = {
         points: [
           "Pressure in a liquid increases with DEPTH, because there is more liquid above pressing down.",
           "It also increases with the DENSITY of the liquid.",
-          "The equation is p = h × ρ × g, where h is depth, ρ is density and g is gravitational field strength.",
+          "(Higher tier on AQA) The equation is p = h × ρ × g, where h is depth, ρ is density and g is gravitational field strength.",
           "Pressure acts in ALL directions at a point in a liquid, not just downwards.",
-          "UPTHRUST is the upward force on a submerged object, caused by pressure being greater at its bottom than at its top.",
+          "(Higher tier on AQA) UPTHRUST is the upward force on a submerged object, caused by pressure being greater at its bottom than at its top.",
           "An object floats when upthrust equals weight; it sinks when weight is greater.",
         ],
       },
@@ -9288,13 +9298,13 @@ export const PHYSICS: Record<string, TopicContent> = {
           "100 N. Rearranging: F = p × A = 500 × 0.2. You need the equation in all three arrangements.",
       },
       {
-        question: "Calculate the pressure 5 m below water. (ρ = 1,000 kg/m³, g = 10 N/kg) Give the number only, in pascals.",
+        question: "Calculate the pressure 5 m below water. (ρ = 1,000 kg/m³, g = 10 N/kg) Give the number only, in pascals.", higherOnly: true,
         accept: ["50000", "50,000"],
         answer:
           "50,000 Pa. p = hρg = 5 × 1,000 × 10. Note this question gives g = 10, so use 10.",
       },
       {
-        question: "Calculate the pressure 20 m below water. (ρ = 1,000 kg/m³, g = 10 N/kg) Give the number only, in pascals.",
+        question: "Calculate the pressure 20 m below water. (ρ = 1,000 kg/m³, g = 10 N/kg) Give the number only, in pascals.", higherOnly: true,
         accept: ["200000", "200,000"],
         answer:
           "200,000 Pa. p = 20 × 1,000 × 10. Four times the depth gives four times the pressure — it is directly proportional.",
@@ -9330,13 +9340,13 @@ export const PHYSICS: Record<string, TopicContent> = {
           "About 100,000 Pa. It falls with height, because there is less atmosphere above and the air is less dense.",
       },
       {
-        question: "What is the upward force on a submerged object called?",
+        question: "What is the upward force on a submerged object called?", higherOnly: true,
         accept: ["upthrust", "the upthrust", "buoyancy", "buoyant force"],
         answer:
           "Upthrust. It arises because pressure is greater at the bottom of the object than at the top, since the bottom is deeper.",
       },
       {
-        question: "An object floats when upthrust equals what?",
+        question: "An object floats when upthrust equals what?", higherOnly: true,
         accept: ["weight", "its weight", "the weight"],
         answer:
           "Its weight. If weight exceeds upthrust the object sinks, and floating requires the object to be less dense than the fluid.",
@@ -9403,7 +9413,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         answer: "Measured in pascals. The same force over a smaller area gives greater pressure, which is why a drawing pin has a sharp point.",
       },
       {
-        question: "An object floats when:",
+        question: "An object floats when:", higherOnly: true,
         choices: [
           "The upthrust equals its weight",
           "Its weight is zero",
@@ -9437,7 +9447,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         answer: "800 Pa. p = F ÷ A = 720 ÷ 0.9 = 800 Pa, which is 800 newtons on every square metre.",
       },
       {
-        question: "Calculate the pressure 30 m below the surface of seawater of density 1,030 kg/m³. (g = 9.8 N/kg)",
+        question: "Calculate the pressure 30 m below the surface of seawater of density 1,030 kg/m³. (g = 9.8 N/kg)", higherOnly: true,
         accept: [
           "302820",
           "302,820",
@@ -9445,7 +9455,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         answer: "302,820 Pa. p = h × ρ × g = 30 × 1,030 × 9.8 = 302,820 Pa — about three times atmospheric pressure, from the water alone.",
       },
       {
-        question: "Calculate the depth in fresh water at which the pressure due to the water is 78,400 Pa. (ρ = 1,000 kg/m³, g = 9.8 N/kg)",
+        question: "Calculate the depth in fresh water at which the pressure due to the water is 78,400 Pa. (ρ = 1,000 kg/m³, g = 9.8 N/kg)", higherOnly: true,
         accept: [
           "8",
           "8 m",
@@ -9492,7 +9502,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         answer: "980 Pa. The force is the block's weight: W = m × g = 2 × 9.8 = 19.6 N. The largest face is 20 cm by 10 cm, which is 0.2 m × 0.1 m = 0.02 m². Then p = F ÷ A = 19.6 ÷ 0.02 = 980 Pa.",
       },
       {
-        question: "Calculate the total pressure at the bottom of a freshwater lake 6 m deep, including atmospheric pressure of 100,000 Pa. (ρ = 1,000 kg/m³, g = 9.8 N/kg)",
+        question: "Calculate the total pressure at the bottom of a freshwater lake 6 m deep, including atmospheric pressure of 100,000 Pa. (ρ = 1,000 kg/m³, g = 9.8 N/kg)", higherOnly: true,
         accept: [
           "158800",
           "158,800",
@@ -9509,7 +9519,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         higherOnly: true,
       },
       {
-        question: "The pressure at the bottom of a 2.5 m column of oil is 19,600 Pa. Calculate the density of the oil. (g = 9.8 N/kg)",
+        question: "The pressure at the bottom of a 2.5 m column of oil is 19,600 Pa. Calculate the density of the oil. (g = 9.8 N/kg)", higherOnly: true,
         accept: [
           "800",
         ],
@@ -9524,7 +9534,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         answer: "Atmospheric pressure at any height is produced by the weight of all the air above that point pressing down, together with the collisions of its molecules. Climbing higher leaves less atmosphere above you, so there is less weight bearing down. The air up there is also less dense, so fewer molecules collide with a given surface each second, and both effects reduce the pressure. (Mark this one yourself.)",
       },
       {
-        question: "Explain why a submarine at 300 m must be built far more strongly than one designed for 30 m.",
+        question: "Explain why a submarine at 300 m must be built far more strongly than one designed for 30 m.", higherOnly: true,
         answer: "Pressure due to a liquid is given by p = hρg, so it is directly proportional to depth: ten times deeper means ten times the water pressure. At 300 m the water alone exerts roughly three million pascals, pressing inwards over every square metre of the hull. The total inward force on the hull is therefore ten times greater, and the structure has to resist it without buckling. (Mark this one yourself.)",
       },
       {
@@ -9822,7 +9832,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         higherOnly: true,
       },
       {
-        question: "An object weighs 10 N in air and 6 N fully under water. What is the upthrust, in N?",
+        question: "An object weighs 10 N in air and 6 N fully under water. What is the upthrust, in N?", higherOnly: true,
         choices: [
           "16 N",
           "6 N",
@@ -9936,6 +9946,7 @@ export const PHYSICS: Record<string, TopicContent> = {
       },
       {
         heading: "The motor effect",
+        higherOnly: true,
         points: [
           "When a current-carrying conductor sits in a magnetic field, the two fields interact and a FORCE is produced.",
           "The force is greatest at 90° to the field, and ZERO when the wire is parallel to it.",
@@ -9947,6 +9958,7 @@ export const PHYSICS: Record<string, TopicContent> = {
       },
       {
         heading: "Transformers and the Grid",
+        higherOnly: true,
         points: [
           "A transformer has a primary coil and a secondary coil wound on an iron core.",
           "An alternating current in the primary makes a CHANGING magnetic field, which induces an alternating p.d. in the secondary.",
@@ -10032,37 +10044,37 @@ export const PHYSICS: Record<string, TopicContent> = {
     ],
     practice: [
       {
-        question: "A 0.4 m wire carries 3 A at 90° to a 0.2 T field. Calculate the force in newtons. Give the number only.",
+        question: "A 0.4 m wire carries 3 A at 90° to a 0.2 T field. Calculate the force in newtons. Give the number only.", higherOnly: true,
         accept: ["0.24"],
         answer:
           "0.24 N. F = BIl = 0.2 × 3 × 0.4. Check each quantity is in the right unit before multiplying.",
       },
       {
-        question: "A 0.5 m wire carries 4 A at 90° to a 0.6 T field. Calculate the force in newtons. Give the number only.",
+        question: "A 0.5 m wire carries 4 A at 90° to a 0.6 T field. Calculate the force in newtons. Give the number only.", higherOnly: true,
         accept: ["1.2"],
         answer:
           "1.2 N. F = 0.6 × 4 × 0.5 = 1.2. Flux density is in tesla and length must be in metres.",
       },
       {
-        question: "A transformer has 500 primary turns and 100 secondary turns, with 240 V on the primary. Calculate the secondary p.d. in volts. Give the number only.",
+        question: "A transformer has 500 primary turns and 100 secondary turns, with 240 V on the primary. Calculate the secondary p.d. in volts. Give the number only.", higherOnly: true,
         accept: ["48"],
         answer:
           "48 V. Vs = Vp × ns ÷ np = 240 × 100 ÷ 500. Fewer secondary turns means a step-down transformer.",
       },
       {
-        question: "A transformer has 200 primary turns and 800 secondary turns, with 12 V on the primary. Calculate the secondary p.d. in volts. Give the number only.",
+        question: "A transformer has 200 primary turns and 800 secondary turns, with 12 V on the primary. Calculate the secondary p.d. in volts. Give the number only.", higherOnly: true,
         accept: ["48"],
         answer:
           "48 V. Vs = 12 × 800 ÷ 200 = 48. More secondary turns, so this one steps the potential difference up.",
       },
       {
-        question: "A 100% efficient transformer has 240 V and 2 A on the primary, and 48 V on the secondary. Calculate the secondary current in amps. Give the number only.",
+        question: "A 100% efficient transformer has 240 V and 2 A on the primary, and 48 V on the secondary. Calculate the secondary current in amps. Give the number only.", higherOnly: true,
         accept: ["10"],
         answer:
           "10 A. Power is conserved: 240 × 2 = 48 × Is, so Is = 480 ÷ 48 = 10 A.",
       },
       {
-        question: "A 0.2 m wire carries 5 A in a 0.1 T field at 90°. Calculate the force in newtons. Give the number only.",
+        question: "A 0.2 m wire carries 5 A in a 0.1 T field at 90°. Calculate the force in newtons. Give the number only.", higherOnly: true,
         accept: ["0.1"],
         answer:
           "0.1 N. F = 0.1 × 5 × 0.2 = 0.1. Small forces are normal, because school-lab flux densities are low.",
@@ -10086,7 +10098,7 @@ export const PHYSICS: Record<string, TopicContent> = {
           "A solenoid. Adding an iron core turns it into an electromagnet, which is stronger and can be switched off.",
       },
       {
-        question: "In Fleming's left hand rule, what does the first finger represent?",
+        question: "In Fleming's left hand rule, what does the first finger represent?", higherOnly: true,
         accept: ["field", "magnetic field", "the field"],
         answer:
           "The field. Thumb is force, second finger is current — thumb, First finger Field, seCond finger Current.",
@@ -10098,7 +10110,7 @@ export const PHYSICS: Record<string, TopicContent> = {
           "More current, more turns on the coil, or an iron core. All three are examinable and all three score.",
       },
       {
-        question: "Why do transformers work only with alternating current?",
+        question: "Why do transformers work only with alternating current?", higherOnly: true,
         accept: ["changing field", "needs a changing magnetic field", "changing magnetic field", "dc gives steady field", "field must change"],
         answer:
           "A CHANGING magnetic field is needed to induce a p.d. in the secondary coil. Direct current gives a steady field and induces nothing.",
@@ -10110,13 +10122,13 @@ export const PHYSICS: Record<string, TopicContent> = {
           "Decreases it. Power is conserved, so raising the potential difference must lower the current — which is why the Grid uses them.",
       },
       {
-        question: "At what angle between wire and field is the motor effect force greatest? Give the number only, in degrees.",
+        question: "At what angle between wire and field is the motor effect force greatest? Give the number only, in degrees.", higherOnly: true,
         accept: ["90"],
         answer:
           "90°. The force is zero when the wire is parallel to the field, which exam diagrams use to test whether you spotted it.",
       },
       {
-        question: "Explain how a transformer changes the potential difference of an ac supply. Write three or four sentences.",
+        question: "Explain how a transformer changes the potential difference of an ac supply. Write three or four sentences.", higherOnly: true,
         answer:
           "An alternating current in the primary coil produces a magnetic field that constantly changes direction and strength. The iron core carries that changing field into the secondary coil. Because the field through the secondary is changing, it induces an alternating potential difference across it. The size of that induced p.d. depends on the ratio of turns: more turns on the secondary gives a larger p.d., fewer gives a smaller one. Mark this one yourself: the changing field, the iron core and the turns ratio are all needed.",
       },
@@ -10165,7 +10177,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         answer: "An iron core also strengthens it greatly. Electromagnets can be switched off, which permanent magnets cannot.",
       },
       {
-        question: "The motor effect happens when:",
+        question: "The motor effect happens when:", higherOnly: true,
         choices: [
           "A current-carrying wire is placed in a magnetic field",
           "Two magnets are placed together",
@@ -10209,7 +10221,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         higherOnly: true,
       },
       {
-        question: "A transformer has 150 primary turns and 3,000 secondary turns, with 12 V across the primary. Calculate the secondary potential difference.",
+        question: "A transformer has 150 primary turns and 3,000 secondary turns, with 12 V across the primary. Calculate the secondary potential difference.", higherOnly: true,
         accept: [
           "240",
           "240 V",
@@ -10217,7 +10229,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         answer: "240 V. Vp ÷ Vs = np ÷ ns, so Vs = Vp × ns ÷ np = 12 × 3,000 ÷ 150 = 240 V. Twenty times the turns gives twenty times the potential difference.",
       },
       {
-        question: "A step-down transformer reduces 11,500 V to 230 V and has 5,000 primary turns. Calculate the number of secondary turns.",
+        question: "A step-down transformer reduces 11,500 V to 230 V and has 5,000 primary turns. Calculate the number of secondary turns.", higherOnly: true,
         accept: [
           "100",
         ],
@@ -10250,7 +10262,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         higherOnly: true,
       },
       {
-        question: "A transformer with 800 primary turns and 200 secondary turns has 240 V across the primary. The secondary is connected to a 12 Ω resistor. Calculate the current in the secondary.",
+        question: "A transformer with 800 primary turns and 200 secondary turns has 240 V across the primary. The secondary is connected to a 12 Ω resistor. Calculate the current in the secondary.", higherOnly: true,
         accept: [
           "5",
           "5 A",
@@ -10288,7 +10300,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         answer: "Bring each end of the bar magnet up to each end of the rod in turn and watch for repulsion, not attraction. An induced magnet always has the opposite pole induced in it, so it is attracted whichever way round you try. Only a permanent magnet, which keeps its own fixed north and south poles, can be repelled, so a single clear repulsion proves it is permanent. (Mark this one yourself.)",
       },
       {
-        question: "Explain why a current-carrying wire placed parallel to a magnetic field feels no force at all.",
+        question: "Explain why a current-carrying wire placed parallel to a magnetic field feels no force at all.", higherOnly: true,
         answer: "The motor effect comes from the interaction between the circular field the current makes around the wire and the field it is sitting in. When the wire lies along the field lines, that circular field is symmetrical about the direction of the external field, so the reinforcing and cancelling regions balance out and there is nothing to push the wire either way. Turning the wire towards 90° increases the asymmetry, and the force is greatest when the wire is perpendicular to the field. (Mark this one yourself.)",
       },
       {
@@ -10675,12 +10687,13 @@ export const PHYSICS: Record<string, TopicContent> = {
           "Work is in joules; one joule is one newton-metre.",
           "Doing work on an object transfers energy to it — they are the same quantity.",
           "POWER = work done ÷ time: P = W ÷ t, measured in watts.",
-          "POWER = force × velocity: P = F × v, useful for a vehicle at constant speed.",
+          "POWER = force × velocity: P = F × v, useful for a vehicle at constant speed. It is not on the AQA equation sheet, but it follows from W = F × s and P = W ÷ t.",
           "One watt is one joule transferred per second.",
         ],
       },
       {
         heading: "Momentum",
+        higherOnly: true,
         points: [
           "MOMENTUM = mass × velocity: p = m × v, measured in kg m/s.",
           "Momentum is a VECTOR, so opposite directions carry opposite signs.",
@@ -10692,6 +10705,7 @@ export const PHYSICS: Record<string, TopicContent> = {
       },
       {
         heading: "Impact forces and safety",
+        higherOnly: true,
         points: [
           "The same change in momentum spread over a LONGER time produces a SMALLER force.",
           "Crumple zones, airbags, seatbelts, crash mats, helmets and packaging all work this way.",
@@ -10807,43 +10821,43 @@ export const PHYSICS: Record<string, TopicContent> = {
           "16,000 W, or 16 kW. P = F × v = 800 × 20. At constant speed the driving force equals the resistive force.",
       },
       {
-        question: "Calculate the momentum of a 1,500 kg car at 12 m/s. Give the number only, in kg m/s.",
+        question: "Calculate the momentum of a 1,500 kg car at 12 m/s. Give the number only, in kg m/s.", higherOnly: true,
         accept: ["18000", "18,000"],
         answer:
           "18,000 kg m/s. p = mv = 1,500 × 12. Momentum is a vector, so direction matters in collision questions.",
       },
       {
-        question: "A 2 kg object at 6 m/s is stopped in 0.5 s. Calculate the average force in newtons. Give the number only.",
+        question: "A 2 kg object at 6 m/s is stopped in 0.5 s. Calculate the average force in newtons. Give the number only.", higherOnly: true,
         accept: ["24"],
         answer:
           "24 N. Change in momentum = 2 × 6 = 12 kg m/s; F = 12 ÷ 0.5 = 24 N. Doubling the stopping time would halve the force.",
       },
       {
-        question: "A 0.2 kg ball at 10 m/s is stopped in 0.04 s. Calculate the average force in newtons. Give the number only.",
+        question: "A 0.2 kg ball at 10 m/s is stopped in 0.04 s. Calculate the average force in newtons. Give the number only.", higherOnly: true,
         accept: ["50"],
         answer:
           "50 N. Change in momentum = 0.2 × 10 = 2 kg m/s; F = 2 ÷ 0.04 = 50 N. Short stopping times give large forces.",
       },
       {
-        question: "In an explosion, what is the total momentum before it happens? Give the number only.",
+        question: "In an explosion, what is the total momentum before it happens? Give the number only.", higherOnly: true,
         accept: ["0", "zero"],
         answer:
           "0. The objects are stationary, and momentum is conserved — so the fragments must fly apart with equal and opposite momenta.",
       },
       {
-        question: "What is the unit of momentum?",
+        question: "What is the unit of momentum?", higherOnly: true,
         accept: ["kg m/s", "kgm/s", "kg ms-1", "kilogram metres per second", "kg m s-1"],
         answer:
           "kg m/s — kilogram metres per second. Unlike the joule or watt it has no special name.",
       },
       {
-        question: "Do safety features reduce the momentum change, or increase the time over which it happens?",
+        question: "Do safety features reduce the momentum change, or increase the time over which it happens?", higherOnly: true,
         accept: ["time", "the time", "increase the time", "they increase the time", "increase time"],
         answer:
           "They INCREASE the time. The momentum change is fixed because the object still has to stop; a slower rate means a smaller force.",
       },
       {
-        question: "A 1,000 kg car at 15 m/s stops in 0.5 s. Calculate the average force in newtons. Give the number only.",
+        question: "A 1,000 kg car at 15 m/s stops in 0.5 s. Calculate the average force in newtons. Give the number only.", higherOnly: true,
         accept: ["30000", "30,000"],
         answer:
           "30,000 N. Change in momentum = 1,000 × 15 = 15,000 kg m/s; F = 15,000 ÷ 0.5 = 30,000 N. Crumple zones exist to reduce exactly this.",
@@ -10867,17 +10881,17 @@ export const PHYSICS: Record<string, TopicContent> = {
           "Into the thermal energy stores of the brakes, tyres and surroundings. That is why brakes get hot and can fade on a long descent.",
       },
       {
-        question: "Explain why a longer stopping time reduces the force in a collision. Write two or three sentences.",
+        question: "Explain why a longer stopping time reduces the force in a collision. Write two or three sentences.", higherOnly: true,
         answer:
           "Force equals the change in momentum divided by the time taken for that change. In a collision the object must come to rest, so the change in momentum is fixed by its mass and speed and cannot be altered. Increasing the time over which it stops therefore reduces the rate of change of momentum, and so reduces the force. Mark this one yourself: the fixed momentum change and the division by a larger time are both needed.",
       },
       {
-        question: "Explain how momentum is conserved when a stationary object explodes into two pieces.",
+        question: "Explain how momentum is conserved when a stationary object explodes into two pieces.", higherOnly: true,
         answer:
           "Before the explosion the object is at rest, so its total momentum is zero. Momentum is conserved in a closed system, so the total afterwards must also be zero. Because momentum is a vector, the only way two moving fragments can total zero is if their momenta are equal in size and opposite in direction — which means a lighter fragment must travel faster than a heavier one to match. Mark this one yourself: starting from zero and the vector nature of momentum are the two key ideas.",
       },
       {
-        question: "Momentum is calculated as:",
+        question: "Momentum is calculated as:", higherOnly: true,
         choices: [
           "Mass times velocity",
           "Mass times acceleration",
@@ -10890,7 +10904,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         answer: "Momentum is a vector measured in kg m/s, so direction matters in collision questions.",
       },
       {
-        question: "In a closed system, momentum is:",
+        question: "In a closed system, momentum is:", higherOnly: true,
         choices: [
           "Conserved",
           "Always increased",
@@ -10929,7 +10943,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         answer: "One watt is one joule per second. A more powerful device transfers the same energy in less time.",
       },
       {
-        question: "Why do crumple zones reduce the force in a crash?",
+        question: "Why do crumple zones reduce the force in a crash?", higherOnly: true,
         choices: [
           "They increase the time taken for the momentum to change",
           "They increase the momentum",
@@ -11033,7 +11047,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         answer: "1,600 N. Convert the power: 48 kW = 48,000 W. Rearranging P = F × v gives F = P ÷ v = 48,000 ÷ 30 = 1,600 N. At constant speed this driving force is balanced by the resistive forces, so they are 1,600 N too.",
       },
       {
-        question: "Explain why a cycle helmet with a crushable liner protects the head better than a rigid shell on its own.",
+        question: "Explain why a cycle helmet with a crushable liner protects the head better than a rigid shell on its own.", higherOnly: true,
         answer: "In an impact the head's momentum must change to zero either way, so the liner cannot reduce how much momentum has to go. What it does is crush, letting the head come to rest over a longer time and distance instead of stopping almost instantly. Since force equals change in momentum divided by time, a longer stopping time means a much smaller force on the skull. (Mark this one yourself.)",
       },
       {
@@ -12159,8 +12173,8 @@ export const PHYSICS: Record<string, TopicContent> = {
           "The Sun formed from a cloud of dust and gas — a NEBULA — pulled together by gravity.",
           "A planet orbits a star; a moon orbits a planet; both are held in orbit by gravitational attraction.",
           "For a stable circular orbit, the speed must be constant but the DIRECTION constantly changes.",
-          "Because the direction changes, the velocity changes, so an orbiting object is always accelerating even at constant speed.",
-          "A smaller orbital radius requires a faster speed; move faster in a given orbit and the object rises to a larger one.",
+          "(Higher tier on AQA) Because the direction changes, the velocity changes, so an orbiting object is always accelerating even at constant speed.",
+          "(Higher tier on AQA) A smaller orbital radius requires a faster speed; move faster in a given orbit and the object rises to a larger one.",
         ],
       },
       {
@@ -12335,7 +12349,7 @@ export const PHYSICS: Record<string, TopicContent> = {
           "Greater. The further away a galaxy is, the faster it is receding and the larger its red shift — which is the evidence for expansion.",
       },
       {
-        question: "Is an object in a circular orbit at constant speed accelerating? Answer yes or no.",
+        question: "Is an object in a circular orbit at constant speed accelerating? Answer yes or no.", higherOnly: true,
         accept: ["yes", "y"],
         answer:
           "Yes. Its direction is constantly changing, so its velocity is changing — and a changing velocity is an acceleration.",
@@ -12433,7 +12447,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         answer: "Fusion in stars builds elements up to iron. The heaviest elements need the extreme energy of a supernova.",
       },
       {
-        question: "For a satellite in a stable circular orbit, moving to a higher orbit means it must travel:",
+        question: "For a satellite in a stable circular orbit, moving to a higher orbit means it must travel:", higherOnly: true,
         choices: [
           "More slowly",
           "More quickly",
@@ -12530,7 +12544,7 @@ export const PHYSICS: Record<string, TopicContent> = {
         answer: "About 85,000 years. First in seconds: t = s ÷ v = (4.0 × 10^16) ÷ 15,000 = 2.67 × 10^12 s. Then convert: (2.67 × 10^12) ÷ (3.15 × 10^7) = 84,700 years, which is 85,000 to 2 s.f.",
       },
       {
-        question: "Explain why a satellite moving round the Earth at a constant speed is still accelerating.",
+        question: "Explain why a satellite moving round the Earth at a constant speed is still accelerating.", higherOnly: true,
         answer: "Acceleration is the rate of change of velocity, and velocity is a vector with both a size and a direction. A satellite in a circular orbit keeps the same speed but its direction of travel changes continuously, so its velocity is changing all the time. That change is produced by the Earth's gravitational pull acting towards the centre of the orbit, which is the resultant force causing the acceleration. (Mark this one yourself.)",
       },
       {
@@ -12904,7 +12918,7 @@ export const PHYSICS: Record<string, TopicContent> = {
 
   "physics/required-practicals": {
     summary:
-      "Roughly 15% of the marks across the Physics papers come from practical work, and any required practical can appear in either paper. This topic covers the core investigations as a set — the variables, the method, the expected result and the main sources of error — plus the working scientifically vocabulary examiners expect used precisely.",
+      "Roughly 15% of the marks across the Physics papers come from practical work, and each required practical is examined in the paper that covers its topic. On AQA, Paper 1 covers specific heat capacity, thermal insulation, resistance, I–V characteristics and density; Paper 2 covers springs, acceleration, waves, light and infrared. This topic covers the core investigations as a set — the variables, the method, the expected result and the main sources of error — plus the working scientifically vocabulary examiners expect used precisely.",
     keyFacts: [
       {
         heading: "The vocabulary",
@@ -13682,7 +13696,7 @@ export const PHYSICS: Record<string, TopicContent> = {
       { term: "Kilo", definition: "A prefix meaning one thousand times." },
       { term: "Milli", definition: "A prefix meaning one thousandth." },
       { term: "Mega", definition: "A prefix meaning one million times." },
-      { term: "Equation sheet", definition: "The list of equations provided in the exam; some equations must still be recalled from memory." },
+      { term: "Equation sheet", definition: "The list of physics equations printed for you in the exam. You do not have to memorise them, but you must know which one to pick and how to rearrange it." },
       { term: "Resolution", definition: "The smallest change an instrument can detect, which limits sensible significant figures." },
     ],
     examTips: [

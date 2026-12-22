@@ -13813,7 +13813,7 @@ export const CHEMISTRY: Record<string, TopicContent> = {
       { term: "Significant figures", definition: "The number of meaningful digits in an answer; round only at the end." },
       { term: "Anomalous result", definition: "A result that does not fit the pattern, which should be identified and excluded from the mean." },
       { term: "Control variable", definition: "A variable kept the same so the investigation is a fair test." },
-      { term: "Required practical", definition: "An investigation named in the specification, examinable in either paper." },
+      { term: "Required practical", definition: "An investigation named in the specification. Each one is examined in the paper that covers its topic." },
       { term: "Titration", definition: "A required practical to find the volume of one solution that exactly reacts with another." },
       { term: "Independent variable", definition: "The variable deliberately changed in an investigation." },
       { term: "Dependent variable", definition: "The variable measured as a result of the change." },

@@ -1113,7 +1113,10 @@ try {
       ["physical-education", /legal contact rather than|legal play rather than/i, "indirect aggression involves no physical contact at all"],
       ["physical-education", /nine named (fitness )?tests/i, "AQA names eleven tests, including handgrip and one rep max"],
       ["physical-education", /divot on the green/i, "a divot is on the fairway; on the green it is a pitch mark"],
-      ["chemistry", /any required practical can appear in either paper/i, "each practical sits in the paper that covers its topic"],
+      ["physics", /changes direction 50 times|does it 50 times a second/i, "50 Hz is 50 full cycles a second, so 100 changes of direction"],
+      ["physics", /must still be recalled from memory/i, "the full equation sheet is given in the exam"],
+      ["physics", /in either paper/i, "each practical sits in the paper that covers its topic"],
+      ["chemistry", /in either paper/i, "each practical sits in the paper that covers its topic"],
       ["physical-education", /tidal volume is[^.]*at rest\./i, "tidal volume is per breath, at rest or not — that is why it can rise in exercise"],
     ];
     for (const [subject, pattern, right] of RETIRED) {
@@ -1125,7 +1128,7 @@ try {
     }
   }
 
-  // ── Higher-only chemistry must say so ───────────────────────────────────────
+  // ── Higher-only science must say so ───────────────────────────────────────
   // AQA marks these sections "HT only". They were shown to Foundation students
   // with no badge until December 2026 — time spent learning something that is
   // not in their exam.
@@ -1137,6 +1140,9 @@ try {
       ["chemistry/formulae-and-equations", /HALF EQUATION|OIL RIG/],
       ["chemistry/quantitative-chemistry", /AVOGADRO|LIMITING REACTANT/],
       ["chemistry/reversible-reactions", /Le Chatelier/],
+      ["physics/newtons-laws", /^MOMENTUM = /],
+      ["physics/momentum-and-work", /^MOMENTUM = |^Crumple zones/],
+      ["physics/magnetism-and-electromagnetism", /^FLEMING|^The transformer equation/],
     ];
     for (const [key, pattern] of HT) {
       const blocks = (TOPIC_CONTENT[key]?.keyFacts ?? []).filter((b) => b.points.some((p) => pattern.test(p)));
