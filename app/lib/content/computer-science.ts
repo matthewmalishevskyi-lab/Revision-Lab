@@ -26,7 +26,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
           "A nibble is 4 bits.",
           "A byte is 8 bits.",
           "1 kilobyte (KB) = 1000 bytes; 1 MB = 1000 KB; 1 GB = 1000 MB; 1 TB = 1000 GB.",
-          "Warning: some older textbooks say 1 KB = 1024 bytes. AQA and OCR both use 1000 in their current specifications — but check which your board wants, because the answers differ.",
+          "Boards differ here. AQA and OCR use 1000 (OCR also accepts 1024). Eduqas uses 1024. Edexcel uses the names kibibyte, mebibyte and gibibyte, where 1 KiB = 1024 bytes.",
         ],
       },
       {
@@ -51,6 +51,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
         points: [
           "0 + 0 = 0; 0 + 1 = 1; 1 + 1 = 0 carry 1; 1 + 1 + 1 = 1 carry 1.",
           "Work right to left, exactly like column addition in denary.",
+          "AQA can ask you to add three binary numbers at once. The rules are the same: count the 1s in the column, plus any carry.",
           "Overflow happens when the answer needs more bits than are available — for example two 8-bit numbers adding to something needing 9 bits. The extra bit is lost and the answer is wrong.",
         ],
       },
@@ -76,7 +77,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
         heading: "Characters",
         points: [
           "A character set is a list of characters and the binary code that represents each one.",
-          "ASCII uses 7 bits, giving 128 characters. Extended ASCII uses 8 bits for 256.",
+          "ASCII uses 7 bits, giving 128 characters. Extended ASCII uses 8 bits for 256. In OCR exams, count each ASCII character as 8 bits.",
           "Unicode uses more bits and covers characters from most world writing systems plus emoji. It needs more storage per character than ASCII.",
           "In ASCII, 'A' is 65, 'a' is 97, and the character '0' is 48.",
           "Character codes run in order, so 'B' is 'A' + 1. This is why sorting alphabetically works by comparing numbers.",
@@ -99,7 +100,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
         points: [
           "Sound is analogue and must be sampled to be stored digitally. Sampling means measuring the amplitude of the wave at regular intervals.",
           "Sample rate is how many samples are taken per second, measured in hertz (Hz).",
-          "Bit depth is the number of bits used to store each sample.",
+          "Bit depth is the number of bits used to store each sample. AQA calls it sample resolution.",
           "File size in bits = sample rate × bit depth × duration in seconds.",
           "Higher sample rate or bit depth means better quality and a larger file.",
         ],
@@ -403,7 +404,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
         accept: [
           "8",
         ],
-        answer: "8 bits make a byte. A nibble is 4 bits, and 1000 bytes is usually taken as a kilobyte at GCSE.",
+        answer: "8 bits make a byte. A nibble is 4 bits. A kilobyte is 1000 bytes for AQA and OCR.",
       },
       {
         question: "Why is hexadecimal used by programmers?",
@@ -608,7 +609,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
       {
         wrong: "\"1 kilobyte is 1024 bytes.\"",
         right:
-          "It depends who you ask, which is why exam questions specify. AQA and OCR currently use 1000 bytes = 1 KB in their specifications. 1024 bytes is properly called a kibibyte (KiB). Use whichever your board uses, and don't mix them within one calculation.",
+          "It depends on your board. AQA and OCR use 1 KB = 1000 bytes. Eduqas uses 1024. 1024 bytes is properly called a kibibyte (KiB), which is the name Edexcel uses. Use whichever your board uses, and don't mix them within one calculation.",
       },
       {
         wrong: "\"Metadata is part of the image, so it doesn't affect file size.\"",
@@ -1767,14 +1768,14 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
         answer: "age = int(input('Age? ')). The int() cast is what turns the typed text into a number you can do arithmetic on.",
       },
       {
-        question: "What is the value of 10 / 2 in most languages, and what data type is it?",
+        question: "What is the value of 10 / 2 in Python 3, and what data type is it?",
         accept: ["5.0", "5.0, a real"],
-        answer: "5.0, which is a real. Normal division always produces a real even when the division is exact, so use DIV if a whole number is needed.",
+        answer: "5.0, which is a real. In Python a single / always produces a real, even when the division is exact, so use // (DIV) if a whole number is needed.",
       },
       {
-        question: "What is 2 ** 3?",
+        question: "What is 2 ** 3 in Python?",
         accept: ["8"],
-        answer: "8. The ** operator raises to a power, so this is two cubed.",
+        answer: "8. The ** operator raises to a power, so this is two cubed. OCR's reference language writes it 2 ^ 3.",
       },
       {
         question: "Why should an input have a prompt?",
@@ -2050,7 +2051,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
       {
         tip: "One = assigns, two == compares",
         detail:
-          "IF score = 10 is a syntax error in most languages and a silent disaster in a few. In pseudocode write == when you mean 'is equal to' and you will never be marked down.",
+          "In Python and OCR's reference language, if score = 10 is an error: you need ==. AQA's own pseudo-code looks different: it uses ← to assign and = to compare. Know what your board's exam papers use, because you have to read it.",
       },
       {
         tip: "Indent your branches in written answers",
@@ -3368,10 +3369,10 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
         answer: "False. String comparison is case-sensitive, which is why user input should be converted with lower() before being compared.",
       },
       {
-        question: "What does 'Score: ' + 7 do in most languages?",
+        question: "What does 'Score: ' + 7 do in Python?",
         accept: ["Causes an error"],
         choices: ["Causes an error", "Gives 'Score: 7'", "Gives 'Score: ' 7", "Gives 7"],
-        answer: "It causes an error, because + cannot mix a string and a number. Casting with str(7) first is what makes it work.",
+        answer: "It causes an error, because in Python + cannot mix a string and a number. Casting with str(7) first is what makes it work.",
       },
       {
         question: "What index is the first character of a string at?",
@@ -3607,7 +3608,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
       {
         wrong: "'Score: ' + 7 prints 'Score: 7'.",
         right:
-          "It is an error in most languages. + either adds two numbers or joins two strings, and it cannot do one of each.",
+          "It is an error in Python. + either adds two numbers or joins two strings, and it cannot do one of each. (C# and VB will join them for you, but casting first is always safe.)",
       },
     ],
   },
@@ -4492,7 +4493,9 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
         points: [
           "In a star topology every device connects to a central switch. If one cable fails only that device is affected, but a failure of the central switch takes down the whole network.",
           "In a mesh topology devices connect to many others, so data has multiple possible routes. Very resilient, but expensive with a lot of cabling. A full mesh connects every device to every other.",
+          "In a bus topology every device shares one main cable. It is cheap, but data can collide, and a break in the main cable stops the whole network.",
           "Star is the standard choice for a school or office. Mesh is used where reliability matters most.",
+          "OCR and Eduqas ask for star and mesh. Edexcel asks for bus as well. AQA does not ask about topologies at all.",
         ],
       },
       {
@@ -4522,6 +4525,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
       { term: "IPv6", definition: "A 128-bit addressing scheme written in hexadecimal, created because IPv4 addresses ran out." },
       { term: "Star topology", definition: "A network layout where every device connects to a central switch." },
       { term: "Mesh topology", definition: "A network layout where devices connect to multiple others, so data has several possible routes." },
+      { term: "Bus topology", definition: "A network layout where every device shares one main cable." },
       { term: "Bandwidth", definition: "The amount of data that can be transmitted over a connection in a given time." },
       { term: "Latency", definition: "The delay between data being sent and beginning to arrive." },
       { term: "Fibre optic cable", definition: "Cable transmitting data as pulses of light, giving high speed over long distances at higher cost." },
@@ -5003,7 +5007,17 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
           "Memory Address Register (MAR): holds the address currently being read from or written to.",
           "Memory Data Register (MDR): holds the data or instruction just fetched from, or about to be written to, memory.",
           "Accumulator (ACC): holds the result of calculations performed by the ALU.",
-          "Some boards also use the Current Instruction Register (CIR), holding the instruction being decoded. Check which your specification requires.",
+          "OCR asks for these four by name. Eduqas also wants the Current Instruction Register (CIR), which holds the instruction being decoded.",
+          "AQA and Edexcel only ask what a register is. You do not need the names, or PC, MAR and MDR in the cycle below.",
+        ],
+      },
+      {
+        heading: "The clock and buses (AQA and Edexcel)",
+        points: [
+          "The clock sends out regular pulses that keep every part of the CPU in step.",
+          "A bus is a set of wires that carries data or signals from one component to another.",
+          "Edexcel asks for three. The address bus carries the memory address being used, the data bus carries the data or instruction itself, and the control bus carries signals such as 'read' or 'write'.",
+          "AQA only asks what a bus is for.",
         ],
       },
       {
@@ -5046,6 +5060,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
       { term: "Memory Address Register (MAR)", definition: "A register holding the memory address currently being read from or written to." },
       { term: "Memory Data Register (MDR)", definition: "A register holding data or an instruction that has just been fetched from memory or is about to be written to it." },
       { term: "Accumulator", definition: "A register that stores the result of calculations carried out by the ALU." },
+      { term: "Bus", definition: "A set of wires that carries data or signals from one part of a computer to another." },
       { term: "Fetch-decode-execute cycle", definition: "The continuous process by which the CPU retrieves an instruction from memory, works out what it means, and carries it out." },
       { term: "Clock speed", definition: "The number of fetch-decode-execute cycles a CPU performs per second, measured in hertz." },
       { term: "Core", definition: "An independent processing unit within a CPU, each able to carry out its own fetch-decode-execute cycle." },
@@ -5145,6 +5160,10 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
     ],
 
     practice: [
+      { question: "What is the set of wires that carries data or signals between parts of a computer called?", accept: ["bus", "a bus", "buses", "the bus"],
+        answer: "A bus. AQA and Edexcel both ask for this one." },
+      { question: "Edexcel: which bus carries the location in memory that the CPU wants to use?", accept: ["address bus", "the address bus", "address"],
+        answer: "The address bus. The data bus carries the contents, and the control bus carries signals such as 'read' or 'write'." },
       { question: "What does CPU stand for?", accept: ["central processing unit"],
         answer: "Central Processing Unit — the component that processes data and instructions." },
       { question: "Which register holds the address of the NEXT instruction to be fetched?",
@@ -5491,6 +5510,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
           "Take each item in turn and insert it into its correct position among the items already sorted.",
           "Efficient on small lists and on data that is already nearly sorted.",
           "Slow on large unsorted lists.",
+          "Only OCR asks for insertion sort. AQA, Edexcel and Eduqas ask for bubble sort and merge sort.",
         ],
       },
     ],
@@ -5649,17 +5669,17 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
         answer: "Binary search halves the search space each step, which only works on ordered data. Linear search works on unsorted data but is slower.",
       },
       {
-        question: "Which sorting algorithm repeatedly finds the smallest remaining item?",
+        question: "Which is an advantage of bubble sort over merge sort?",
         choices: [
-          "Selection sort",
-          "Bubble sort",
-          "Merge sort",
-          "Binary sort",
+          "It uses less memory",
+          "It is faster on long lists",
+          "It halves the list each time",
+          "It never swaps any items",
         ],
         accept: [
-          "Selection sort",
+          "It uses less memory",
         ],
-        answer: "Bubble sort swaps neighbouring pairs, merge sort divides and recombines. Merge sort is much faster on large lists.",
+        answer: "Bubble sort swaps items inside the one list, so it needs almost no extra memory. Merge sort has to store the split-up lists, but it is much faster on long ones.",
       },
       {
         question: "What is abstraction in computational thinking?",
@@ -5953,7 +5973,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
       {
         tip: "Give test data as actual values, not descriptions",
         detail:
-          "For a 0 to 100 field: normal 50, boundary 0 and 100, erroneous 101 or 'abc'. Writing 'a sensible number' scores nothing.",
+          "For a 0 to 100 field: normal 50, boundary 0 and 100, erroneous 'abc'. Writing 'a sensible number' scores nothing.",
       },
       {
         tip: "Fill trace tables one row per line executed",
@@ -6071,7 +6091,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
       {
         question: "Give an example of erroneous test data for an age field.",
         accept: ["abc", "a letter", "letters", "-5"],
-        answer: "Something that should be rejected outright, such as 'abc' or a negative number. Erroneous data tests that the program refuses bad input rather than accepting it.",
+        answer: "Something that should be rejected outright, such as 'abc'. (A number like -5 is erroneous for most boards; OCR calls it invalid, because it is the right type but outside the range.) Erroneous data tests that the program refuses bad input rather than accepting it.",
       },
       {
         question: "What does a breakpoint do?",
@@ -6313,7 +6333,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
           "Phishing: fraudulent emails or messages impersonating a trusted organisation to obtain details or spread malware.",
           "Shouldering (shoulder surfing): watching someone enter a PIN or password.",
           "Blagging (pretexting): inventing a scenario to persuade someone to hand over information, such as pretending to be IT support.",
-          "Pharming: redirecting a user from a legitimate website to a fake copy to harvest their details.",
+          "Pharming: redirecting a user from a legitimate website to a fake copy to harvest their details. AQA lists it as a separate threat, not as social engineering, because it redirects your web traffic instead of persuading you.",
           "People are described as the weakest point in a system because no firewall stops someone who has been persuaded to hand over their password.",
         ],
       },
@@ -6333,7 +6353,18 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
           "Anti-malware software: scans for, detects and removes malware, and must be kept updated to recognise new threats.",
           "Encryption: scrambles data so that if it is intercepted it cannot be understood without the key. It does not prevent interception, only makes the stolen data useless.",
           "Automatic software updates patch known vulnerabilities. Most successful attacks exploit holes that were fixed months earlier.",
-          "Penetration testing: deliberately attacking your own system to find weaknesses before criminals do.",
+          "Penetration testing: deliberately attacking your own system to find weaknesses before criminals do. If the tester is given inside knowledge, it copies a malicious insider. If they are told nothing, it copies an outside attacker.",
+        ],
+      },
+      {
+        heading: "Weak points and checks AQA names",
+        points: [
+          "Weak and default passwords: a password that is easy to guess, or one nobody changed after the device came out of the box.",
+          "Misconfigured access rights: people can open files they were never meant to reach.",
+          "Removable media: a USB stick can carry malware in, or carry data out.",
+          "Unpatched or outdated software: known holes that were never fixed.",
+          "Ways to detect or prevent attacks: biometrics such as a fingerprint, password systems, CAPTCHA to block bots, email confirmations to prove who you are, and automatic updates.",
+          "MAC address filtering lets only listed devices join a network.",
         ],
       },
       {
@@ -6396,7 +6427,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
       {
         tip: "Use the exact names for social engineering methods",
         detail:
-          "Shouldering, blagging, phishing and pharming are all distinct and all examinable. Describing the behaviour without naming it usually scores less.",
+          "Shouldering, blagging and phishing are all distinct and all examinable. Describing the behaviour without naming it usually scores less. Pharming is a separate threat on AQA's list.",
       },
       {
         tip: "Name penetration testing when asked about finding weaknesses",
@@ -6564,7 +6595,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
         accept: [
           "Shouldering, or watching someone enter a PIN",
         ],
-        answer: "Social engineering exploits people. Blagging, phishing, shouldering and pharming all rely on human behaviour.",
+        answer: "Social engineering exploits people, not technology. Blagging, phishing and shouldering all do this.",
       },
       {
         question: "Which measure most directly stops a brute force attack on a login?",
@@ -6769,11 +6800,12 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
           "ORDER BY sorts results; ASC is ascending (the default) and DESC is descending.",
           "Example: SELECT Name, Grade FROM Students WHERE Grade > 5 ORDER BY Name ASC;",
           "Conditions can be combined with AND and OR. Text values go in quotes; numbers do not.",
-          "LIKE with a wildcard matches partial text, for example WHERE Name LIKE 'S%'.",
+          "LIKE with a wildcard matches partial text, for example WHERE Name LIKE 'S%'. It is not on AQA's or OCR's list, so learn it last.",
+          "OCR asks for SELECT, FROM and WHERE. AQA asks for those plus ORDER BY and the three statements in the next block.",
         ],
       },
       {
-        heading: "SQL — changing data",
+        heading: "SQL — changing data (AQA)",
         points: [
           "INSERT INTO table (field1, field2) VALUES (value1, value2); adds a new record.",
           "UPDATE table SET field = value WHERE condition; changes existing records.",
@@ -7163,7 +7195,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
 
   "computer-science/boolean-logic": {
     summary:
-      "Every decision a computer makes comes down to combinations of three operations: AND, OR and NOT. Logic gates are the physical circuits that carry them out, and truth tables are how we work out what a circuit does for every possible input. This is one of the most reliably scoring topics in the course, because the rules never change and the questions are almost always the same shape.",
+      "Every decision a computer makes comes down to combinations of a few simple operations: AND, OR and NOT, plus XOR on some boards. Logic gates are the physical circuits that carry them out, and truth tables are how we work out what a circuit does for every possible input. This is one of the most reliably scoring topics in the course, because the rules never change and the questions are almost always the same shape.",
     keyFacts: [
       {
         heading: "The three basic operations",
@@ -7172,6 +7204,16 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
           "OR: the output is 1 if EITHER input is 1, or both. Think 'at least one'.",
           "NOT: has only one input, and inverts it. 1 becomes 0, 0 becomes 1.",
           "In Boolean expressions, AND is often written as a dot or ∧, OR as + or ∨, and NOT as a bar over the letter or ¬.",
+        ],
+      },
+      {
+        heading: "XOR (AQA and Eduqas)",
+        points: [
+          "XOR means exclusive OR. The output is 1 when exactly one input is 1.",
+          "It is OR with one row changed: when both inputs are 1, OR gives 1 but XOR gives 0.",
+          "XOR: 0 0 → 0, 0 1 → 1, 1 0 → 1, 1 1 → 0.",
+          "Its symbol is the OR gate with a second curved line behind it. AQA writes it as ⊕.",
+          "OCR and Edexcel only ask for AND, OR and NOT.",
         ],
       },
       {
@@ -7191,8 +7233,8 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
           "AND gate: flat back with a rounded, D-shaped front.",
           "OR gate: curved back with a pointed front.",
           "NOT gate: a triangle with a small circle on the output. The circle is what means 'invert'.",
-          "A small circle on the output of any gate means the result is inverted, giving NAND and NOR.",
-          "NAND is AND followed by NOT; NOR is OR followed by NOT. Check whether your specification requires these.",
+          "XOR gate (AQA and Eduqas): the OR shape with an extra curved line behind it.",
+          "You may see NAND and NOR gates in older books. None of the four boards asks for them at GCSE.",
         ],
       },
       {
@@ -7217,8 +7259,8 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
       { term: "AND gate", definition: "A logic gate whose output is 1 only when both of its inputs are 1." },
       { term: "OR gate", definition: "A logic gate whose output is 1 when at least one of its inputs is 1." },
       { term: "NOT gate", definition: "A logic gate with a single input that inverts it, turning 1 into 0 and 0 into 1." },
-      { term: "NAND gate", definition: "A logic gate producing the opposite of AND: the output is 0 only when both inputs are 1." },
-      { term: "NOR gate", definition: "A logic gate producing the opposite of OR: the output is 1 only when both inputs are 0." },
+      { term: "XOR gate", definition: "A logic gate whose output is 1 when exactly one of its two inputs is 1. Needed for AQA and Eduqas." },
+      { term: "Inclusive OR", definition: "The ordinary Boolean OR, which still gives 1 when both inputs are 1. XOR is the exclusive version, which gives 0." },
       { term: "Truth table", definition: "A table listing every possible combination of inputs to a logic circuit and the resulting output." },
       { term: "Logic gate", definition: "An electronic circuit that performs a Boolean operation on one or more binary inputs." },
       { term: "Boolean expression", definition: "A statement combining inputs with AND, OR and NOT that evaluates to true or false." },
@@ -7239,7 +7281,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
       {
         tip: "The circle means NOT",
         detail:
-          "A small circle on a gate's output inverts it. Spotting the circle is the difference between AND and NAND, and it is easy to miss when reading a diagram quickly.",
+          "The small circle on the tip of a NOT gate is the part that means 'invert'. Leave it off your own drawing and you have not drawn a NOT gate.",
       },
       {
         tip: "AND means both, OR means at least one",
@@ -7291,9 +7333,9 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
           "Innermost is (A OR B), so start with an OR gate taking A and B as inputs.",
           "The output of that OR gate feeds into the next operation.",
           "That operation is NOT, so connect the OR output to a NOT gate.",
-          "The output of the NOT gate is Q. This combination is also called a NOR gate.",
+          "The output of the NOT gate is Q.",
         ],
-        answer: "An OR gate with inputs A and B, feeding a NOT gate — which together make a NOR gate.",
+        answer: "An OR gate with inputs A and B, feeding a NOT gate whose output is Q.",
       },
       {
         question: "An alarm sounds if a door is open AND the system is armed AND the override is NOT active. Write the Boolean expression.",
@@ -7330,17 +7372,17 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
       { question: "Which gate has only one input and inverts it?", accept: ["not", "not gate", "a not gate", "inverter"],
         answer: "The NOT gate, also called an inverter, drawn as a triangle with a small circle on the output." },
       { question: "What does a small circle on the output of a logic gate mean?", accept: ["not", "invert", "inverted", "inversion", "it inverts the output", "negation"],
-        answer: "It inverts the output. Spotting the circle is the difference between AND and NAND." },
-      { question: "Which gate gives the opposite of AND?", accept: ["nand", "nand gate", "a nand gate"],
-        answer: "NAND — the output is 0 only when both inputs are 1." },
-      { question: "Which gate gives the opposite of OR?", accept: ["nor", "nor gate", "a nor gate"],
-        answer: "NOR — the output is 1 only when both inputs are 0." },
+        answer: "It inverts the output. You will see it on the tip of every NOT gate." },
+      { question: "Which gate outputs 1 when exactly one of its two inputs is 1?", accept: ["xor", "xor gate", "an xor gate", "a xor gate", "exclusive or", "eor"],
+        answer: "XOR, short for exclusive OR. AQA and Eduqas ask for it; OCR and Edexcel do not." },
+      { question: "For a 2-input XOR gate with inputs 1 and 1, what is the output?", accept: ["0", "zero", "false"],
+        answer: "0. XOR needs exactly one input to be 1. This is the only row where it differs from OR." },
       { question: "For Q = A AND NOT B, what is Q when A = 1 and B = 0?", accept: ["1", "one", "true"],
         answer: "1. NOT B turns 0 into 1, and 1 AND 1 gives 1." },
       { question: "For Q = A OR B, what is Q when A = 0 and B = 0?", accept: ["0", "zero", "false"],
         answer: "0. OR is only 0 when every input is 0." },
       { question: "For Q = NOT (A AND B), what is Q when A = 1 and B = 1?", accept: ["0", "zero", "false"],
-        answer: "0. A AND B gives 1, and NOT inverts it to 0. That is the NAND behaviour." },
+        answer: "0. A AND B gives 1, and NOT inverts it to 0." },
       { question: "What is the name of the table that lists every possible combination of inputs and the resulting output?",
         accept: ["truth table", "a truth table"], answer: "A truth table — and it doubles as your working, so method marks are available." },
       { question: "Explain why Boolean OR is not the same as the word 'or' in everyday English.",
@@ -7413,17 +7455,17 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
         answer: "Brackets come first, exactly as in arithmetic. Ignoring them changes the result of the whole expression.",
       },
       {
-        question: "Which gate outputs 1 only when both inputs are 0?",
+        question: "For inputs 00, 01, 10, 11 in order, which output column belongs to an XOR gate?",
         choices: [
-          "NAND",
-          "NOR",
-          "AND",
-          "OR",
+          "0111",
+          "0110",
+          "0001",
+          "1001",
         ],
         accept: [
-          "NOR",
+          "0110",
         ],
-        answer: "NOR is NOT OR. OR gives 0 only when both inputs are 0, so NOR gives 1 only then. NAND gives 1 unless both inputs are 1.",
+        answer: "XOR gives 1 only when the inputs are different, so the two middle rows are 1. 0111 is OR and 0001 is AND.",
       },
       {
         question: "Which expression gives 1 only when A is 1 and B is 0?",
@@ -7444,12 +7486,12 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
           "AND",
           "NOT",
           "OR",
-          "NAND",
+          "XOR",
         ],
         accept: [
           "NOT",
         ],
-        answer: "The triangle with a circle is the NOT gate, or inverter. NAND is an AND shape (flat back, round front) with a circle.",
+        answer: "The triangle with a circle is the NOT gate, or inverter. AND has a flat back and a round front; OR and XOR have curved backs.",
       },
       {
         question: "Which gate symbol is D-shaped with a flat back and no circle?",
@@ -7457,12 +7499,12 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
           "AND",
           "OR",
           "NOT",
-          "NOR",
+          "XOR",
         ],
         accept: [
           "AND",
         ],
-        answer: "AND is D-shaped with a flat back. OR has a curved back and pointed front, and NOR is the OR shape with a circle.",
+        answer: "AND is D-shaped with a flat back. OR has a curved back and pointed front, and XOR is the OR shape with a second curve behind it.",
       },
       {
         question: "For inputs 00, 01, 10, 11 in order, which output column belongs to an OR gate?",
@@ -7475,7 +7517,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
         accept: [
           "0111",
         ],
-        answer: "OR gives 1 whenever at least one input is 1, so only 00 gives 0. 0001 is AND, 1110 is NAND and 1000 is NOR.",
+        answer: "OR gives 1 whenever at least one input is 1, so only 00 gives 0. 0001 is AND.",
       },
       {
         question: "Alarm A sounds when door D is open and system S is on. Which expression fits?",
@@ -7491,25 +7533,25 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
         answer: "Both conditions must be true, so it is AND. With OR the alarm would sound whenever the system was on, even with the door shut.",
       },
       {
-        question: "Which gate gives outputs 1, 1, 1, 0 for inputs 00, 01, 10, 11?",
+        question: "A landing light is on only when its two switches are in different positions. Which gate fits?",
         choices: [
-          "NOR",
+          "NOT",
           "AND",
-          "NAND",
+          "XOR",
           "OR",
         ],
         accept: [
-          "NAND",
+          "XOR",
         ],
-        answer: "NAND is AND followed by NOT, so it outputs 0 only when both inputs are 1. NOR outputs 1 only when both inputs are 0.",
+        answer: "XOR gives 1 only when its two inputs are different. With OR the light would also be on when both switches were on.",
       },
       {
         question: "In Boolean notation, what does A + B mean?",
         choices: [
           "A OR B",
           "A AND B",
-          "A NOR B",
-          "A NAND B",
+          "A XOR B",
+          "NOT A",
         ],
         accept: [
           "A OR B",
@@ -7517,17 +7559,17 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
         answer: "In Boolean algebra the plus sign means OR and a dot means AND. It is not addition: one OR one is still just one.",
       },
       {
-        question: "Which gate symbol has a curved back and a pointed tip, with no circle?",
+        question: "Which gate symbol has a single curved line at the back and a pointed tip?",
         choices: [
           "AND",
           "NOT",
-          "NOR",
+          "XOR",
           "OR",
         ],
         accept: [
           "OR",
         ],
-        answer: "The OR symbol has a curved back and a pointed front. AND is D-shaped with a flat back, and a circle on the tip would turn OR into NOR.",
+        answer: "The OR symbol has a curved back and a pointed front. AND is D-shaped with a flat back, and XOR has a second curved line behind the first.",
       },
       {
         question: "For Q = A OR NOT B, which inputs give Q = 0?",
@@ -7562,8 +7604,8 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
         right: "Boolean OR is inclusive: it outputs 1 when either input is 1 and also when both are. The 'one but not both' version is a different gate, XOR." },
       { wrong: "\"You can work out a multi-gate circuit in your head.\"",
         right: "Give every internal wire its own column and work left to right. Trying to hold three gates in your head is where nearly all lost marks in this topic come from." },
-      { wrong: "\"AND and NAND look basically the same on a diagram.\"",
-        right: "The difference is a small circle on the output, and it reverses every single row of the truth table. Always check for the circle before starting." },
+      { wrong: "\"The OR and XOR symbols look basically the same.\"",
+        right: "XOR has a second curved line behind the first. Miss it and your last row is wrong: when both inputs are 1, OR gives 1 but XOR gives 0." },
       { wrong: "\"A truth table with 3 inputs needs 6 rows.\"",
         right: "It needs 8. The rule is 2 to the power of the number of inputs, not double the inputs. Getting this wrong guarantees missing combinations." },
       { wrong: "\"You can draw a circuit by reading the expression left to right.\"",
@@ -7583,7 +7625,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
           "1 bit; 4 bits = 1 nibble; 8 bits = 1 byte; 1000 bytes = 1 KB; 1000 KB = 1 MB; 1000 MB = 1 GB; 1000 GB = 1 TB.",
           "Every file size question follows the same order: work out the size in BITS, divide by 8 for bytes, then divide by 1000 for each step up the units.",
           "Do all unit conversion at the END. Converting halfway through is the most common cause of wrong answers.",
-          "Check your specification: some older material uses 1024 rather than 1000.",
+          "The questions here use 1000, like AQA and OCR. Eduqas uses 1024, and Edexcel uses kibibytes (1 KiB = 1024 bytes).",
         ],
       },
       {
@@ -7604,6 +7646,16 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
           "Overflow: the result needs more bits than the register holds, so a bit is lost and the stored answer is wrong.",
           "Left shift of n places multiplies by 2ⁿ; right shift of n places divides by 2ⁿ.",
           "A right shift can lose bits off the end, so information is lost and the result is rounded down.",
+        ],
+      },
+      {
+        heading: "Negative binary numbers (Edexcel and Eduqas)",
+        points: [
+          "AQA and OCR students can skip this block.",
+          "In two's complement the left-hand bit has a negative place value: −128, 64, 32, 16, 8, 4, 2, 1. So 8 bits hold −128 to +127.",
+          "To make a number negative: write the positive version, flip every bit, then add 1. 5 is 00000101 → 11111010 → 11111011, which is −5.",
+          "Check it with the place values: −128 + 64 + 32 + 16 + 8 + 2 + 1 = −5.",
+          "An arithmetic right shift copies the left-hand bit instead of filling with a 0, so a negative number stays negative.",
         ],
       },
       {
@@ -7631,6 +7683,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
         points: [
           "Lossless: no data lost, original perfectly restorable. Run length encoding and Huffman coding are both lossless.",
           "Lossy: data permanently discarded, much smaller files, quality reduced and unrecoverable.",
+          "AQA asks you to use run length encoding and Huffman coding. The other boards only ask you to compare lossy with lossless.",
           "RLE stores runs as a value plus a count, so it works well on images with large blocks of identical colour and can actually enlarge noisy data.",
           "Huffman coding gives frequently used characters shorter codes and rare ones longer codes.",
           "Choose lossless when every bit matters — text, code, spreadsheets. Choose lossy when a small quality drop is acceptable and size matters — streaming, web photos.",
@@ -7642,6 +7695,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
       { term: "Overflow", definition: "An error occurring when a calculation produces a result needing more bits than are available to store it." },
       { term: "Left shift", definition: "Moving all bits left by n places, multiplying the value by 2 to the power n." },
       { term: "Right shift", definition: "Moving all bits right by n places, dividing the value by 2 to the power n and potentially losing bits." },
+      { term: "Two's complement", definition: "A way of storing negative binary numbers, where the left-hand bit has a negative place value. Needed for Edexcel and Eduqas." },
       { term: "Character set", definition: "A defined mapping between characters and the unique binary codes representing them." },
       { term: "Colour depth", definition: "The number of bits used to represent the colour of each pixel in an image." },
       { term: "Resolution", definition: "The number of pixels in an image, expressed as width multiplied by height." },
@@ -7745,6 +7799,10 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
       { question: "How many bits are in a nibble?", accept: ["4", "four"], answer: "4 bits — exactly what one hexadecimal digit represents." },
       { question: "How many different values can 4 bits represent?", accept: ["16", "sixteen"], answer:
           "16, because 2⁴ = 16. Each extra bit doubles the number of values." },
+      { question: "Edexcel and Eduqas: what denary number is the 8-bit two's complement number 11111011?", accept: ["-5", "−5", "minus 5"],
+        answer: "−5. The left-hand bit is worth −128, so −128 + 64 + 32 + 16 + 8 + 2 + 1 = −5." },
+      { question: "Edexcel and Eduqas: what is the lowest denary number 8 bits can hold in two's complement?", accept: ["-128", "−128", "minus 128"],
+        answer: "−128, which is 10000000. The highest is +127, so there are still 256 different values." },
       { question: "How many different values can 10 bits represent?", accept: ["1024"], answer:
           "1024, because 2¹⁰ = 1024. This is why a binary search of 1000 items takes about 10 steps." },
       { question: "Convert the binary number 11001100 to denary.", accept: ["204"], answer: "204. That is 128 + 64 + 8 + 4 = 204." },
@@ -8011,7 +8069,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
           "Individuals have rights including the right to see the data held about them and to have inaccurate data corrected.",
           "Computer Misuse Act 1990: makes unauthorised access to computer material illegal, along with unauthorised access with intent to commit further offences, and unauthorised modification of material.",
           "Copyright, Designs and Patents Act 1988: protects original work including software, music, images and writing, from being copied or distributed without permission.",
-          "Freedom of Information Act 2000: gives the public the right to request information held by public bodies.",
+          "Freedom of Information Act 2000: gives the public the right to request information held by public bodies. Only Eduqas asks for this one.",
         ],
       },
       {
@@ -8069,7 +8127,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
       {
         tip: "Name the specific Act, with its year",
         detail:
-          "'It's against the law' scores nothing. 'This breaches the Computer Misuse Act 1990 because it is unauthorised access to computer material' scores. Learn the four names and years.",
+          "'It's against the law' scores nothing. 'This breaches the Computer Misuse Act 1990 because it is unauthorised access to computer material' scores. Learn the names and years your board lists.",
       },
       {
         tip: "Match the Act to the offence correctly",
@@ -8175,7 +8233,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
         answer: "The Copyright, Designs and Patents Act 1988." },
       { question: "Which UK law gives the public the right to request information held by public authorities?",
         accept: ["freedom of information act", "freedom of information act 2000", "foi", "foia"],
-        answer: "The Freedom of Information Act 2000." },
+        answer: "The Freedom of Information Act 2000. Only Eduqas has it in its specification." },
       { question: "A student illegally downloads and shares a film. Which Act has been broken?",
         accept: ["copyright designs and patents act", "copyright, designs and patents act", "copyright", "cdpa"],
         answer: "The Copyright, Designs and Patents Act 1988 — distributing a protected work without permission." },
@@ -8208,7 +8266,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
       { question: "Explain why 'it's against the law' is a poor answer in an exam.",
         answer: "Because the mark is for identifying WHICH law and why it applies. 'This breaches the Computer Misuse Act 1990 because it is unauthorised access to computer material' names the Act, the year and the specific offence. A vague statement shows no knowledge of the legislation, which is the thing being assessed. (Mark this one yourself.)" },
       { question: "Discuss whether facial recognition should be used in schools. Give both sides and reach a conclusion.",
-        answer: "In favour: faster registration and cantine payments, improved site security, and a reliable record of who is on site. Against: it collects biometric data about children, which is especially sensitive under data protection law; it requires consent and secure storage; systems are known to be less accurate for some groups, risking unfair treatment; and it normalises surveillance for young people. A supported conclusion might be that the convenience gains are modest while the privacy risks fall on children who cannot meaningfully consent, so it is hard to justify without a strong specific need. (Mark this one yourself.)" },
+        answer: "In favour: faster registration and canteen payments, improved site security, and a reliable record of who is on site. Against: it collects biometric data about children, which is especially sensitive under data protection law; it requires consent and secure storage; systems are known to be less accurate for some groups, risking unfair treatment; and it normalises surveillance for young people. A supported conclusion might be that the convenience gains are modest while the privacy risks fall on children who cannot meaningfully consent, so it is hard to justify without a strong specific need. (Mark this one yourself.)" },
       {
         question: "Which law covers unauthorised access to computer systems?",
         choices: [
@@ -8467,7 +8525,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
           "Spaced repetition: review a topic, then again a few days later, then again a week after that. Spacing beats cramming for retention.",
           "Do past papers under timed conditions, then mark them yourself against the mark scheme.",
           "Reading mark schemes teaches you the exact vocabulary examiners reward, which is worth more than any revision guide.",
-          "Practise writing algorithms by hand. Coding on a computer with autocomplete does not prepare you for a paper.",
+          "AQA and OCR: practise writing algorithms by hand, because both of your papers are on paper. Edexcel and Eduqas: your programming paper is on a computer in Python 3, so practise in the editor you will use.",
         ],
       },
       {
@@ -8478,7 +8536,16 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
           "The fetch-decode-execute cycle in the correct order.",
           "Truth tables for multi-gate circuits.",
           "SQL syntax, especially quoting text and remembering WHERE.",
-          "Definitions of the four Acts, with years.",
+          "What each Act covers, with its year: data protection, computer misuse and copyright.",
+        ],
+      },
+      {
+        heading: "Your board's papers",
+        points: [
+          "AQA: Paper 1 is 2 hours and Paper 2 is 1 hour 45 minutes. Both are 90 marks. Paper 1 uses the language your school chose.",
+          "OCR: two papers of 1 hour 30 minutes, 80 marks each. No calculator in either.",
+          "Edexcel: Paper 1 is 1 hour 30 minutes on paper. Paper 2 is 2 hours of Python on a computer. Both are 75 marks.",
+          "Eduqas: Component 1 is 1 hour 45 minutes for 100 marks. Component 2 is 2 hours on a computer for 80 marks.",
         ],
       },
       {
@@ -8572,7 +8639,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
       },
       {
         question:
-          "You have 90 minutes for an 80-mark paper. Plan your timing.",
+          "You have 90 minutes for an 80-mark paper (OCR's length). Plan your timing.",
         steps: [
           "Work out the ratio: 90 minutes for 80 marks is slightly over one minute per mark.",
           "Reserve 8 to 10 minutes at the end for checking, leaving about 80 minutes of writing.",
@@ -8640,7 +8707,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
       { question: "Before writing a long answer, what is the first thing to underline in the question?",
         accept: ["the command word", "command word", "commandword"],
         answer: "The command word. It determines the entire shape of the answer and takes two seconds to find." },
-      { question: "Why should you practise writing algorithms by hand rather than on a computer?",
+      { question: "AQA and OCR students should practise writing algorithms by hand. Why?",
         accept: ["no autocomplete", "the exam is on paper", "exam is handwritten", "because the exam is written",
                  "there is no autocomplete", "no error checking", "handwriting is a different skill"],
         answer: "Because the exam is handwritten with no autocomplete, no syntax highlighting and no run button. Handwriting an algorithm is a distinct skill from typing one." },
@@ -8923,7 +8990,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
         points: [
           "1 bit is a single 0 or 1. 1 nibble is 4 bits. 1 byte is 8 bits.",
           "Then, each step up: kilobyte, megabyte, gigabyte, terabyte, petabyte.",
-          "Most GCSE specifications use 1 kB = 1000 bytes, but some use 1024. Check yours, and state which you are using in the answer.",
+          "AQA and OCR use 1 kB = 1000 bytes. Eduqas uses 1024, and Edexcel uses kibibytes (1 KiB = 1024 bytes). State which you are using in the answer.",
           "To find whether files fit: work out the size of one item, multiply by how many, then convert into the same unit as the storage.",
           "Manufacturers quote capacity in decimal units while operating systems often display binary ones, which is why a '1 TB' drive shows as about 931 GB.",
         ],
@@ -9304,7 +9371,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
       { wrong: "\"SSDs are simply better than hard drives.\"",
         right: "Faster, quieter and more durable, but more expensive per gigabyte and with a limited number of write cycles. For a cheap multi-terabyte archive, magnetic still wins." },
       { wrong: "\"1 kB is always 1024 bytes.\"",
-        right: "Both conventions are in use: 1000 (decimal, used by most GCSE specifications and by manufacturers) and 1024 (binary, used by many operating systems). Check your board and say which you are using." },
+        right: "Both conventions are in use: 1000 (decimal, used by AQA, OCR and manufacturers) and 1024 (binary, used by Eduqas, by Edexcel under the name kibibyte, and by many operating systems). Check your board and say which you are using." },
       { wrong: "\"Deleting files frees up RAM.\"",
         right: "Deleting files frees secondary storage. RAM is freed by closing programs. They are separate resources, and confusing them is a common way to lose an easy mark." },
     ],
@@ -9793,6 +9860,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
         points: [
           "Layering divides network communication into levels, each with one clearly defined job, each using the layer below.",
           "The four-layer TCP/IP model: Application (HTTP, FTP, SMTP), Transport (TCP, UDP), Internet or Network (IP, routers), Link or Data Link (drivers, hardware, MAC addresses).",
+          "AQA and Edexcel ask for these four layers by name. OCR asks what layering is and why it is used. Eduqas uses a different model with seven layers, called OSI.",
           "Each layer is self-contained, so one can be changed or improved without rewriting the others.",
           "Layering makes the problem manageable: designers can work on one layer while treating the rest as a black box.",
           "It also means protocols can be swapped — moving a site from HTTP to HTTPS changes nothing about how packets are routed.",
@@ -10249,7 +10317,9 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
           "Iterative testing happens throughout development: test a piece, fix it, carry on. Final (or terminal) testing happens at the end, on the complete program.",
           "A syntax error breaks the rules of the language, so the program will not run at all — a missing bracket or misspelt keyword.",
           "A logic error runs perfectly but produces the wrong result — using + where you meant −.",
-          "Test data comes in three kinds: normal (typical, should be accepted), boundary (right at the limits, should be accepted), and invalid or erroneous (should be rejected).",
+          "Test data comes in three main kinds: normal (typical, should be accepted), boundary (on the very edge of the allowed range) and erroneous (should be rejected).",
+          "OCR splits the last kind in two. Invalid data is the right type but outside the range, such as 101 for a percentage. Erroneous data is the wrong type, such as 'abc'.",
+          "AQA counts the values just outside as boundary data too. For a range of 1 to 10, that means 0, 1, 10 and 11.",
           "A test plan states, for each test: the data, the reason for it, the expected result and the actual result.",
         ],
       },
@@ -10268,8 +10338,8 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
       { term: "Syntax error", definition: "An error breaking the rules of the language, which stops the program running at all." },
       { term: "Logic error", definition: "An error where the program runs but produces the wrong result." },
       { term: "Normal test data", definition: "Typical data the program should accept and handle correctly." },
-      { term: "Boundary test data", definition: "Data right at the limits of what is acceptable, which should be accepted." },
-      { term: "Erroneous test data", definition: "Data of the wrong type or outside the allowed range, which the program should reject." },
+      { term: "Boundary test data", definition: "Data on the very edge of the allowed range, where mistakes are most likely." },
+      { term: "Erroneous test data", definition: "Data the program should reject, such as the wrong type. OCR uses 'invalid' for data of the right type that is outside the range." },
       { term: "Iterative testing", definition: "Testing repeatedly throughout development, fixing problems as they appear." },
     ],
     examTips: [
@@ -10286,7 +10356,7 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
       {
         tip: "Give boundary data as the value itself, not near it",
         detail:
-          "If the range is 1 to 10, the boundary data is 1 and 10 — the last values that should be accepted. Some boards also want 0 and 11 as the first values rejected.",
+          "If the range is 1 to 10, the boundary data is 1 and 10 — the last values that should be accepted. AQA counts 0 and 11, the first values rejected, as boundary data too.",
       },
       {
         tip: "Match syntax errors to 'will not run' and logic errors to 'wrong answer'",
@@ -10317,12 +10387,12 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
         steps: [
           "Normal data is typical and well inside the range — 15. Expected: accepted.",
           "Boundary data sits exactly at the limits — 11 and 18. Expected: both accepted, because the limits are included.",
-          "Some boards also want the first values outside: 10 and 19. Expected: both rejected.",
-          "Erroneous data is the wrong type or clearly outside — 'fifteen', or −4, or a blank box. Expected: rejected with a message.",
+          "AQA also counts the first values outside as boundary data: 10 and 19. Expected: both rejected.",
+          "Erroneous data is the wrong type — 'fifteen', or a blank box. Expected: rejected with a message. (OCR calls −4 invalid: it is a number, but outside the range.)",
           "State the expected result for every case, or the test cannot be judged to have passed.",
         ],
         answer:
-          "Normal: 15 (accepted). Boundary: 11 and 18 (accepted); 10 and 19 (rejected). Erroneous: 'fifteen', −4 or a blank entry (all rejected with a helpful message asking again).",
+          "Normal: 15 (accepted). Boundary: 11 and 18 (accepted); 10 and 19 (rejected). Erroneous: 'fifteen' or a blank entry (rejected with a helpful message asking again).",
       },
       {
         question:
@@ -10449,13 +10519,13 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
         choices: [
           "1 and 10",
           "5",
-          "0 and 11",
+          "4 and 7",
           "Any letter",
         ],
         accept: [
           "1 and 10",
         ],
-        answer: "Boundary data sits exactly on the limits. 0 and 11 are erroneous, 5 is normal, and a letter is invalid by type.",
+        answer: "1 and 10 are the edges of the allowed range. 5 is normal data and a letter is erroneous.",
       },
       {
         question: "A syntax error is one that:",
@@ -10567,12 +10637,12 @@ export const COMPUTER_SCIENCE: Record<string, TopicContent> = {
           "1",
           "20",
           "15",
-          "21",
+          "'ten'",
         ],
         accept: [
-          "21",
+          "'ten'",
         ],
-        answer: "21 is outside the allowed range, so it should be rejected. 1 and 20 are boundary data on the limits, and 15 is normal data.",
+        answer: "'ten' is text, not a number, so it must be rejected. 1 and 20 are boundary data on the limits, and 15 is normal data.",
       },
       {
         question: "Which testing is done once, when the whole program is finished?",

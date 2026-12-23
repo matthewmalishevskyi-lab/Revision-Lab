@@ -1104,6 +1104,11 @@ try {
   // notes, or written again from memory — this fails and says what is right.
   {
     const RETIRED = [
+      ["computer-science", /which gate gives the opposite of|\b(nand|nor) gate, accept/i, "no GCSE board asks for NAND or NOR; AQA and Eduqas ask for XOR"],
+      ["computer-science", /shouldering and pharming all rely/i, "AQA lists pharming separately from social engineering"],
+      ["computer-science", /in most languages, and what data type is it/i, "10 / 2 is only always a real in Python and VB, not in C#"],
+      ["computer-science", /four Acts/i, "only Eduqas asks for the Freedom of Information Act"],
+      ["computer-science", /0 and 11 are erroneous/i, "AQA counts the values just outside the range as boundary data"],
       ["geography", /paper 3 is shorter/i, "AQA Paper 3 has been 1 h 30 min since 2024, the same as Papers 1 and 2"],
       ["geography", /(a|roughly a|around a|about a) tenth of the (total )?marks/i, "skills (AO4) are 25% of the marks, not a tenth"],
       ["geography", /four Ps/i, "AQA's four are monitoring, prediction, protection and planning"],
