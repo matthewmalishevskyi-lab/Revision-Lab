@@ -1104,6 +1104,10 @@ try {
   // notes, or written again from memory — this fails and says what is right.
   {
     const RETIRED = [
+      ["maths", /area of a triangle, circle area and circumference, Pythagoras/i, "circle, Pythagoras and trig formulae are on the sheet every student gets"],
+      ["maths", /double as you move outwards/i, "the angle at the CENTRE is the double one"],
+      ["maths", /circumference that does not pass through the centre|circumference, not through the centre/i, "a diameter is a chord too"],
+      ["maths", /crossed-out work cannot be marked/i, "crossed-out working can be marked if nothing replaces it"],
       ["computer-science", /which gate gives the opposite of|\b(nand|nor) gate, accept/i, "no GCSE board asks for NAND or NOR; AQA and Eduqas ask for XOR"],
       ["computer-science", /shouldering and pharming all rely/i, "AQA lists pharming separately from social engineering"],
       ["computer-science", /in most languages, and what data type is it/i, "10 / 2 is only always a real in Python and VB, not in C#"],
@@ -1153,6 +1157,10 @@ try {
   // not in their exam.
   {
     const HT = [
+      ["maths/circle-theorems", /twice the angle at the circumference/],
+      ["maths/pythagoras-and-trigonometry", /sin A = b ÷ sin B|2bc cos A|½ab sin C/],
+      ["maths/statistics-and-charts", /Interquartile range = /],
+      ["maths/similarity-and-congruence", /areas scale by k²/],
       ["chemistry/acids-and-alkalis", /partially ionised|factor of 10\b|fully ionised/i],
       ["chemistry/energy-changes", /energy to break bonds/i],
       ["chemistry/using-the-earths-resources", /^PHYTOMINING|^BIOLEACHING/],
@@ -1168,6 +1176,8 @@ try {
       expect(!(q.choices?.includes("quisiera") && q.choices.includes("querría")), "quisiera and querría are both right — do not offer both");
     // Biology keeps its Higher points inside mixed blocks, so guard the questions.
     const HT_QUESTIONS = [
+      ["maths/statistics-and-charts", /interquartile range|box plot|frequency density/i],
+      ["maths/circle-theorems", /cyclic quadrilateral|alternate segment|angle in a semicircle/i],
       ["biology/hormones-and-homeostasis", /\bTSH\b|\bglucagon make|RAISES blood glucose|on the kidneys to control the water/],
       ["biology/dna-and-reproduction", /base (always )?pairs with|complementary strand/i],
       ["biology/respiration", /oxygen debt|lactic acid (converted )?(from the muscles|back into glucose)/i],
@@ -1177,6 +1187,17 @@ try {
       const qs = (TOPIC_CONTENT[key]?.practice ?? []).filter((q) => pattern.test(q.question));
       expect(qs.length > 0, `${key}: no question matches ${pattern} — update this check if it was reworded`);
       for (const q of qs) expect(q.higherOnly === true, `${key}: "${q.question.slice(0, 70)}" is Higher tier only and has no badge`);
+    }
+    // The other way round is worse: a Higher badge on something in the
+    // Foundation paper tells a student to skip it. These two did exactly that
+    // until December 2026.
+    for (const [key, heading] of [
+      ["maths/perimeter-area-and-volume", "Arcs and sectors"],
+      ["maths/indices-and-standard-form", "Negative and fractional indices"],
+      ["maths/straight-line-graphs", "Parallel and perpendicular"],
+    ]) {
+      const b = TOPIC_CONTENT[key]?.keyFacts.find((x) => x.heading === heading);
+      expect(b && !b.higherOnly, `${key} / "${heading}" is in the Foundation exam, so it must not carry a Higher badge`);
     }
     for (const [key, pattern] of HT) {
       const blocks = (TOPIC_CONTENT[key]?.keyFacts ?? []).filter((b) => b.points.some((p) => pattern.test(p)));

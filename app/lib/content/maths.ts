@@ -45,8 +45,9 @@ export const MATHS: Record<string, TopicContent> = {
         points: [
           "A value rounded to the nearest 10 has bounds 5 either side: 40 to the nearest 10 has lower bound 35 and upper bound 45.",
           "The upper bound is written as the value you would round up from, even though it would itself round the other way.",
-          "For a maximum answer when dividing, use the largest numerator and the smallest denominator.",
-          "For a minimum answer when dividing, use the smallest numerator and the largest denominator.",
+          "Both tiers can be asked for the error interval: 40 to the nearest 10 is 35 ≤ x < 45.",
+          "(Higher tier) For a maximum answer when dividing, use the largest numerator and the smallest denominator.",
+          "(Higher tier) For a minimum answer when dividing, use the smallest numerator and the largest denominator.",
         ],
       },
       {
@@ -66,7 +67,7 @@ export const MATHS: Record<string, TopicContent> = {
           "Index laws: aᵐ × aⁿ = aᵐ⁺ⁿ; aᵐ ÷ aⁿ = aᵐ⁻ⁿ; (aᵐ)ⁿ = aᵐⁿ.",
           "a⁰ = 1 for any non-zero a.",
           "a⁻ⁿ = 1 ÷ aⁿ — a negative index means reciprocal, not a negative answer.",
-          "a to the power ½ = √a, and a to the power ⅓ = ∛a.",
+          "(Higher tier) a to the power ½ = √a, and a to the power ⅓ = ∛a.",
           "Squares to know: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144. Cubes: 1, 8, 27, 64, 125.",
         ],
       },
@@ -103,7 +104,7 @@ export const MATHS: Record<string, TopicContent> = {
       { term: "Standard form", definition: "A number written as A × 10 to the power n, where A is at least 1 and less than 10." },
       { term: "Upper bound", definition: "The largest value a rounded measurement could have been before rounding." },
       { term: "Lower bound", definition: "The smallest value a rounded measurement could have been before rounding." },
-      { term: "Truncation", definition: "Cutting off digits after a certain point without rounding, always giving a value no larger than the original." },
+      { term: "Truncation", definition: "Cutting off digits after a certain point without rounding, so a positive number never gets bigger." },
       { term: "Index (power)", definition: "The small raised number showing how many times a value is multiplied by itself." },
     ],
     examTips: [
@@ -361,7 +362,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "12. The largest square tile has side equal to the HCF of 96 and 72. 96 = 2⁵ × 3 and 72 = 2³ × 3², so the HCF is 2³ × 3 = 24 cm. That gives 96 ÷ 24 = 4 tiles along one side and 72 ÷ 24 = 3 along the other, so 4 × 3 = 12 tiles.",
       },
       {
-        question: "A car travels 63 miles, correct to the nearest mile, in 1.4 hours, correct to the nearest 0.1 hour. Calculate the upper bound of its average speed in mph, to 3 significant figures.",
+        question: "A car travels 63 miles, correct to the nearest mile, in 1.4 hours, correct to the nearest 0.1 hour. Calculate the upper bound of its average speed in mph, to 3 significant figures.", higherOnly: true,
         accept: [
           "47.0",
           "47",
@@ -739,7 +740,6 @@ export const MATHS: Record<string, TopicContent> = {
           "245 m to 255 m",
         ],
         answer: "245 m to 255 m. Half of the rounding unit 10 m is 5 m, so the true distance is within 5 m either side of 250 m. Using half of 1 m gives 249.5 to 250.5, and using the whole 10 m gives 240 to 260.",
-        higherOnly: true,
       },
       {
         question: "Which of these is the correct value of 2⁴ × 5²?",
@@ -1996,7 +1996,7 @@ export const MATHS: Record<string, TopicContent> = {
         higherOnly: true,
       },
       {
-        question: "Factorise 9x² − 25.",
+        question: "Factorise 9x² − 25.", higherOnly: true,
         accept: [
           "(3x+5)(3x-5)",
           "(3x-5)(3x+5)",
@@ -2423,7 +2423,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "8, so the correct answer is a⁸. Multiplying powers of the same base adds the indices, 5 + 3 = 8. The student has multiplied them, which is the rule for a power raised to a power instead.",
       },
       {
-        question: "Write x/3 + x/4 as a single fraction in its simplest form.",
+        question: "Write x/3 + x/4 as a single fraction in its simplest form.", higherOnly: true,
         accept: [
           "7x/12",
         ],
@@ -4464,6 +4464,7 @@ export const MATHS: Record<string, TopicContent> = {
           "Any fraction with whole numbers on top and bottom is rational and gives either a terminating or recurring decimal.",
           "An irrational number cannot be written as a fraction — π and √2 are the standard examples.",
           "A fraction terminates only if its denominator, in simplest form, has prime factors of just 2 and 5.",
+          "(Higher tier) To turn a recurring decimal into a fraction, multiply so the repeating part lines up, then subtract. For x = 0.444…, 10x = 4.444…, so 9x = 4 and x = 4/9.",
         ],
       },
     ],
@@ -6344,7 +6345,7 @@ export const MATHS: Record<string, TopicContent> = {
       { question: "y is inversely proportional to x, with y = 15 when x = 4. Find k in y = k/x.",
         accept: ["60"], answer: "60. Substitute: 15 = k ÷ 4, so k = 60.", higherOnly: true },
       { question: "Using y = 60/x, find y when x = 10.", accept: ["6"],
-        answer: "6, because 60 ÷ 10 = 6. Check the direction: x went up, so y should come down.", higherOnly: true },
+        answer: "6, because 60 ÷ 10 = 6. Check the direction: x went up, so y should come down." },
       { question: "Explain why you must decide whether a relationship is direct or inverse BEFORE calculating.",
         answer: "Because the two produce opposite answers from the same numbers. Direct means both quantities move the same way, so you multiply; inverse means they move in opposite directions, so you divide. Asking 'should the second quantity get bigger or smaller?' takes a second and prevents an answer that is not just slightly wrong but wrong in the opposite direction. (Mark this one yourself.)" },
       { question: "A shop sells a 500 g pack for £2.20 and a 750 g pack for £3.15. Show which is better value and explain your method.",
@@ -7810,7 +7811,7 @@ export const MATHS: Record<string, TopicContent> = {
           "Rearrange one equation to make a variable the subject.",
           "Substitute that expression into the other equation.",
           "Best when one equation is already in the form y = something.",
-          "Essential when one equation is not linear, such as a line meeting a curve.",
+          "(Higher tier) Essential when one equation is not linear, such as a line meeting a curve.",
         ],
       },
       {
@@ -7840,9 +7841,19 @@ export const MATHS: Record<string, TopicContent> = {
         points: [
           "The solution to simultaneous equations is the point where the two lines cross.",
           "Read both coordinates from the intersection; that is your x and y.",
-          "Regions on graphs are shaded to show where inequalities are satisfied; a dashed line means the boundary is not included, a solid line means it is.",
-          "Iteration solves equations by repeatedly substituting a value back into a rearranged formula until the answer stabilises.",
+          "(Higher tier) Regions on graphs are shaded to show where inequalities are satisfied; a dashed line means the boundary is not included, a solid line means it is.",
+          "(Higher tier) Iteration solves equations by repeatedly substituting a value back into a rearranged formula until the answer stabilises.",
         ],
+      },
+      {
+        heading: "Quadratic inequalities",
+        points: [
+          "First solve the matching equation to find where the curve crosses the x-axis. For x² − 5x + 6 < 0, that is x = 2 and x = 3.",
+          "Then sketch the U-shaped curve through those two points.",
+          "Less than zero means below the axis, which is BETWEEN the two values: 2 < x < 3.",
+          "Greater than zero means above the axis, which is OUTSIDE them, so you write two parts: x < 2 or x > 3.",
+        ],
+        higherOnly: true,
       },
     ],
     flashcards: [
@@ -9654,7 +9665,7 @@ export const MATHS: Record<string, TopicContent> = {
           "sin 0 = 0, sin 30 = 1/2, sin 45 = √2/2, sin 60 = √3/2, sin 90 = 1.",
           "cos 0 = 1, cos 30 = √3/2, cos 45 = √2/2, cos 60 = 1/2, cos 90 = 0.",
           "tan 0 = 0, tan 30 = √3/3, tan 45 = 1, tan 60 = √3.",
-          "These are needed on the non-calculator paper and are expected to be memorised on most boards.",
+          "These are needed on the non-calculator paper and are not on the formulae sheet, so learn them.",
         ],
       },
       {
@@ -9668,6 +9679,7 @@ export const MATHS: Record<string, TopicContent> = {
           "Use when you have an angle and its opposite side, plus one other piece of information.",
           "To find an angle, use the rule the other way up: sin A ÷ a = sin B ÷ b.",
         ],
+        higherOnly: true,
       },
       {
         heading: "The cosine rule",
@@ -9681,6 +9693,7 @@ export const MATHS: Record<string, TopicContent> = {
           "The angle A is always the one opposite side a.",
           "It is Pythagoras with a correction term for the triangle not being right-angled.",
         ],
+        higherOnly: true,
       },
       {
         heading: "Area and 3D",
@@ -9689,6 +9702,7 @@ export const MATHS: Record<string, TopicContent> = {
           "In 3D problems, identify a right-angled triangle inside the shape and draw it separately, full size.",
           "Often the answer requires two steps: find a diagonal on the base first, then use it in a second triangle.",
         ],
+        higherOnly: true,
       },
     ],
     flashcards: [
@@ -9963,7 +9977,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "28.1 degrees. The diagonal splits the rectangle into a right-angled triangle with the 8 cm side opposite the angle and the 15 cm side adjacent, so tan θ = 8 ÷ 15 = 0.5333. Then θ = tan⁻¹(0.5333) = 28.072..., which is 28.1° to 1 decimal place.",
       },
       {
-        question: "A cuboid measures 6 cm by 8 cm by 10 cm. Calculate the length of its longest diagonal, in cm, to 1 decimal place.",
+        question: "A cuboid measures 6 cm by 8 cm by 10 cm. Calculate the length of its longest diagonal, in cm, to 1 decimal place.", higherOnly: true,
         accept: [
           "14.1",
           "14.14",
@@ -10889,7 +10903,7 @@ export const MATHS: Record<string, TopicContent> = {
       { wrong: "\"The opposite and adjacent sides are fixed properties of the triangle.\"",
         right: "They depend on WHICH angle you are using. The hypotenuse never changes, but opposite and adjacent swap when you switch to the other non-right angle. Label the triangle before choosing a ratio." },
       { wrong: "\"Pythagoras works on any triangle.\"",
-        right: "It requires a right angle. Without one you need the sine or cosine rule, which are Higher tier on most boards." },
+        right: "It requires a right angle. Without one you need the sine or cosine rule, which are Higher tier." },
       { wrong: "\"A calculator in radians will show an error if I use degrees.\"",
         right: "It will not. It gives a plausible wrong answer with no warning at all, which is exactly what makes it so costly. Check the mode at the start of every exam." },
       { wrong: "\"You can round trig values partway through to keep the numbers tidy.\"",
@@ -11465,7 +11479,6 @@ export const MATHS: Record<string, TopicContent> = {
           "3/7",
         ],
         answer: "3/7. The white ball is not replaced, so 7 balls remain and all 3 black ones are still there. The numerator is unchanged but the denominator has dropped from 8 to 7.",
-        higherOnly: true,
       },
       {
         question: "In a group of 60 people, 25 own a cat, 18 own a dog and 7 own both. A cat owner is chosen at random. Find the probability that this person also owns a dog, as a fraction in its simplest form.",
@@ -12274,8 +12287,9 @@ export const MATHS: Record<string, TopicContent> = {
           "Interquartile range = upper quartile − lower quartile. It describes the middle 50% and ignores extreme values.",
           "A box plot shows the minimum, lower quartile, median, upper quartile and maximum.",
           "Cumulative frequency graphs plot running totals at the UPPER boundary of each class, producing an S-shaped curve.",
-          "On Higher papers, histograms use unequal class widths, and frequency density = frequency ÷ class width. The AREA of each bar represents frequency.",
+          "Histograms can use unequal class widths, and frequency density = frequency ÷ class width. The AREA of each bar represents frequency.",
         ],
+        higherOnly: true,
       },
     ],
     flashcards: [
@@ -12305,7 +12319,7 @@ export const MATHS: Record<string, TopicContent> = {
       {
         tip: "The range is not an average",
         detail:
-          "It measures spread. Questions asking you to compare two data sets want one average AND one measure of spread — usually the median and the interquartile range.",
+          "It measures spread. Questions asking you to compare two data sets want one average AND one measure of spread — usually the median, with the range at Foundation or the interquartile range at Higher.",
       },
       {
         tip: "Compare in context, not just numerically",
@@ -12411,9 +12425,9 @@ export const MATHS: Record<string, TopicContent> = {
         accept: ["interpolation"], answer: "Interpolation, which is generally reliable." },
       { question: "What is the term for estimating BEYOND the range of the data?",
         accept: ["extrapolation"], answer: "Extrapolation, which is unreliable because the trend is not known to continue." },
-      { question: "The lower quartile is 12 and the upper quartile is 20. What is the interquartile range?",
+      { question: "The lower quartile is 12 and the upper quartile is 20. What is the interquartile range?", higherOnly: true,
         accept: ["8"], answer: "8. IQR = upper quartile − lower quartile, describing the middle 50% and ignoring extremes." },
-      { question: "On a cumulative frequency graph, at which point in each class should you plot?",
+      { question: "On a cumulative frequency graph, at which point in each class should you plot?", higherOnly: true,
         accept: ["upper boundary", "the upper boundary", "upper class boundary", "upper bound", "the top"],
         answer: "The UPPER class boundary, never the midpoint. Plotting at midpoints shifts the whole curve." },
       { question: "In a histogram, frequency density equals frequency divided by what?",
@@ -12496,7 +12510,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "14. The total is 12 + 15 + 9 + 20 + 14 = 70, and there are 5 values, so the mean is 70 ÷ 5 = 14.",
       },
       {
-        question: "Find the interquartile range of 3, 5, 6, 8, 9, 11, 14, 17.",
+        question: "Find the interquartile range of 3, 5, 6, 8, 9, 11, 14, 17.", higherOnly: true,
         accept: [
           "7",
         ],
@@ -12556,7 +12570,7 @@ export const MATHS: Record<string, TopicContent> = {
         higherOnly: true,
       },
       {
-        question: "80 students sat a test. On a cumulative frequency graph the value at 65 marks is 62. Calculate the percentage of students who scored more than 65 marks.",
+        question: "80 students sat a test. On a cumulative frequency graph the value at 65 marks is 62. Calculate the percentage of students who scored more than 65 marks.", higherOnly: true,
         accept: [
           "22.5",
           "22.5%",
@@ -12575,7 +12589,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "The wording is leading, because it assumes the shop is the best and pushes the respondent towards agreeing. The response boxes are also biased, since there is no option to disagree, so a negative view cannot be recorded at all. A fair version would use neutral wording and offer a balanced set of options covering both agreement and disagreement. (Mark this one yourself.)",
       },
       {
-        question: "Two box plots have the same median. Explain how one can still show that its data set is more consistent than the other.",
+        question: "Two box plots have the same median. Explain how one can still show that its data set is more consistent than the other.", higherOnly: true,
         answer: "The median only reports the middle value and says nothing about how spread out the rest of the data is. Consistency is shown by the interquartile range, the width of the box, and by the overall range from whisker to whisker. A narrower box means the middle half of the values sit closer together, so that data set is the more consistent one even though the central value matches. (Mark this one yourself.)",
       },
       {
@@ -13371,7 +13385,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "It stays the same, because the largest and smallest values both rise by 3, so their difference does not change.",
       },
       {
-        question: "Which of these is a measure of spread?",
+        question: "Which of these is a measure of spread?", higherOnly: true,
         choices: [
           "Median",
           "Mean",
@@ -13384,7 +13398,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "The interquartile range shows how spread out the middle 50% of the data is. The mean, median and mode are averages, which measure the centre.",
       },
       {
-        question: "On a box plot, what does the line inside the box show?",
+        question: "On a box plot, what does the line inside the box show?", higherOnly: true,
         choices: [
           "Median",
           "Mean",
@@ -13436,8 +13450,8 @@ export const MATHS: Record<string, TopicContent> = {
           "First rearrange so the equation equals zero.",
           "By factorising: if (x + 3)(x − 5) = 0 then x = −3 or x = 5. Note the signs flip.",
           "A quadratic normally has TWO solutions. Giving only one loses marks.",
-          "Quadratic formula: x = (−b ± √(b² − 4ac)) ÷ 2a. Use it when factorising fails.",
-          "Completing the square: write as (x + p)² + q. Useful for solving and for finding the turning point.",
+          "(Higher tier) Quadratic formula: x = (−b ± √(b² − 4ac)) ÷ 2a. Use it when factorising fails.",
+          "(Higher tier) Completing the square: write as (x + p)² + q. Useful for solving and for finding the turning point.",
         ],
       },
       {
@@ -13449,7 +13463,7 @@ export const MATHS: Record<string, TopicContent> = {
           "The graph is a parabola: a U shape if the x² coefficient is positive, an n shape if negative.",
           "Roots are where the curve crosses the x-axis — these are the solutions when y = 0.",
           "The y-intercept is the constant term.",
-          "The turning point is the minimum or maximum. From (x + p)² + q, it is at (−p, q).",
+          "The turning point is the minimum or maximum. (Higher tier) From (x + p)² + q, it is at (−p, q).",
           "The curve is symmetrical about a vertical line through the turning point.",
         ],
       },
@@ -13466,8 +13480,8 @@ export const MATHS: Record<string, TopicContent> = {
         heading: "Quadratic and other sequences",
         points: [
           "A quadratic sequence has a constant SECOND difference.",
-          "The coefficient of n² is half the second difference.",
-          "Subtract that n² part from each term, then find the linear nth term of what remains.",
+          "(Higher tier) To find its nth term, start with the coefficient of n², which is half the second difference.",
+          "(Higher tier) Subtract that n² part from each term, then find the linear nth term of what remains.",
           "Geometric sequences multiply by a constant common ratio each time.",
           "Fibonacci-style sequences add the two previous terms.",
           "Triangular numbers: 1, 3, 6, 10, 15. Square numbers: 1, 4, 9, 16, 25. Cube numbers: 1, 8, 27, 64.",
@@ -13613,7 +13627,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "b² − 4ac, the discriminant. Take care when b or c is negative.", higherOnly: true },
       { question: "Solve x² + 3x − 10 = 0. Give the positive solution.",
         accept: ["2", "x=2", "x = 2"],
-        answer: "x = 2. The other solution is −5. It factorises as (x + 5)(x − 2).", higherOnly: true },
+        answer: "x = 2. The other solution is −5. It factorises as (x + 5)(x − 2)." },
       { question: "A quadratic sequence has a constant second difference of 6. What is the coefficient of n²?",
         accept: ["3"], answer: "3, because the coefficient of n² is half the second difference.", higherOnly: true },
       { question: "Explain why a quadratic equation must be rearranged to equal zero before factorising.",
@@ -13694,7 +13708,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "(x − 7)(x + 4). You need two numbers multiplying to −28 and adding to −3, which are −7 and +4.",
       },
       {
-        question: "Factorise 4x² − 25.",
+        question: "Factorise 4x² − 25.", higherOnly: true,
         accept: [
           "(2x+5)(2x-5)",
           "(2x-5)(2x+5)",
@@ -13888,7 +13902,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "(x + 7)(x − 7). With no middle term this is the difference of two squares, and 49 = 7². Expanding back gives +7x − 7x, which cancels.",
       },
       {
-        question: "Factorise 9x² − 16.",
+        question: "Factorise 9x² − 16.", higherOnly: true,
         accept: [
           "(3x+4)(3x-4)",
           "(3x-4)(3x+4)",
@@ -14193,7 +14207,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "−10. The y-axis is the line x = 0, and substituting x = 0 wipes out both x terms and leaves only the constant, so the y-intercept is always the constant term.",
       },
       {
-        question: "The curve y = (x + 1)² − 9 has a minimum point. Write down its y-coordinate.",
+        question: "The curve y = (x + 1)² − 9 has a minimum point. Write down its y-coordinate.", higherOnly: true,
         accept: [
           "-9",
         ],
@@ -14207,7 +14221,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "x = 3. A parabola is symmetrical about a vertical line through its turning point, which lies exactly halfway between the two roots: (1 + 5) ÷ 2 = 3.",
       },
       {
-        question: "Which point is the turning point of y = (x + 5)² − 3?",
+        question: "Which point is the turning point of y = (x + 5)² − 3?", higherOnly: true,
         choices: [
           "(-5, -3)",
           "(5, -3)",
@@ -15123,7 +15137,7 @@ export const MATHS: Record<string, TopicContent> = {
         ],
         points: [
           "Radius: from the centre to the edge. Diameter: all the way across through the centre, equal to twice the radius.",
-          "Chord: a straight line joining two points on the circumference, not through the centre.",
+          "Chord: a straight line joining two points on the circumference. The longest possible chord is a diameter.",
           "Tangent: a straight line touching the circle at exactly one point.",
           "Arc: part of the circumference. Sector: a 'pizza slice' between two radii. Segment: the region cut off by a chord.",
         ],
@@ -15148,6 +15162,7 @@ export const MATHS: Record<string, TopicContent> = {
           "The perpendicular from the centre to a chord bisects the chord.",
           "Alternate segment theorem: the angle between a tangent and a chord equals the angle in the alternate segment.",
         ],
+        higherOnly: true,
       },
       {
         heading: "Recognising which theorem applies",
@@ -15158,6 +15173,7 @@ export const MATHS: Record<string, TopicContent> = {
           "A line touching the circle once means a tangent, so look for the right angle with the radius.",
           "Two radii always form an isosceles triangle, because they are equal in length. This is the hidden step in a great many questions.",
         ],
+        higherOnly: true,
       },
       {
         heading: "Arc, sector and segment calculations",
@@ -15168,7 +15184,7 @@ export const MATHS: Record<string, TopicContent> = {
           "Arc length = (angle ÷ 360) × 2πr.",
           "Sector area = (angle ÷ 360) × πr².",
           "The perimeter of a sector includes the arc AND both radii.",
-          "Segment area = sector area − triangle area, using ½ab sin C for the triangle.",
+          "(Higher tier) Segment area = sector area − triangle area, using ½ab sin C for the triangle.",
         ],
       },
       {
@@ -15179,11 +15195,12 @@ export const MATHS: Record<string, TopicContent> = {
           "Common linking facts: angles in a triangle sum to 180°, angles on a straight line sum to 180°, base angles of an isosceles triangle are equal.",
           "Set out proofs line by line, each with its reason. Paragraphs of reasoning are hard to mark and lose marks.",
         ],
+        higherOnly: true,
       },
     ],
     flashcards: [
       { term: "Radius", definition: "A straight line from the centre of a circle to any point on its circumference." },
-      { term: "Chord", definition: "A straight line joining two points on the circumference that does not pass through the centre." },
+      { term: "Chord", definition: "A straight line joining any two points on the circumference. A diameter is the longest chord." },
       { term: "Tangent", definition: "A straight line that touches a circle at exactly one point." },
       { term: "Arc", definition: "A section of the circumference of a circle." },
       { term: "Sector", definition: "The region of a circle enclosed by two radii and the arc between them." },
@@ -15254,7 +15271,7 @@ export const MATHS: Record<string, TopicContent> = {
         higherOnly: true,
       },
       {
-        question: "In a cyclic quadilateral, one angle is 85°. Find the angle opposite it.",
+        question: "In a cyclic quadrilateral, one angle is 85°. Find the angle opposite it.",
         steps: [
           "Check it qualifies: all four vertices must lie on the circumference. That makes it a cyclic quadrilateral.",
           "The rule is that OPPOSITE angles in a cyclic quadrilateral add to 180 degrees.",
@@ -15295,13 +15312,13 @@ export const MATHS: Record<string, TopicContent> = {
       { question: "What is the name for a straight line touching a circle at exactly one point?",
         accept: ["tangent", "a tangent"], answer:
           "A tangent. It meets the radius at that point at 90 degrees, which is usually the way in." },
-      { question: "What is the name for a straight line joining two points on the circumference, not through the centre?",
+      { question: "What is the name for any straight line joining two points on the circumference of a circle?",
         accept: ["chord", "a chord"], answer: "A chord. The perpendicular from the centre to a chord bisects it." },
       { question: "What is the name for the region enclosed by two radii and the arc between them?",
         accept: ["sector", "a sector"], answer: "A sector — the 'pizza slice' shape." },
       { question: "What is the name for the region cut off by a chord?",
         accept: ["segment", "a segment"], answer: "A segment, found by subtracting a triangle from a sector." },
-      { question: "What is the name for a four-sided shape with all vertices on the circumference?",
+      { question: "What is the name for a four-sided shape with all vertices on the circumference?", higherOnly: true,
         accept: ["cyclic quadrilateral", "a cyclic quadrilateral"], answer:
           "A cyclic quadrilateral, whose opposite angles add to 180 degrees." },
       { question: "Find the arc length of a sector with angle 90° in a circle of radius 8 cm. Give your answer in terms of pi.",
@@ -15316,12 +15333,12 @@ export const MATHS: Record<string, TopicContent> = {
       { question: "Angles at the circumference standing on the same arc are what?",
         accept: ["equal", "the same", "equal to each other"],
         answer: "Equal — the 'angles in the same segment' theorem.", higherOnly: true },
-      { question: "Explain why naming the theorem matters as much as getting the angle right.",
+      { question: "Explain why naming the theorem matters as much as getting the angle right.", higherOnly: true,
         answer: "Because circle theorem questions almost always split the marks between the value and the justification. The examiner is testing whether you know WHICH property applies, not whether you can subtract from 180. Writing 'because opposite angles in a cyclic quadrilateral add to 180 degrees' earns the second mark; the number on its own leaves half the marks on the table. (Mark this one yourself.)" },
-      { question: "Describe how you would set out a multi-step circle theorem proof so it earns full marks.",
+      { question: "Describe how you would set out a multi-step circle theorem proof so it earns full marks.", higherOnly: true,
         answer: "One step per line, each with its reason written next to it. Mark every angle you find onto the diagram as you go, so later steps become visible. Use the full name of each theorem rather than an abbreviation, and look for the hidden isosceles triangle formed by two radii, which is unstated in the question but needed in many proofs. A paragraph of reasoning is hard to mark and loses marks that a line-by-line layout would have earned. (Mark this one yourself.)" },
       {
-        question: "The angle in a semicircle is always:",
+        question: "The angle in a semicircle is always:", higherOnly: true,
         choices: [
           "90 degrees",
           "180 degrees",
@@ -15334,7 +15351,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "Any triangle drawn from the ends of a diameter to the circumference has a right angle at the circumference.",
       },
       {
-        question: "The angle at the centre is what compared with the angle at the circumference?",
+        question: "The angle at the centre is what compared with the angle at the circumference?", higherOnly: true,
         choices: [
           "Twice as large",
           "Half as large",
@@ -15347,7 +15364,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "Both must be subtended by the same arc. Getting this the wrong way round halves rather than doubles your answer.",
       },
       {
-        question: "A tangent meets a radius at:",
+        question: "A tangent meets a radius at:", higherOnly: true,
         choices: [
           "90 degrees",
           "45 degrees",
@@ -15360,7 +15377,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "The tangent touches the circle at exactly one point, and the radius to that point is perpendicular to it.",
       },
       {
-        question: "Opposite angles in a cyclic quadrilateral add up to:",
+        question: "Opposite angles in a cyclic quadrilateral add up to:", higherOnly: true,
         choices: [
           "180",
           "360",
@@ -15373,7 +15390,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "All four vertices must lie on the circumference for this to apply.",
       },
       {
-        question: "Angles in the same segment are:",
+        question: "Angles in the same segment are:", higherOnly: true,
         choices: [
           "Equal",
           "Supplementary",
@@ -15497,11 +15514,11 @@ export const MATHS: Record<string, TopicContent> = {
         higherOnly: true,
       },
       {
-        question: "Explain the difference between a sector and a segment of a circle, and how the working needed for their areas differs.",
+        question: "Explain the difference between a sector and a segment of a circle, and how the working needed for their areas differs.", higherOnly: true,
         answer: "A sector is the slice bounded by two radii and the arc between them, while a segment is the region cut off by a chord and the arc above it. A sector's area is just a fraction of the whole circle, found from the angle over 360. A segment needs an extra step: find the sector, then subtract the triangle formed by the two radii and the chord. (Mark this one yourself.)",
       },
       {
-        question: "P, Q and R lie on a circle and PR is a diameter. Write down the size of angle PQR, in degrees.",
+        question: "P, Q and R lie on a circle and PR is a diameter. Write down the size of angle PQR, in degrees.", higherOnly: true,
         accept: [
           "90",
           "90 degrees",
@@ -15625,7 +15642,7 @@ export const MATHS: Record<string, TopicContent> = {
         higherOnly: true,
       },
       {
-        question: "Complete the name of the theorem: the angle in a ______ is always 90°.",
+        question: "Complete the name of the theorem: the angle in a ______ is always 90°.", higherOnly: true,
         accept: [
           "semicircle",
           "a semicircle",
@@ -15640,7 +15657,7 @@ export const MATHS: Record<string, TopicContent> = {
           "double",
           "two times",
         ],
-        answer: "Twice. The angle at the centre is double the one at the circumference, so you halve as you move inwards to the centre and double as you move outwards.",
+        answer: "Twice. The angle at the centre is double the one at the circumference, so you double going from the circumference to the centre, and halve going back.",
         higherOnly: true,
       },
       {
@@ -15790,7 +15807,7 @@ export const MATHS: Record<string, TopicContent> = {
         higherOnly: true,
       },
       {
-        question: "AB is a diameter of a circle and C lies on the circumference. Angle ABC is 58°. Find angle BAC and give a reason for each step.",
+        question: "AB is a diameter of a circle and C lies on the circumference. Angle ABC is 58°. Find angle BAC and give a reason for each step.", higherOnly: true,
         answer: "Angle ACB = 90° because the angle in a semicircle is a right angle. The angles of triangle ABC then add to 180°, so angle BAC = 180 − 90 − 58 = 32°. Both reasons have to be written down: 'angle in a semicircle' for the right angle and 'angles in a triangle add to 180°' for the subtraction. The number on its own would collect only part of the marks. (Mark this one yourself.)",
       },
       {
@@ -15809,7 +15826,7 @@ export const MATHS: Record<string, TopicContent> = {
         higherOnly: true,
       },
       {
-        question: "A student writes '90°, because of the circle theorem' as the reason in a question about a diameter. Explain why this earns no reason mark and write out a reason that would.",
+        question: "A student writes '90°, because of the circle theorem' as the reason in a question about a diameter. Explain why this earns no reason mark and write out a reason that would.", higherOnly: true,
         answer: "'The circle theorem' identifies nothing — there are several of them and an examiner cannot tell which one has been used. The reason mark is for naming the specific rule together with the condition that makes it apply. A version that scores is 'angle ACB = 90° because the angle in a semicircle is a right angle, and AB is a diameter'. Learning each theorem as a sentence rather than as a picture is what turns the reason mark into a reliable one. (Mark this one yourself.)",
       },
       {
@@ -16078,7 +16095,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "An arc is a curved piece of the circumference. A chord is the straight line joining the same two points, and sectors and segments are regions.",
       },
       {
-        question: "Which quadrilateral can always have all four vertices on one circle?",
+        question: "Which quadrilateral can always have all four vertices on one circle?", higherOnly: true,
         choices: [
           "Rectangle",
           "Parallelogram",
@@ -16149,7 +16166,7 @@ export const MATHS: Record<string, TopicContent> = {
           "Reflection: a flip in a mirror line, which must be given by its equation, such as y = x or x = 2.",
           "Rotation: a turn, needing the angle, the direction (clockwise or anticlockwise) and the centre of rotation.",
           "Enlargement: a resize, needing the scale factor and the centre of enlargement.",
-          "Translation, reflection and rotation all preserve size, so the image is congruent to the object. Enlargement does not, unless the scale factor is 1.",
+          "Translation, reflection and rotation all preserve size, so the image is congruent to the object. Enlargement does not, unless the scale factor is 1 or −1.",
         ],
       },
       {
@@ -16170,8 +16187,8 @@ export const MATHS: Record<string, TopicContent> = {
         ],
         points: [
           "A scale factor greater than 1 makes the shape bigger; between 0 and 1 makes it smaller.",
-          "A negative scale factor puts the image on the opposite side of the centre, upside down.",
-          "Lengths multiply by the scale factor; areas multiply by the scale factor SQUARED; volumes by the scale factor CUBED.",
+          "(Higher tier) A negative scale factor puts the image on the opposite side of the centre, upside down.",
+          "Lengths multiply by the scale factor. (Higher tier) Areas multiply by the scale factor SQUARED, and volumes by the scale factor CUBED.",
           "To find the centre of enlargement, draw lines through corresponding points on the object and image and see where they meet.",
         ],
       },
@@ -16301,9 +16318,9 @@ export const MATHS: Record<string, TopicContent> = {
           "An enlargement, which also needs a centre to be fully described." },
       { question: "Which transformation needs the equation of a mirror line?",
         accept: ["reflection", "a reflection"], answer: "A reflection. Give the equation, such as y = x, never a description in words." },
-      { question: "A shape is enlarged by scale factor 3. By what factor does its AREA increase?",
+      { question: "A shape is enlarged by scale factor 3. By what factor does its AREA increase?", higherOnly: true,
         accept: ["9", "9 times"], answer: "9. Areas scale by the factor squared, not the factor itself." },
-      { question: "A shape is enlarged by scale factor 2. By what factor does its VOLUME increase?",
+      { question: "A shape is enlarged by scale factor 2. By what factor does its VOLUME increase?", higherOnly: true,
         accept: ["8", "8 times"], answer: "8. Volumes scale by the factor cubed." },
       { question: "An enlargement has scale factor 0.5. Does the shape get bigger or smaller?",
         accept: ["smaller"], answer: "Smaller. A scale factor between 0 and 1 reduces the shape, despite the word 'enlargement'." },
@@ -16320,7 +16337,7 @@ export const MATHS: Record<string, TopicContent> = {
         accept: ["b-a", "b - a"], answer: "b − a. Go backwards along a to reach O, then forwards along b: AB = −a + b.", higherOnly: true },
       { question: "Explain why 'reflection in the diagonal line' does not earn full marks.",
         answer: "Because a reflection must be described by the EQUATION of the mirror line, such as y = x or y = −x. 'The diagonal line' is ambiguous — there are two diagonals through the origin and infinitely many other diagonal lines — so it does not define the transformation. The equation is what makes the description complete and reproducible. (Mark this one yourself.)" },
-      { question: "Explain why an enlargement of scale factor 3 multiplies area by 9 rather than by 3.",
+      { question: "Explain why an enlargement of scale factor 3 multiplies area by 9 rather than by 3.", higherOnly: true,
         answer: "Because area is two-dimensional: it depends on two lengths multiplied together. If every length triples, then both the width and the height triple, so the area becomes 3 x 3 = 9 times larger. The same reasoning gives volume a factor of 3 x 3 x 3 = 27, since volume depends on three lengths. (Mark this one yourself.)" },
       {
         question: "Which transformation changes the SIZE of a shape?",
@@ -16419,7 +16436,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "(6,2). Reflecting in y = x swaps the coordinates, so (2, 6) becomes (6, 2).",
       },
       {
-        question: "Calculate the length scale factor of an enlargement that maps a shape of area 12 cm² onto a similar shape of area 108 cm².",
+        question: "Calculate the length scale factor of an enlargement that maps a shape of area 12 cm² onto a similar shape of area 108 cm².", higherOnly: true,
         accept: [
           "3",
         ],
@@ -16482,7 +16499,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "Adding column vectors means adding the top numbers and adding the bottom numbers separately, and ordinary addition of numbers gives the same total either way round. So a + b and b + a produce the same column vector. This means a shape translated by one vector and then the other lands in exactly the same place as if the two translations were done in the opposite order, and the combined effect is a single translation by the sum. (Mark this one yourself.)",
       },
       {
-        question: "Explain why a transformation with a negative scale factor is still called an enlargement, and describe what it does to the shape.",
+        question: "Explain why a transformation with a negative scale factor is still called an enlargement, and describe what it does to the shape.", higherOnly: true,
         answer: "The word enlargement describes the type of transformation, not whether the shape grows, so it covers any scaling from a centre. A negative scale factor means the image is measured in the opposite direction from the centre, so it appears on the other side and is turned upside down. The lengths are still multiplied by the size of the scale factor, so a factor of −2 doubles every length as well as inverting the shape. (Mark this one yourself.)",
       },
       {
@@ -16604,7 +16621,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "(9, 12). With the origin as centre, multiply both coordinates by the scale factor: 3 × 3 = 9 and 3 × 4 = 12.",
       },
       {
-        question: "A shape is enlarged by scale factor −2 with centre the origin. One corner of the shape is at (1, −3). Work out the coordinates of its image. Give your answer as (x,y).",
+        question: "A shape is enlarged by scale factor −2 with centre the origin. One corner of the shape is at (1, −3). Work out the coordinates of its image. Give your answer as (x,y).", higherOnly: true,
         accept: [
           "(-2,6)",
           "-2,6",
@@ -16685,7 +16702,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "Squaring and adding gives 49 + 576 = 625, and √625 = 25. Adding the components gives 31 and forgetting the square root leaves 625.",
       },
       {
-        question: "An enlargement with scale factor −3 gives an image that is:",
+        question: "An enlargement with scale factor −3 gives an image that is:", higherOnly: true,
         choices: [
           "Three times as large and inverted through the centre",
           "Three times as large and the same way up",
@@ -17052,9 +17069,10 @@ export const MATHS: Record<string, TopicContent> = {
       {
         heading: "Formulae",
         points: [
-          "Exam boards provide some formulae and expect others memorised, and this has changed in recent years — check your board's current formula sheet.",
-          "Commonly expected from memory: area of a triangle, circle area and circumference, Pythagoras, the trig ratios, speed, density and pressure.",
-          "Often given: quadratic formula, sine rule, cosine rule, ½ab sin C, and some volume formulae.",
+          "You get a formulae sheet with every GCSE Maths paper. It is confirmed for 2027 and from 2028 onwards too.",
+          "On the sheet at both tiers: area of a trapezium, volume of a prism, area and circumference of a circle, Pythagoras, sin, cos and tan, compound interest, and P(A or B).",
+          "Also on the Higher sheet: the quadratic formula, sine rule, cosine rule, ½ab sin C, and P(A and B) for events that affect each other.",
+          "NOT on the sheet, so learn them: area of a triangle (½ × base × height) and a parallelogram, speed, density, pressure, y = mx + c, and the exact trig values.",
           "Learn where each formula is on the sheet, so you are not hunting for it under time pressure.",
         ],
       },
@@ -17399,7 +17417,7 @@ export const MATHS: Record<string, TopicContent> = {
       },
       {
         question: "Explain how to use the formula sheet efficiently during the exam, and which formulae you should still know without it.",
-        answer: "The sheet is there for the formulae that are awkward to recall, such as the volume of a sphere or cone and the trigonometric rules, so it is worth glancing at the layout before the exam so you can find them quickly. Stopping to look up something basic costs time and breaks your train of thought. Areas of triangles, parallelograms and trapezia, the circle formulae, speed, density and pressure, and Pythagoras should all be automatic. (Mark this one yourself.)",
+        answer: "Look at the sheet before the exam, so you know what is on it and where. It has the circle formulae, Pythagoras, sin, cos and tan, the trapezium, the prism and compound interest, plus the quadratic formula and the sine and cosine rules at Higher. It does not have the area of a triangle or parallelogram, or speed, density and pressure, so those must be learned. Looking up something basic still costs time, so the common ones should be automatic anyway. (Mark this one yourself.)",
       },
       {
         question: "A rectangle has a perimeter of 46 cm, and its length is 5 cm more than its width. Work out its area in cm².",
@@ -17494,7 +17512,7 @@ export const MATHS: Record<string, TopicContent> = {
         accept: [
           "40.44",
         ],
-        answer: "40.44. Multiplying in full gives 2.45 × 3.55 = 8.6975, and 8.6975 × 4.65 = 40.443375, which is 40.44 to 2 decimal places. Rounding each number to 1 significant figure first would give 42.30, which shows why you round only once, at the very end.",
+        answer: "40.44. Multiplying in full gives 2.45 × 3.55 = 8.6975, and 8.6975 × 4.65 = 40.443375, which is 40.44 to 2 decimal places. Rounding each number to 1 decimal place first would give 42.30, which shows why you round only once, at the very end.",
       },
       {
         question: "A student works out the area of a circle of diameter 10 cm and gets 314 cm². Which mistake have they made?",
@@ -17597,14 +17615,14 @@ export const MATHS: Record<string, TopicContent> = {
       },
       {
         question: "Describe how to set out the working for a multi-step problem so that a marker can follow it.",
-        answer: "Work down the page in labelled steps, one calculation per line, and say briefly what each line is finding, for example 'area of triangle' or 'cost per kilogram'. Write the calculation in full before its result so the method is visible even if the arithmetic is wrong, since method marks are awarded for the calculation, not the number. Keep units with every quantity, and box or underline the final answer with its unit. Never cross out an attempt unless you are replacing it, because crossed-out work cannot be marked. (Mark this one yourself.)",
+        answer: "Work down the page in labelled steps, one calculation per line, and say briefly what each line is finding, for example 'area of triangle' or 'cost per kilogram'. Write the calculation in full before its result so the method is visible even if the arithmetic is wrong, since method marks are awarded for the calculation, not the number. Keep units with every quantity, and box or underline the final answer with its unit. If you change your mind, cross the old work out with a single line so it can still be read, because it may still earn marks if nothing replaces it. (Mark this one yourself.)",
       },
       {
         question: "Show that the sum of any three consecutive integers is always a multiple of 3.",
         answer: "Let the middle integer be n, so the three consecutive integers are n − 1, n and n + 1. Their sum is (n − 1) + n + (n + 1) = 3n. Since n is an integer, 3n is 3 times an integer and is therefore a multiple of 3. Using algebra rather than examples is what the word 'show' requires here, because testing particular numbers only demonstrates certain cases and never proves the general statement. (Mark this one yourself.)",
       },
       {
-        question: "Show that the recurring decimal 0.444... is equal to 4/9.",
+        question: "Show that the recurring decimal 0.444... is equal to 4/9.", higherOnly: true,
         answer: "Let x = 0.444... Multiplying by 10 gives 10x = 4.444..., which has the same recurring tail. Subtracting the first equation from the second removes the decimal part entirely: 10x − x = 4.444... − 0.444..., so 9x = 4 and x = 4/9. The multiplier is 10 because one digit repeats; if two digits repeated you would multiply by 100 instead. Each line of that working carries a mark. (Mark this one yourself.)",
       },
       {
@@ -17787,11 +17805,10 @@ export const MATHS: Record<string, TopicContent> = {
         points: [
           "A negative index means a reciprocal: a⁻ⁿ = 1 ÷ aⁿ. So 2⁻³ = 1/8.",
           "A negative index never makes the answer negative — it makes it a fraction.",
-          "A unit fraction index means a root: a to the power ½ = √a, and a to the power ⅓ is the cube root of a.",
-          "A general fraction combines both: a to the power m/n = (the nth root of a), all raised to the power m. Take the root first — the numbers stay smaller.",
-          "So 8 to the power ⅔ = (cube root of 8)² = 2² = 4.",
+          "(Higher tier) A unit fraction index means a root: a to the power ½ = √a, and a to the power ⅓ is the cube root of a.",
+          "(Higher tier) A general fraction combines both: a to the power m/n = (the nth root of a), all raised to the power m. Take the root first — the numbers stay smaller.",
+          "(Higher tier) So 8 to the power ⅔ = (cube root of 8)² = 2² = 4.",
         ],
-        higherOnly: true,
       },
       {
         heading: "Standard form",
@@ -18045,7 +18062,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "A power raised to a power means multiplying the indices: 3 x 4 = 12.",
       },
       {
-        question: "What does a fractional index of one half mean?",
+        question: "What does a fractional index of one half mean?", higherOnly: true,
         choices: [
           "The square root",
           "Half the number",
@@ -19114,7 +19131,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "One billion, because 10⁹ = 1 000 000 000, which is a thousand million.",
       },
       {
-        question: "Which surd is already in its simplest form?",
+        question: "Which surd is already in its simplest form?", higherOnly: true,
         choices: [
           "√12",
           "√18",
@@ -19201,7 +19218,6 @@ export const MATHS: Record<string, TopicContent> = {
           "The perimeter of a sector includes the two straight radii as well as the curved arc. Forgetting them is a standard trap.",
           "A semicircle is just θ = 180, a quarter circle θ = 90 — the same formula, not a separate rule to learn.",
         ],
-        higherOnly: true,
       },
       {
         heading: "Volume",
@@ -19215,7 +19231,7 @@ export const MATHS: Record<string, TopicContent> = {
           "Cylinder: volume = π × r² × h — a prism whose cross-section is a circle.",
           "Pyramid or cone: volume = ⅓ × base area × perpendicular height. A cone is ⅓ × π × r² × h.",
           "Sphere: volume = 4/3 × π × r³.",
-          "Check which of these your board gives you in the exam and which you must memorise — this has changed in recent years.",
+          "The formulae sheet gives you the prism, but not the pyramid, cone or sphere. Questions usually print those three next to the diagram.",
         ],
       },
       {
@@ -19246,7 +19262,7 @@ export const MATHS: Record<string, TopicContent> = {
       { term: "Volume of a prism", definition: "Area of cross-section × length." },
       { term: "Volume of a cylinder", definition: "π × radius² × height." },
       { term: "Volume of a cone", definition: "⅓ × π × radius² × perpendicular height." },
-      { term: "Volume of a sphere", definition: "4/3 × π × radius³ — check whether your board provides this formula or expects it memorised." },
+      { term: "Volume of a sphere", definition: "4/3 × π × radius³. It is not on the formulae sheet, but the question usually prints it." },
       { term: "Surface area", definition: "The total area of all the faces of a 3D shape." },
       { term: "Perpendicular height", definition: "The height measured at right angles to the base — not the slant length." },
     ],
@@ -19445,7 +19461,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "This works for any prism, including cylinders where the cross-section is a circle.",
       },
       {
-        question: "If all lengths of a shape are doubled, its AREA is multiplied by:",
+        question: "If all lengths of a shape are doubled, its AREA is multiplied by:", higherOnly: true,
         choices: [
           "4",
           "2",
@@ -19702,7 +19718,6 @@ export const MATHS: Record<string, TopicContent> = {
           "21pi",
         ],
         answer: "21π cm³. The volume of a cone is one third of π × radius² × height, so ⅓ × π × 9 × 7 = 21π cm³. Use the vertical height here, never the slant height.",
-        higherOnly: true,
       },
       {
         question: "A sphere has radius 6 cm. Work out its volume in cm³, to 1 decimal place.",
@@ -19710,7 +19725,6 @@ export const MATHS: Record<string, TopicContent> = {
           "904.8",
         ],
         answer: "904.8 cm³. The volume of a sphere is four thirds of π × radius³. Here 6³ = 216, so the volume is (4 ÷ 3) × π × 216 = 288π = 904.77… which is 904.8 cm³ to 1 decimal place.",
-        higherOnly: true,
       },
       {
         question: "A square-based pyramid has base edges of 9 cm and a vertical height of 10 cm. Work out its volume in cm³.",
@@ -19718,7 +19732,6 @@ export const MATHS: Record<string, TopicContent> = {
           "270",
         ],
         answer: "270 cm³. The base area is 9 × 9 = 81 cm². A pyramid is one third of base area × vertical height, so ⅓ × 81 × 10 = 270 cm³. Leaving out the third gives 810, the volume of the surrounding prism.",
-        higherOnly: true,
       },
       {
         question: "A sphere has surface area 144π cm². Work out its radius in cm.",
@@ -19726,7 +19739,6 @@ export const MATHS: Record<string, TopicContent> = {
           "6",
         ],
         answer: "6 cm. The surface area of a sphere is 4πr², so 4πr² = 144π. Dividing both sides by 4π gives r² = 36, and the square root gives r = 6 cm.",
-        higherOnly: true,
       },
       {
         question: "A cone has base radius 5 cm and slant height 13 cm. Work out its curved surface area in terms of π (type 2π as 2pi).",
@@ -19734,7 +19746,6 @@ export const MATHS: Record<string, TopicContent> = {
           "65pi",
         ],
         answer: "65π cm². The curved surface area of a cone is π × radius × slant height, so π × 5 × 13 = 65π cm². The slant height is used here, not the vertical height of 12 cm.",
-        higherOnly: true,
       },
       {
         question: "A cylindrical tank of radius 40 cm is filled with water to a depth of 50 cm. Work out the volume of water in litres, to the nearest litre. (1 litre = 1000 cm³.)",
@@ -19875,7 +19886,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "One eighth. The fraction is the angle over the full turn: 45 ÷ 360 = 1/8. A quarter would need 90°, and 45/100 wrongly treats the angle as a percentage of 100 rather than of 360.",
       },
       {
-        question: "Every length of a solid is multiplied by 3. Its volume is multiplied by:",
+        question: "Every length of a solid is multiplied by 3. Its volume is multiplied by:", higherOnly: true,
         choices: [
           "27",
           "9",
@@ -19899,7 +19910,6 @@ export const MATHS: Record<string, TopicContent> = {
           "One third of the volume of the cylinder",
         ],
         answer: "One third. The cylinder holds πr²h and the cone holds ⅓πr²h, so exactly three cone-fuls fill the cylinder. This is why the cone formula is the prism formula with a third in front of it.",
-        higherOnly: true,
       },
       {
         question: "A circle has circumference 12π cm. Its radius in cm is:",
@@ -19925,7 +19935,7 @@ export const MATHS: Record<string, TopicContent> = {
         accept: [
           "50",
         ],
-        answer: "50 cm². Area is base × perpendicular height = 10 × 5 = 50 cm². Using the sloping side of 6 cm gives 60, halving as though it were a triangle gives 25 or 30, and 21 is the perimeter of two sides.",
+        answer: "50 cm². Area is base × perpendicular height = 10 × 5 = 50 cm². Using the sloping side of 6 cm gives 60, halving the wrong product gives 30, and 21 comes from adding the three lengths.",
       },
       {
         question: "Show that a cylinder of radius 4 cm and height 4 cm holds more than a cube of side 5 cm.",
@@ -20425,12 +20435,11 @@ export const MATHS: Record<string, TopicContent> = {
         ],
         points: [
           "Parallel lines have the SAME gradient. y = 3x + 1 and y = 3x − 7 never meet.",
-          "Perpendicular lines have gradients that multiply to −1. The perpendicular gradient is the negative reciprocal: flip the fraction and change the sign.",
-          "So a line of gradient 2 is perpendicular to one of gradient −½; gradient −3/4 is perpendicular to 4/3.",
+          "(Higher tier) Perpendicular lines have gradients that multiply to −1. The perpendicular gradient is the negative reciprocal: flip the fraction and change the sign.",
+          "(Higher tier) So a line of gradient 2 is perpendicular to one of gradient −½; gradient −3/4 is perpendicular to 4/3.",
           "To find the equation of a line, you need a gradient and one point. Substitute both into y = mx + c and solve for c.",
           "Two lines cross where their equations are equal — which is exactly what solving simultaneous equations does algebraically.",
         ],
-        higherOnly: true,
       },
       {
         heading: "Finding the equation from a graph or two points",
@@ -21870,7 +21879,7 @@ export const MATHS: Record<string, TopicContent> = {
         points: [
           "Congruent shapes are exactly the same shape AND the same size. All matching sides and all matching angles are equal.",
           "A shape stays congruent after a rotation, reflection or translation — moving or turning it changes nothing about its size.",
-          "An enlargement does NOT produce a congruent shape, unless the scale factor is 1.",
+          "An enlargement does NOT produce a congruent shape, unless the scale factor is 1 or −1.",
           "Congruent shapes may look different on the page simply because one has been turned over or rotated.",
           "The symbol ≅ means 'is congruent to'.",
         ],
@@ -22081,7 +22090,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "'Is congruent to' — the two shapes are identical in both shape and size." },
       { question: "Explain why two triangles with the same three angles need not be the same size.",
         answer: "Because angles fix only the shape, not the scale. Knowing all three angles tells you how the sides are inclined to one another, but nothing about how long they are — you could draw a triangle with those angles on a postage stamp or across a field, and both would be perfectly valid. That is exactly what similarity means: same shape, any size. To pin down the size as well, at least one side length has to be known, which is why every congruence condition includes at least one side. (Mark this one yourself.)" },
-      { question: "Explain why area scales by the square of the scale factor but volume scales by the cube.",
+      { question: "Explain why area scales by the square of the scale factor but volume scales by the cube.", higherOnly: true,
         answer: "Because of how many dimensions are involved. An area is produced by multiplying two lengths together, so if every length is multiplied by k, the area is multiplied by k × k = k². A volume comes from three lengths multiplied, so it is multiplied by k × k × k = k³. Picturing it helps: doubling the sides of a cube gives a shape you could fill with eight of the originals, and each face is now four of the original faces. It is also why the units carry those little numbers — cm² and cm³ are recording exactly the same fact. (Mark this one yourself.)" },
       {
         question: "Two shapes are CONGRUENT when they are:",
@@ -22110,7 +22119,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "Angles stay the same; only the lengths scale. That is what makes similar triangles so useful for finding missing sides.",
       },
       {
-        question: "If a shape is enlarged by scale factor 3, its area increases by a factor of:",
+        question: "If a shape is enlarged by scale factor 3, its area increases by a factor of:", higherOnly: true,
         choices: [
           "9",
           "3",
@@ -22149,14 +22158,14 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "A negative scale factor also flips the image through the centre of enlargement.",
       },
       {
-        question: "Calculate the area scale factor between two similar shapes when the length scale factor is 2.5.",
+        question: "Calculate the area scale factor between two similar shapes when the length scale factor is 2.5.", higherOnly: true,
         accept: [
           "6.25",
         ],
         answer: "6.25. The area scale factor is the square of the length scale factor, so 2.5² = 6.25.",
       },
       {
-        question: "Find the length scale factor between two similar solids whose volumes are 8 cm³ and 216 cm³.",
+        question: "Find the length scale factor between two similar solids whose volumes are 8 cm³ and 216 cm³.", higherOnly: true,
         accept: [
           "3",
         ],
@@ -22171,14 +22180,14 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "1.5. Dividing the matching lengths gives 9 ÷ 6 = 1.5.",
       },
       {
-        question: "Calculate the area of a shape similar to one of area 20 cm² after an enlargement of length scale factor 4. Give your answer in cm².",
+        question: "Calculate the area of a shape similar to one of area 20 cm² after an enlargement of length scale factor 4. Give your answer in cm².", higherOnly: true,
         accept: [
           "320",
         ],
         answer: "320. The area scale factor is 4² = 16, so the new area is 20 × 16 = 320 cm².",
       },
       {
-        question: "Find the volume of a solid similar to one of volume 5 cm³ after an enlargement of length scale factor 3. Give your answer in cm³.",
+        question: "Find the volume of a solid similar to one of volume 5 cm³ after an enlargement of length scale factor 3. Give your answer in cm³.", higherOnly: true,
         accept: [
           "135",
         ],
@@ -22853,7 +22862,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "Every side of the second is double the first, so they are similar with scale factor 2. They are not the same size, so they are not congruent.",
       },
       {
-        question: "The length scale factor is 2/3. What is the area scale factor?",
+        question: "The length scale factor is 2/3. What is the area scale factor?", higherOnly: true,
         choices: [
           "2/3",
           "8/27",
@@ -23956,7 +23965,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "The distance travelled. Split the area into triangles and rectangles, work out each, and add them.", higherOnly: true },
       { question: "On a velocity-time graph, what quantity does the gradient represent?",
         accept: ["acceleration", "the acceleration"],
-        answer: "Acceleration — the rate at which velocity changes.", higherOnly: true },
+        answer: "Acceleration — the rate at which velocity changes." },
       { question: "A journey is 30 miles at 60 mph, then 30 miles at 30 mph. Explain why the average speed is not 45 mph.",
         answer: "Because average speed is total distance divided by total time, and the two stages take different amounts of time. The first 30 miles at 60 mph takes half an hour; the second 30 miles at 30 mph takes a whole hour. So the journey is 60 miles in 1.5 hours, giving an average of 40 mph, not 45. Averaging the two speeds would only be right if equal TIME were spent at each, whereas here equal distance was covered — and more time is always spent at the slower speed, which is why the true average is dragged below the halfway point. (Mark this one yourself.)" },
       { question: "Explain why the unit of a compound measure tells you the formula.",
@@ -24109,7 +24118,7 @@ export const MATHS: Record<string, TopicContent> = {
         higherOnly: true,
       },
       {
-        question: "Explain what a curved line on a distance-time graph tells you about the motion, and how you would estimate the speed at one moment.",
+        question: "Explain what a curved line on a distance-time graph tells you about the motion, and how you would estimate the speed at one moment.", higherOnly: true,
         answer: "The gradient of a distance-time graph is the speed, so a curve means the gradient is changing and the object is speeding up or slowing down. A curve getting steeper shows acceleration and one flattening out shows deceleration. To estimate the speed at a particular instant you draw a tangent to the curve at that point and work out the gradient of that straight line. (Mark this one yourself.)",
       },
       {
@@ -24237,7 +24246,7 @@ export const MATHS: Record<string, TopicContent> = {
           "3.20",
           "3.2",
         ],
-        answer: "£3.20 per kg. First write the mass in kilograms: 750 g = 0.75 kg. Then price per kg = 2.40 ÷ 0.75 = 3.2, written as £3.20. Dividing by 750 instead would give the price per gram, a hundred times too small.",
+        answer: "£3.20 per kg. First write the mass in kilograms: 750 g = 0.75 kg. Then price per kg = 2.40 ÷ 0.75 = 3.2, written as £3.20. Dividing by 750 instead would give the price per gram, a thousand times too small.",
       },
       {
         question: "A 6-pack of drinks costs £3.60 and a 10-pack of the same drinks costs £5.50. Work out the price per drink of the better value pack, in pence.",
@@ -24269,7 +24278,7 @@ export const MATHS: Record<string, TopicContent> = {
         answer: "3 m/s². The gradient of a velocity–time graph is the acceleration. The change in velocity is 22 − 4 = 18 m/s over 6 seconds, so 18 ÷ 6 = 3 m/s². Using 22 rather than the change of 18 is the usual slip.",
       },
       {
-        question: "A velocity–time graph shows a train slowing steadily from 30 m/s to 10 m/s over 20 seconds. Calculate the distance travelled in that time, in metres.",
+        question: "A velocity–time graph shows a train slowing steadily from 30 m/s to 10 m/s over 20 seconds. Calculate the distance travelled in that time, in metres.", higherOnly: true,
         accept: [
           "400",
         ],
