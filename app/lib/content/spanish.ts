@@ -454,7 +454,7 @@ export const SPANISH: Record<string, TopicContent> = {
       {
         heading: "Physical descriptions with ser",
         points: [
-          "Ser is used for physical appearance because height, hair colour and build are seen as lasting characteristics: Es alto/alta (he/she is tall).",
+          "Ser is used for physical appearance because height and build are seen as lasting characteristics: Es alto/alta (he/she is tall).",
           "Hair and eyes use tener, not ser: Tiene el pelo rubio (he/she has blonde hair), Tiene los ojos azules (he/she has blue eyes).",
           "Common physical adjectives: alto/a (tall), bajo/a (short), delgado/a (thin), gordo/a (fat/overweight — used carefully, as it can sound rude in English translation but is neutral in Spanish description tasks).",
           "Adjectives of physical appearance always agree in gender and number with the person being described, just like any other Spanish adjective.",
@@ -857,7 +857,7 @@ export const SPANISH: Record<string, TopicContent> = {
       { term: "los fines de semana", definition: "At weekends — a common frequency expression, often placed at the start of a sentence." },
       { term: "a veces", definition: "Sometimes — a common frequency expression describing how often you do a hobby." },
       { term: "nunca", definition: "Never — can stand alone before the verb, or be paired with 'no' before the verb for emphasis." },
-      { term: "el equipo", definition: "Team — masculine despite ending in -o being typical, but note this one is regular; false friend warning: NOT 'equipment' (that's el equipo too in some contexts, but here it means sports team)." },
+      { term: "el equipo", definition: "Team — a regular masculine noun. In other contexts el equipo can also mean equipment, but in the sports topic it means the team." },
       { term: "dibujar", definition: "To draw — a regular -ar verb hobby with no jugar or hacer needed." },
       { term: "el videojuego", definition: "Video game — commonly used with jugar a: jugar a los videojuegos." },
       { term: "salir con amigos", definition: "To go out with friends — uses the irregular verb salir (yo salgo)." },
@@ -1188,7 +1188,7 @@ export const SPANISH: Record<string, TopicContent> = {
         points: [
           "Core subjects: las matemáticas (maths), el inglés (English), la historia (history), la geografía (geography), las ciencias (science).",
           "Other common subjects: el arte (art), la educación física (PE), la informática (ICT/computing), el francés (French), la música (music).",
-          "Subject names take a definite article (el/la/las) when talking about the subject in general: Estudio las matemáticas (I study maths).",
+          "Subject names take a definite article (el/la/las) when you give an opinion: Me gustan las matemáticas. After estudiar and tener you leave it out: Estudio matemáticas (I study maths).",
           "Most subject nouns are regular for gender, but note las matemáticas and las ciencias are always plural in Spanish, unlike the English singular 'maths' and 'science'.",
         ],
       },
@@ -2007,8 +2007,8 @@ export const SPANISH: Record<string, TopicContent> = {
         detail: "Hago is the sole irregular form of hacer — haces, hace, hacemos, hacéis and hacen all follow the completely regular -er pattern, so don't over-correct forms that are already right.",
       },
       {
-        tip: "Location is always estar, with no exceptions, even for fixed things like cities and countries.",
-        detail: "Madrid está en España is correct; Madrid es en España is a very common but always-wrong error, because location uses estar regardless of whether the thing described ever moves.",
+        tip: "Location of people, places and things is always estar, even for fixed things like cities.",
+        detail: "Madrid está en España is correct; Madrid es en España is a very common but always-wrong error, because location uses estar whether or not the thing ever moves. The one exception is where an EVENT takes place, which uses ser: La fiesta es en mi casa.",
       },
       {
         tip: "Attach reflexive pronouns to an infinitive after querer, poder or ir a for a more natural, higher-level style.",
@@ -2308,7 +2308,7 @@ export const SPANISH: Record<string, TopicContent> = {
       },
       {
         wrong: "Location can use either ser or estar depending on how permanent the place is.",
-        right: "Location always uses estar with no exceptions, even for something entirely fixed like a country's location: Madrid está en España, never Madrid es en España.",
+        right: "Where a person, place or thing is always uses estar, even something entirely fixed: Madrid está en España, never Madrid es en España. (Only events use ser: El concierto es en Madrid.)",
       },
     ],
   },
@@ -2373,7 +2373,7 @@ export const SPANISH: Record<string, TopicContent> = {
     examTips: [
       {
         tip: "Use mejor/peor instead of más bueno/más malo.",
-        detail: "Mejor and peor are the correct irregular comparatives for 'better' and 'worse' — más bueno and más malo are common learner errors that don't exist in standard Spanish.",
+        detail: "Mejor and peor are the correct irregular comparatives for 'better' and 'worse' — using más bueno and más malo to mean 'better' and 'worse' is a common learner error.",
       },
       {
         tip: "Keep the second verb in ir a + infinitive constructions unconjugated.",
@@ -2674,7 +2674,7 @@ export const SPANISH: Record<string, TopicContent> = {
       },
       {
         wrong: "'Better' and 'worse' are formed with más bueno and más malo, following the regular comparative pattern.",
-        right: "Mejor and peor are irregular comparative forms used instead of más bueno/más malo, which don't exist in standard Spanish.",
+        right: "Mejor and peor are irregular comparative forms. Más bueno/más malo are wrong when you mean 'better' or 'worse'.",
       },
       {
         wrong: "Tan...como and más...que both simply mean 'more than' with slightly different wording.",
@@ -2697,7 +2697,7 @@ export const SPANISH: Record<string, TopicContent> = {
           "El Día de los Muertos (Day of the Dead) is celebrated mainly in Mexico on 1st–2nd November, honouring dead relatives with ofrendas (altars/offerings) rather than mourning them.",
           "La Navidad (Christmas) in Spanish-speaking countries often centres on Nochebuena (Christmas Eve) as the main celebration, with presents traditionally arriving on 6th January, el Día de Reyes (Three Kings' Day).",
           "La Semana Santa (Holy Week/Easter Week) is a major religious festival, especially famous for its solemn street processions in cities like Sevilla.",
-          "Las Fallas is a Valencian festival in March featuring giant sculptures (fallas) that are paraded and then ceremonially burned on the final night.",
+          "Las Fallas is a Valencian festival in March featuring giant sculptures (fallas) that are put up in the streets and squares and then ceremonially burned on the final night, 19th March.",
         ],
       },
       {
@@ -2734,7 +2734,7 @@ export const SPANISH: Record<string, TopicContent> = {
       { term: "la Nochebuena", definition: "Christmas Eve — the main Christmas celebration in many Spanish-speaking countries." },
       { term: "el Día de Reyes", definition: "Three Kings' Day (6th January) — when presents are traditionally given in Spain." },
       { term: "la Semana Santa", definition: "Holy Week — the week before Easter, marked by religious processions." },
-      { term: "las Fallas", definition: "A Valencian festival with giant sculptures that are paraded and burned in March." },
+      { term: "las Fallas", definition: "A Valencian festival with giant sculptures that stand in the streets and are burned on 19th March." },
       { term: "disfrazarse", definition: "To dress up / wear a costume — reflexive verb." },
       { term: "el desfile", definition: "Parade — a common feature of many Spanish and Latin American festivals." },
       { term: "los fuegos artificiales", definition: "Fireworks — always plural in Spanish." },
@@ -2773,7 +2773,7 @@ export const SPANISH: Record<string, TopicContent> = {
     practice: [
       {
         question: "Translate into English: 'A diferencia del Reino Unido, en México se celebra el Día de los Muertos con ofrendas.'",
-        accept: ["unlike the united kingdom, in mexico the day of the dead is celebrated with offerings/altars"],
+        accept: ["unlike the united kingdom, in mexico the day of the dead is celebrated with offerings", "unlike the united kingdom, in mexico the day of the dead is celebrated with altars", "unlike the uk, in mexico the day of the dead is celebrated with offerings", "unlike in the uk, in mexico the day of the dead is celebrated with offerings", "unlike the uk, in mexico they celebrate the day of the dead with offerings"],
         answer: "Unlike the United Kingdom, in Mexico the Day of the Dead is celebrated with offerings/altars — a diferencia de introduces the contrast between the two countries' customs.",
       },
       {
@@ -3449,7 +3449,7 @@ export const SPANISH: Record<string, TopicContent> = {
       {
         heading: "Booking and asking at a hotel or station",
         points: [
-          "Quisiera reservar una habitación (I would like to book a room) uses quisiera, a polite conditional form more formal than quiero.",
+          "Quisiera reservar una habitación (I would like to book a room) uses quisiera, a polite form of querer that is more formal than quiero.",
           "Una habitación individual/doble (a single/double room) and con baño/con vista al mar (with a bathroom/with a sea view) are common hotel-booking details.",
           "¿A qué hora sale/llega el tren? (What time does the train leave/arrive?) is a key question for station situations.",
           "¿Hay descuento para estudiantes? (Is there a discount for students?) is a useful practical question in booking situations.",
@@ -3478,7 +3478,7 @@ export const SPANISH: Record<string, TopicContent> = {
       { term: "el avión", definition: "Plane — ir en avión means 'to go by plane'." },
       { term: "el billete", definition: "Ticket — in Latin America often el boleto instead." },
       { term: "la habitación individual/doble", definition: "Single/double room — key hotel-booking vocabulary." },
-      { term: "quisiera", definition: "I would like — a polite conditional form of querer, more formal than quiero, common when booking or ordering." },
+      { term: "quisiera", definition: "I would like — a polite form of querer, more formal than quiero, common when booking or ordering. (Grammatically it is an imperfect subjunctive, but at GCSE just learn it as a set word.)" },
       { term: "fui", definition: "I went / I was — the shared irregular preterite yo form of both ir and ser; context decides the meaning." },
       { term: "hice", definition: "I did / I made — the irregular preterite yo form of hacer." },
       { term: "visité", definition: "I visited — the regular preterite yo form of the -ar verb visitar." },
@@ -3550,7 +3550,7 @@ export const SPANISH: Record<string, TopicContent> = {
       },
       {
         question: "Which form correctly means 'I would like' in a polite booking request?",
-        choices: ["quisiera", "quiero", "querría", "quise"],
+        choices: ["quisiera", "quiero", "querré", "quise"],
         accept: ["quisiera"],
         answer: "Quisiera is the standard polite form used for requests like booking a room, more formal and softer than the direct quiero.",
       },
@@ -3840,7 +3840,7 @@ export const SPANISH: Record<string, TopicContent> = {
       {
         heading: "Quantities, partitives and polite requests",
         points: [
-          "Un poco de (a little of), mucho/a (a lot of) and demasiado/a (too much of) all combine with 'de' + food noun to express quantity: un poco de sal.",
+          "Un poco de (a little of) needs 'de' before the food: un poco de sal. Mucho/a (a lot of) and demasiado/a (too much) go straight before the noun with no 'de', and agree with it: mucho pan, demasiada sal.",
           "Un kilo de, una botella de, una ración de (a kilo of, a bottle of, a portion of) are common shopping/ordering quantity phrases.",
           "Quisiera + noun or quisiera + infinitive is the standard polite way to order: Quisiera el pollo, por favor.",
           "¿Me puede traer...? (Can you bring me...?) is the polite formal request form, using usted's form of poder (puede) rather than the tú form.",
@@ -3855,9 +3855,9 @@ export const SPANISH: Record<string, TopicContent> = {
       { term: "sabroso/a", definition: "Tasty — a common positive opinion adjective for food." },
       { term: "soso/a", definition: "Bland, tasteless — a common negative opinion adjective for food." },
       { term: "tener hambre / tener sed", definition: "To be hungry / to be thirsty — uses tener, not ser or estar, like age." },
-      { term: "la cuenta", definition: "The bill (in a restaurant) — false friend warning: not 'the count/account' in the everyday English sense here." },
+      { term: "la cuenta", definition: "The bill (in a restaurant) — in other contexts la cuenta can also mean an account, e.g. a bank account." },
       { term: "de primero / de segundo / de postre", definition: "For starter / for main course / for dessert — structures a restaurant order." },
-      { term: "quisiera", definition: "I would like — polite conditional form of querer, standard for ordering food." },
+      { term: "quisiera", definition: "I would like — a polite form of querer, standard for ordering food." },
       { term: "¿me puede traer...?", definition: "Can you bring me...? — polite formal request using usted's form of poder." },
       { term: "un poco de", definition: "A little of — combines with 'de' before a food noun, e.g. un poco de sal." },
       { term: "una ración de", definition: "A portion/serving of." },
@@ -4174,7 +4174,7 @@ export const SPANISH: Record<string, TopicContent> = {
       },
       {
         wrong: "Quiero and quisiera are simply two spellings of the same word with no difference in meaning.",
-        right: "Quisiera is a distinct, more polite conditional form used for requests, while quiero is more direct — using quisiera when ordering shows a more natural, higher register in speaking and role-play tasks.",
+        right: "Quisiera is a distinct, more polite form used for requests, while quiero is more direct — using quisiera when ordering shows a more natural, higher register in speaking and role-play tasks.",
       },
     ],
   },
@@ -4310,7 +4310,7 @@ export const SPANISH: Record<string, TopicContent> = {
         question: "Which verb form correctly completes: 'El año que viene, ellos ____ a la universidad.' (ir, simple future)",
         choices: ["irán", "van", "fueron", "iban"],
         accept: ["irán"],
-        answer: "Irán is the irregular simple future third-person plural form of ir, correctly used with el año que viene (next year) for a future prediction.",
+        answer: "Irán is the simple future third-person plural form of ir (regular in this tense: ir + -án), correctly used with el año que viene (next year) for a future prediction.",
       },
       {
         question: "Which tense uses 'haber' plus a past participle?",
@@ -4565,8 +4565,8 @@ export const SPANISH: Record<string, TopicContent> = {
         points: [
           "La educación secundaria obligatoria (ESO) runs from age 12 to 16 in Spain, roughly comparable to UK Key Stage 3 and GCSE years combined.",
           "After ESO, students choose el bachillerato (an academic two-year course leading to university) or la formación profesional (vocational training).",
-          "La selectividad/la EBAU is the Spanish university entrance exam, roughly comparable to the role A-levels play for UK university admission.",
-          "El colegio usually refers to a primary school, while el instituto refers to a secondary school — using colegio for a secondary school is a common but incorrect assumption.",
+          "La selectividad is the everyday name for the Spanish university entrance exam. Its official name is la PAU (it was called la EBAU or la EvAU until 2024). It is roughly comparable to the role A-levels play for UK university admission.",
+          "El colegio usually refers to a primary school, while el instituto refers to a secondary school — although some colegios, often private ones, also teach secondary pupils, instituto is the safe word for a state secondary school.",
         ],
       },
       {
@@ -5014,7 +5014,7 @@ export const SPANISH: Record<string, TopicContent> = {
     practice: [
       {
         question: "Translate into English: 'Después de terminar el bachillerato, me gustaría estudiar una carrera de medicina.'",
-        accept: ["after finishing sixth form, i would like to study a medicine degree", "after finishing sixth form/a-levels, i'd like to study a medicine degree"],
+        accept: ["after finishing sixth form, i would like to study a medicine degree", "after finishing sixth form, i'd like to study a medicine degree", "after finishing the bachillerato, i would like to study a medicine degree", "after finishing the bachillerato, i would like to study medicine", "after finishing sixth form, i would like to study medicine", "after finishing a-levels, i would like to study medicine"],
         answer: "After finishing sixth form (bachillerato), I would like to study a medicine degree — después de + infinitive sequences the plan, and me gustaría expresses the intention tentatively.",
       },
       {
@@ -5690,7 +5690,7 @@ export const SPANISH: Record<string, TopicContent> = {
         heading: "Personal quality adjectives",
         points: [
           "Generoso/a (generous), solidario/a (supportive/showing solidarity), comprometido/a (committed) and paciente (patient) are strong adjectives for volunteering and personal-quality contexts.",
-          "Fiable (reliable) and responsable (responsible) don't change for gender, ending in -e and -e respectively, unlike generoso/a.",
+          "Fiable (reliable) and responsable (responsible) don't change for gender because they both end in -e, unlike generoso/a.",
           "Ser buena persona (to be a good person) is a common general set phrase, using ser because it describes a lasting character trait.",
           "Comprensivo/a (understanding) is a useful adjective when describing personal qualities relevant to helping others.",
         ],
@@ -5773,8 +5773,8 @@ export const SPANISH: Record<string, TopicContent> = {
       },
       {
         question: "Complete with the correct form of deber: 'Todos ____ ayudar a los demás cuando podemos.'",
-        accept: ["deben", "debemos"],
-        answer: "Deben (they/you all should) or debemos (we should) both work grammatically depending on intended subject — deber expresses a softer moral obligation than tener que.",
+        accept: ["debemos"],
+        answer: "Debemos (we should) — podemos at the end shows the subject is 'we all', so deber must match it. Deber expresses a softer moral obligation than tener que.",
       },
       {
         question: "Complete with the correct form of ser: 'Mi hermana ____ muy generosa y solidaria.'",
@@ -5818,7 +5818,7 @@ export const SPANISH: Record<string, TopicContent> = {
       },
       {
         question: "Translate into Spanish: 'I am committed to helping others because I am a good person.'",
-        accept: ["estoy comprometido/a a ayudar a los demás porque soy buena persona", "soy comprometido/a a ayudar a los demás porque soy buena persona"],
+        accept: ["estoy comprometido a ayudar a los demás porque soy buena persona", "estoy comprometida a ayudar a los demás porque soy buena persona", "estoy comprometido/a a ayudar a los demás porque soy buena persona", "estoy comprometido a ayudar a los demás porque soy una buena persona", "estoy comprometida a ayudar a los demás porque soy una buena persona"],
         answer: "Estoy comprometido/a a ayudar a los demás porque soy buena persona — comprometido/a agrees with the speaker's gender, and buena persona uses ser as it describes lasting character.",
       },
       {
@@ -6472,9 +6472,9 @@ export const SPANISH: Record<string, TopicContent> = {
       {
         heading: "Grammar recap: simple subjunctive-flavoured opinion phrases",
         points: [
-          "Es importante que... and es necesario que... (it's important/necessary that...) are fixed opinion phrases that trigger the subjunctive mood in the following clause at a higher level, but can be safely used at GCSE with a simple following infinitive instead: Es importante reciclar.",
+          "Es importante and es necesario (it's important/necessary to...) are followed by an infinitive, with no que: Es importante reciclar. If you add que, the next verb must be subjunctive: Es importante que reciclemos (it's important that we recycle).",
           "Aunque (although) is a useful connective for adding a contrasting idea within one sentence: Aunque me gusta la tecnología, también tiene desventajas.",
-          "Ojalá (I wish/hopefully) is a common set phrase expressing a hope, useful for varied, natural-sounding opinions without needing to master full subjunctive conjugation.",
+          "Ojalá (I hope/hopefully) expresses a hope. On its own it means 'I hope so'; if a verb follows, that verb is subjunctive: Ojalá haga sol (I hope it's sunny).",
           "These phrases are worth learning as fixed chunks for GCSE — recognising and using them correctly earns credit for range of language, even without a deep technical understanding of the subjunctive mood itself.",
         ],
       },
@@ -6488,9 +6488,9 @@ export const SPANISH: Record<string, TopicContent> = {
       { term: "era / eran", definition: "Was / were — irregular imperfect forms of ser, used for description in the past, e.g. Era muy tímido de pequeño." },
       { term: "había", definition: "There was / there were — the imperfect form of hay, invariable for singular and plural, used for past description." },
       { term: "jugaba", definition: "I used to play / I was playing — regular imperfect yo form of jugar, describing a repeated or ongoing past action." },
-      { term: "es importante que", definition: "It's important that — fixed opinion phrase; safely followed by a simple infinitive at GCSE level, e.g. es importante reciclar." },
+      { term: "es importante + infinitive", definition: "It's important to... — followed straight away by an infinitive, with no que: es importante reciclar." },
       { term: "aunque", definition: "Although — connective introducing a contrasting idea within one sentence." },
-      { term: "ojalá", definition: "I wish / hopefully — a common set phrase expressing a hope." },
+      { term: "ojalá", definition: "I hope / hopefully — expresses a hope. A verb after it is subjunctive: ojalá haga sol." },
       { term: "un cognado", definition: "A cognate — a word that looks similar in Spanish and English (e.g. información, importante), useful for guessing meaning in a reading text." },
     ],
     examTips: [
@@ -6511,8 +6511,8 @@ export const SPANISH: Record<string, TopicContent> = {
         detail: "Cuando era pequeño, vivía en Madrid, pero un día nos mudamos a Barcelona mixes the imperfect for ongoing background description with the preterite for the one-off event of moving.",
       },
       {
-        tip: "Treat 'es importante que' and similar phrases as fixed chunks, not something to fully conjugate at GCSE.",
-        detail: "Es importante reciclar (using a simple infinitive) is a safe, correct GCSE-level way to use this phrase, without needing to master the full subjunctive mood that would technically follow 'que' at a higher level.",
+        tip: "Use es importante + infinitive, and leave out the que.",
+        detail: "Es importante reciclar is correct and safe. 'Es importante que reciclar' is always wrong: after que you need the subjunctive (es importante que reciclemos).",
       },
       {
         tip: "Plan your extended answer's structure before writing, not while writing.",
@@ -6582,7 +6582,7 @@ export const SPANISH: Record<string, TopicContent> = {
       },
       {
         question: "Translate into Spanish: 'Last year I went to Spain, but when I was young I used to go to France every summer.'",
-        accept: ["el año pasado fui a españa, pero cuando era joven iba a francia cada verano", "el año pasado fui a españa, pero cuando era pequeño/a iba a francia cada verano"],
+        accept: ["el año pasado fui a españa, pero cuando era joven iba a francia cada verano", "el año pasado fui a españa, pero cuando era pequeño iba a francia cada verano", "el año pasado fui a españa, pero cuando era pequeña iba a francia cada verano", "el año pasado fui a españa, pero cuando era joven iba a francia todos los veranos", "el año pasado fui a españa, pero cuando era pequeño iba a francia todos los veranos", "el año pasado fui a españa, pero cuando era pequeña iba a francia todos los veranos"],
         answer: "El año pasado fui a España, pero cuando era joven iba a Francia cada verano — fui is preterite for the single completed trip, while era and iba are imperfect for the repeated childhood habit.",
       },
       {
@@ -6795,8 +6795,8 @@ export const SPANISH: Record<string, TopicContent> = {
         right: "They serve different purposes — the preterite marks a single completed action (fui, comí), while the imperfect describes ongoing, repeated or background actions and states (iba, comía, era) — mixing them up changes the shade of meaning in a past-tense narrative.",
       },
       {
-        wrong: "Es importante que and similar phrases require full subjunctive conjugation to be used correctly at GCSE.",
-        right: "At GCSE level, these phrases can be safely and correctly followed by a simple infinitive (es importante reciclar) without needing to master the full subjunctive mood, which is typically only required at a higher level of study.",
+        wrong: "You can write 'es importante que' followed by an infinitive.",
+        right: "Drop the que before an infinitive: es importante reciclar. With que, the verb must be subjunctive: es importante que reciclemos. The infinitive version is the safe one at GCSE.",
       },
       {
         wrong: "Command words like describe, compara and da tu opinión are just stylistic variety and don't actually change what kind of answer is expected.",

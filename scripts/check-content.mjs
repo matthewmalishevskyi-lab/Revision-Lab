@@ -1128,6 +1128,8 @@ try {
       ["biology", /circular and radial muscles of the iris, which contract/i, "in bright light the circular muscles contract while the radial ones relax"],
       ["biology", /practicals in any paper|examined in any paper/i, "each practical sits in the paper that covers its topic"],
       ["biology", /pollen or ovule/i, "the female gamete is the egg cell inside the ovule"],
+      ["spanish", /que and similar phrases as fixed|followed by a simple infinitive at GCSE|EBAU is the Spanish/i, "es importante que needs a subjunctive; the exam is now the PAU"],
+      ["spanish", /demasiado\/a \(too much of\) all combine|that are paraded and/i, "mucho and demasiado take no de; the fallas stand in the streets"],
       ["physical-education", /tidal volume is[^.]*at rest\./i, "tidal volume is per breath, at rest or not — that is why it can rise in exercise"],
     ];
     for (const [subject, pattern, right] of RETIRED) {
@@ -1155,6 +1157,9 @@ try {
       ["physics/momentum-and-work", /^MOMENTUM = |^Crumple zones/],
       ["physics/magnetism-and-electromagnetism", /^FLEMING|^The transformer equation/],
     ];
+    // Two right answers in one multiple choice: querría also means "I would like".
+    for (const q of TOPIC_CONTENT["spanish/holidays-and-travel"]?.practice ?? [])
+      expect(!(q.choices?.includes("quisiera") && q.choices.includes("querría")), "quisiera and querría are both right — do not offer both");
     // Biology keeps its Higher points inside mixed blocks, so guard the questions.
     const HT_QUESTIONS = [
       ["biology/hormones-and-homeostasis", /\bTSH\b|\bglucagon make|RAISES blood glucose|on the kidneys to control the water/],
