@@ -1124,6 +1124,10 @@ try {
       ["physics", /must still be recalled from memory/i, "the full equation sheet is given in the exam"],
       ["physics", /in either paper/i, "each practical sits in the paper that covers its topic"],
       ["chemistry", /in either paper/i, "each practical sits in the paper that covers its topic"],
+      ["biology", /breaks starch into maltose and then glucose/i, "amylase stops at maltose; another carbohydrase makes the glucose"],
+      ["biology", /circular and radial muscles of the iris, which contract/i, "in bright light the circular muscles contract while the radial ones relax"],
+      ["biology", /practicals in any paper|examined in any paper/i, "each practical sits in the paper that covers its topic"],
+      ["biology", /pollen or ovule/i, "the female gamete is the egg cell inside the ovule"],
       ["physical-education", /tidal volume is[^.]*at rest\./i, "tidal volume is per breath, at rest or not — that is why it can rise in exercise"],
     ];
     for (const [subject, pattern, right] of RETIRED) {
@@ -1151,6 +1155,18 @@ try {
       ["physics/momentum-and-work", /^MOMENTUM = |^Crumple zones/],
       ["physics/magnetism-and-electromagnetism", /^FLEMING|^The transformer equation/],
     ];
+    // Biology keeps its Higher points inside mixed blocks, so guard the questions.
+    const HT_QUESTIONS = [
+      ["biology/hormones-and-homeostasis", /\bTSH\b|\bglucagon make|RAISES blood glucose|on the kidneys to control the water/],
+      ["biology/dna-and-reproduction", /base (always )?pairs with|complementary strand/i],
+      ["biology/respiration", /oxygen debt|lactic acid (converted )?(from the muscles|back into glucose)/i],
+      ["biology/photosynthesis", /inverse square|Doubling the distance/i],
+    ];
+    for (const [key, pattern] of HT_QUESTIONS) {
+      const qs = (TOPIC_CONTENT[key]?.practice ?? []).filter((q) => pattern.test(q.question));
+      expect(qs.length > 0, `${key}: no question matches ${pattern} — update this check if it was reworded`);
+      for (const q of qs) expect(q.higherOnly === true, `${key}: "${q.question.slice(0, 70)}" is Higher tier only and has no badge`);
+    }
     for (const [key, pattern] of HT) {
       const blocks = (TOPIC_CONTENT[key]?.keyFacts ?? []).filter((b) => b.points.some((p) => pattern.test(p)));
       expect(blocks.length > 0, `${key}: no key fact matches ${pattern} — has it been removed or reworded?`);

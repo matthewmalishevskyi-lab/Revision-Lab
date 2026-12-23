@@ -2489,7 +2489,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         accept: [
           "Amylase",
         ],
-        answer: "Amylase breaks starch into maltose and then glucose. Protease works on proteins and lipase on lipids.",
+        answer: "Amylase breaks starch into maltose, and another carbohydrase then breaks maltose into glucose. Protease works on proteins and lipase on lipids.",
       },
       {
         question: "What are proteins broken down into?",
@@ -6116,7 +6116,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
       },
       {
         question:
-          "A lamp is moved from 10 cm to 20 cm from some pondweed. Using the inverse square law, what happens to the light intensity?",
+          "(Higher tier) A lamp is moved from 10 cm to 20 cm from some pondweed. Using the inverse square law, what happens to the light intensity?",
         steps: [
           "Light intensity is proportional to 1 ÷ d².",
           "At 10 cm: 1 ÷ 10² = 1 ÷ 100.",
@@ -6276,7 +6276,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "Chloroplasts contain chlorophyll, which absorbs light. Root cells have none, which is why roots cannot photosynthesise.",
       },
       {
-        question: "Doubling the distance of a lamp from a plant changes the light intensity by a factor of:",
+        question: "Doubling the distance of a lamp from a plant changes the light intensity by a factor of:", higherOnly: true,
         choices: [
           "One quarter",
           "One half",
@@ -6336,7 +6336,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "Photosynthesis makes only glucose. Everything else — starch, cellulose, amino acids, oils — is built from it afterwards, and oils are chosen for seeds because they store the most energy per gram.",
       },
       {
-        question: "A grower's paraffin heater costs £4,000 a year to run and raises the value of the crop by £3,200 a year. State whether the grower should keep using it.",
+        question: "A grower's paraffin heater costs £4,000 a year to run and raises the value of the crop by £3,200 a year. State whether the grower should keep using it.", higherOnly: true,
         accept: [
           "no",
           "no they should not",
@@ -6760,7 +6760,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
           "It is endothermic: light energy is taken IN. Nothing makes energy — photosynthesis transfers it into chemical stores in glucose.",
       },
       {
-        wrong: "Doubling the distance of a lamp halves the light intensity.",
+        wrong: "(Higher tier) Doubling the distance of a lamp halves the light intensity.",
         right:
           "It quarters it. Intensity follows an inverse SQUARE law, so the effect of moving a lamp is much larger than students expect.",
       },
@@ -6858,7 +6858,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
           "Muscle gives lactic acid; yeast and plants give ethanol and carbon dioxide. Swapping them is the commonest error here.",
       },
       {
-        tip: "Explain oxygen debt through the LIVER",
+        tip: "Higher tier: explain oxygen debt through the LIVER",
         detail:
           "Lactic acid is carried in the blood to the liver, where it is converted back to glucose. That detail lifts an answer into the top band.",
       },
@@ -6917,13 +6917,13 @@ export const BIOLOGY: Record<string, TopicContent> = {
           "Aerobic. Anaerobic respiration breaks glucose down only partly, so much of the energy is left locked in the lactic acid or ethanol.",
       },
       {
-        question: "What is the extra oxygen needed after exercise called?",
+        question: "What is the extra oxygen needed after exercise called?", higherOnly: true,
         accept: ["oxygen debt", "the oxygen debt", "epoc"],
         answer:
           "Oxygen debt. It is why you keep breathing hard after you stop — the body is still working to break down accumulated lactic acid.",
       },
       {
-        question: "Which organ converts lactic acid back into glucose?",
+        question: "Which organ converts lactic acid back into glucose?", higherOnly: true,
         accept: ["liver", "the liver"],
         answer:
           "The liver. Blood carries the lactic acid there from the muscles, which is a detail that lifts an oxygen debt answer into the top band.",
@@ -6959,7 +6959,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
           "False. Breathing moves air into and out of the lungs; respiration is a chemical reaction happening inside every cell. Confusing them is a very common error.",
       },
       {
-        question: "Explain why your breathing rate stays high for a while after you stop exercising. Write two or three sentences.",
+        question: "Explain why your breathing rate stays high for a while after you stop exercising. Write two or three sentences.", higherOnly: true,
         answer:
           "During hard exercise the muscles respire anaerobically because oxygen cannot be delivered fast enough, and lactic acid builds up. Once you stop, that lactic acid still has to be broken down, and doing so requires oxygen — this is the oxygen debt. Breathing therefore stays fast and deep until enough extra oxygen has been taken in, and the blood carries the lactic acid to the liver where it is converted back into glucose. Mark this one yourself: the oxygen debt and the liver are both worth credit.",
       },
@@ -7008,7 +7008,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "Plants respire constantly too. In daylight photosynthesis simply outpaces it, which is why they appear to release oxygen.",
       },
       {
-        question: "What is meant by oxygen debt?",
+        question: "What is meant by oxygen debt?", higherOnly: true,
         choices: [
           "The extra oxygen needed after exercise to break down lactic acid",
           "Oxygen lost through the skin",
@@ -7099,7 +7099,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "Getting one twentieth of the energy per gram means needing twenty times the glucose: 0.9 × 20 = 18 g a minute. Glucose is only partly broken down without oxygen, which is why a sprint cannot be kept up for long.",
       },
       {
-        question: "After a sprint, a runner's oxygen uptake is 1.2 dm³ per minute for 6 minutes, against a resting rate of 0.8 dm³ per minute. Calculate the oxygen debt in dm³.",
+        question: "After a sprint, a runner's oxygen uptake is 1.2 dm³ per minute for 6 minutes, against a resting rate of 0.8 dm³ per minute. Calculate the oxygen debt in dm³.", higherOnly: true,
         accept: [
           "2.4",
         ],
@@ -7126,7 +7126,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "During a sprint the heart and lungs cannot deliver oxygen to the leg muscles fast enough for aerobic respiration to keep up with demand. Anaerobic respiration needs no oxygen at all, so it can supply energy immediately and keep the muscles contracting. The cost is that much less energy is released per gram of glucose and lactic acid builds up, causing fatigue — so it buys speed for a short time, not endurance. (Mark this one yourself.)",
       },
       {
-        question: "Explain why a trained athlete recovers from a hard sprint faster than an untrained person.",
+        question: "Explain why a trained athlete recovers from a hard sprint faster than an untrained person.", higherOnly: true,
         answer: "Recovery means repaying the oxygen debt: getting enough oxygen to the liver to convert the accumulated lactic acid back into glucose. A trained athlete has a larger, stronger heart and greater lung capacity, so they deliver more oxygen per minute and clear the lactic acid sooner. They also respire aerobically for longer before switching to anaerobic respiration, so less lactic acid builds up in the first place. (Mark this one yourself.)",
       },
       {
@@ -7229,7 +7229,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "Amino acids — joining small molecules into larger ones needs energy released by respiration.",
       },
       {
-        question: "What carries lactic acid from the muscles to the liver?",
+        question: "What carries lactic acid from the muscles to the liver?", higherOnly: true,
         choices: [
           "Nerves",
           "Blood",
@@ -7882,7 +7882,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
       },
       {
         question: "Explain the difference between a receptor and an effector, using the pupil reflex as your example.",
-        answer: "A receptor detects a stimulus, and in the pupil reflex those are the light receptors in the retina picking up a sudden increase in brightness. An effector carries out the response, and here they are the circular and radial muscles of the iris, which contract to make the pupil smaller. Between the two sit the sensory neurone, the CNS and the motor neurone, so receptor and effector are the two ends of the pathway rather than two names for the same thing. (Mark this one yourself.)",
+        answer: "A receptor detects a stimulus, and in the pupil reflex those are the light receptors in the retina picking up a sudden increase in brightness. An effector carries out the response, and here they are the muscles of the iris: the circular muscles contract while the radial muscles relax, which makes the pupil smaller. Between the two sit the sensory neurone, the CNS and the motor neurone, so receptor and effector are the two ends of the pathway rather than two names for the same thing. (Mark this one yourself.)",
       },
       {
         question: "Which neurone carries impulses from the CNS to an effector?",
@@ -8253,8 +8253,8 @@ export const BIOLOGY: Record<string, TopicContent> = {
         points: [
           "The PITUITARY is the 'master gland' — it releases hormones that control other glands.",
           "The PANCREAS releases insulin and glucagon, controlling blood glucose.",
-          "The THYROID releases thyroxine, which controls the metabolic rate.",
-          "The ADRENAL glands release adrenaline, preparing the body for 'fight or flight'.",
+          "The THYROID releases thyroxine. (Higher tier: it controls the metabolic rate.)",
+          "The ADRENAL glands release adrenaline. (Higher tier: it prepares the body for 'fight or flight'.)",
           "The OVARIES release oestrogen; the TESTES release testosterone.",
         ],
       },
@@ -8329,7 +8329,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
           "Level falls → hormone released → level rises → hormone release inhibited. Both halves are needed. Foundation students can skip this.",
       },
       {
-        tip: "Adrenaline is not negative feedback",
+        tip: "Higher tier: adrenaline is not negative feedback",
         detail:
           "It is released in response to a threat, not to correct a level. Questions offer it as a trap in feedback questions.",
       },
@@ -8366,7 +8366,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
           "Insulin. It causes liver and muscle cells to take glucose in and store it as glycogen, which brings the blood concentration down.",
       },
       {
-        question: "Which hormone RAISES blood glucose concentration?",
+        question: "Which hormone RAISES blood glucose concentration?", higherOnly: true,
         accept: ["glucagon"],
         answer:
           "Glucagon. It makes the liver convert stored glycogen back into glucose. Note the spelling — glucaGON is the hormone, glycoGEN the store.",
@@ -8390,13 +8390,13 @@ export const BIOLOGY: Record<string, TopicContent> = {
           "Type 2. Obesity is a major risk factor, and it is usually treated first with a controlled diet and more exercise.",
       },
       {
-        question: "Which hormone is released by the adrenal glands in response to fear or stress?",
+        question: "Which hormone is released by the adrenal glands in response to fear or stress?", higherOnly: true,
         accept: ["adrenaline", "adrenalin", "epinephrine"],
         answer:
           "Adrenaline. It raises heart rate and delivers more oxygen and glucose to the muscles and brain — the 'fight or flight' response.",
       },
       {
-        question: "Which hormone from the thyroid controls the basal metabolic rate?",
+        question: "Which hormone from the thyroid controls the basal metabolic rate?", higherOnly: true,
         accept: ["thyroxine", "thyroxin"],
         answer:
           "Thyroxine. Its level is held steady by negative feedback involving TSH from the pituitary, which is Higher tier content.",
@@ -8432,7 +8432,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
           "The nervous system sends electrical impulses along neurones, so responses are very fast, act on a precise target, and last only a short time — useful for reacting to immediate danger. The endocrine system releases hormones into the blood, so they travel more slowly, reach many organs rather than one precise spot, and their effects last far longer — better suited to processes such as growth or the menstrual cycle. Both use the same basic structure of receptor, coordination centre and effector. Mark this one yourself: speed, duration and how targeted each is are the three comparisons worth making.",
       },
       {
-        question: "Which hormone prepares the body for action by raising heart rate and breathing rate?",
+        question: "Which hormone prepares the body for action by raising heart rate and breathing rate?", higherOnly: true,
         choices: [
           "Adrenaline",
           "Insulin",
@@ -8497,7 +8497,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "Type 1 is usually treated with insulin injections. Type 2 is where cells stop responding properly to insulin, and is often managed by diet and exercise.",
       },
       {
-        question: "A person's blood glucose falls to 3.2 mmol/dm³ four hours after eating. Name the organ that converts its stored glycogen back into glucose.",
+        question: "A person's blood glucose falls to 3.2 mmol/dm³ four hours after eating. Name the organ that converts its stored glycogen back into glucose.", higherOnly: true,
         accept: [
           "liver",
           "the liver",
@@ -8533,7 +8533,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "Thyroxine comes from the thyroid and sets the metabolic rate. Adrenaline is adrenal, insulin is pancreatic, testosterone comes from the testes and oestrogen from the ovaries.",
       },
       {
-        question: "A person is badly frightened. Name the gland that releases the hormone preparing them for fight or flight.",
+        question: "A person is badly frightened. Name the gland that releases the hormone preparing them for fight or flight.", higherOnly: true,
         accept: [
           "adrenal gland",
           "adrenal glands",
@@ -8544,7 +8544,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "The adrenal glands, sitting on top of the kidneys, release adrenaline. It raises heart rate and breathing rate so more oxygen and glucose reach the muscles.",
       },
       {
-        question: "Thyroxine sets the basal metabolic rate. State what happens to a person's metabolic rate if their thyroid gland produces too little of it.",
+        question: "Thyroxine sets the basal metabolic rate. State what happens to a person's metabolic rate if their thyroid gland produces too little of it.", higherOnly: true,
         accept: [
           "it decreases",
           "decreases",
@@ -8606,7 +8606,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         higherOnly: true,
       },
       {
-        question: "Adrenaline raises heart rate from 70 to 140 beats per minute and stroke volume from 70 cm³ to 105 cm³. Calculate how many times greater the cardiac output becomes.",
+        question: "Adrenaline raises heart rate from 70 to 140 beats per minute and stroke volume from 70 cm³ to 105 cm³. Calculate how many times greater the cardiac output becomes.", higherOnly: true,
         accept: [
           "3",
           "3 times",
@@ -8696,7 +8696,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "Take in glucose — and store it as glycogen, lowering the blood glucose concentration.",
       },
       {
-        question: "Glucagon makes the liver convert glycogen into:",
+        question: "Glucagon makes the liver convert glycogen into:", higherOnly: true,
         choices: [
           "Insulin",
           "Starch",
@@ -8748,7 +8748,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "Effectors — muscles or glands that bring about the response; receptors detect the change first.",
       },
       {
-        question: "What does adrenaline do to heart rate?",
+        question: "What does adrenaline do to heart rate?", higherOnly: true,
         choices: [
           "Decreases it",
           "Increases it",
@@ -8761,7 +8761,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "Increases it — adrenaline prepares the body for fight or flight, sending more oxygen and glucose to muscles.",
       },
       {
-        question: "Which pair of hormones controls blood glucose?",
+        question: "Which pair of hormones controls blood glucose?", higherOnly: true,
         choices: [
           "Insulin and glycogen",
           "Insulin and glucagon",
@@ -8906,7 +8906,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "Obesity is a major risk factor for Type 2 diabetes, where cells stop responding to insulin. Type 1 is different: the pancreas makes too little insulin.",
       },
       {
-        question: "Which hormone acts on the kidneys to control the water content of the blood?",
+        question: "Which hormone acts on the kidneys to control the water content of the blood?", higherOnly: true,
         choices: [
           "ADH",
           "FSH",
@@ -9775,7 +9775,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
           "A GENE is a small section of DNA that codes for a particular sequence of amino acids, making a specific protein.",
           "A CHROMOSOME is a long molecule of DNA carrying many genes.",
           "The GENOME is the entire genetic material of an organism.",
-          "DNA is made of four bases: A, T, C and G. A always pairs with T, and C always pairs with G.",
+          "DNA has four bases: A, T, C and G. (Higher tier on AQA: A always pairs with T, and C always pairs with G.)",
           "The order of bases determines the order of amino acids, and so which protein is made.",
         ],
       },
@@ -9823,7 +9823,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
       { term: "Genome", definition: "The entire genetic material of an organism." },
       { term: "Base", definition: "One of the four units of DNA — A, T, C or G — whose order carries the code." },
       { term: "Complementary base pairing", definition: "A always pairs with T, and C always pairs with G." },
-      { term: "Gamete", definition: "A sex cell — sperm or egg in animals, pollen or ovule in plants — with half the chromosomes." },
+      { term: "Gamete", definition: "A sex cell — sperm or egg in animals, pollen or an egg cell in flowering plants — with half the chromosomes." },
       { term: "Fertilisation", definition: "The fusion of two gametes, restoring the full number of chromosomes." },
       { term: "Meiosis", definition: "Cell division producing four genetically different gametes with half the chromosome number." },
       { term: "Mitosis", definition: "Cell division producing two genetically identical cells with the full chromosome number." },
@@ -9837,7 +9837,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
       {
         tip: "Learn the base pairs: A-T and C-G",
         detail:
-          "Two letters, two pairs, and a guaranteed mark. Do not write A with C — the pairing is fixed and examiners test it directly.",
+          "Two letters, two pairs, and an easy mark (Higher tier on AQA; both tiers on other boards). Do not write A with C — the pairing is fixed and examiners test it directly.",
       },
       {
         tip: "Meiosis: FOUR cells, HALF the chromosomes, all DIFFERENT",
@@ -9873,13 +9873,13 @@ export const BIOLOGY: Record<string, TopicContent> = {
           "A double helix — a twisted ladder. The two strands are held together by pairs of bases forming the rungs.",
       },
       {
-        question: "Which base always pairs with A in DNA?",
+        question: "Which base always pairs with A in DNA?", higherOnly: true,
         accept: ["t", "thymine"],
         answer:
-          "T (thymine). The other pair is C with G. These two pairings are fixed and are a reliable mark in every paper.",
+          "T (thymine). The other pair is C with G. These two pairings are fixed. On AQA they are Higher tier, Separate Biology content; other boards ask both tiers.",
       },
       {
-        question: "Which base always pairs with C in DNA?",
+        question: "Which base always pairs with C in DNA?", higherOnly: true,
         accept: ["g", "guanine"],
         answer:
           "G (guanine). A pairs with T, C pairs with G — that complementary pairing is what lets DNA copy itself exactly.",
@@ -9974,7 +9974,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "DNA is a polymer of two strands coiled into a double helix, held together by complementary base pairs.",
       },
       {
-        question: "In DNA, which base pairs with adenine?",
+        question: "In DNA, which base pairs with adenine?", higherOnly: true,
         choices: [
           "Thymine",
           "Guanine",
@@ -10026,7 +10026,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "Eukaryotes keep DNA in a nucleus as chromosomes. Prokaryotes have a single DNA loop free in the cytoplasm plus plasmids.",
       },
       {
-        question: "One strand of a DNA molecule reads TACGGA. Write the base sequence of the complementary strand.",
+        question: "One strand of a DNA molecule reads TACGGA. Write the base sequence of the complementary strand.", higherOnly: true,
         accept: [
           "atgcct",
         ],
@@ -10040,7 +10040,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "900 ÷ 3 = 300 amino acids. The order of those bases sets the order of the amino acids, and that order determines which protein is made.",
       },
       {
-        question: "Work out the percentage of thymine in a DNA sample that contains 20% adenine.",
+        question: "Work out the percentage of thymine in a DNA sample that contains 20% adenine.", higherOnly: true,
         accept: [
           "20",
           "20%",
@@ -10078,7 +10078,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "Fall = 2000 − 500 = £1500. 1500 ÷ 2000 × 100 = 75%. Falling costs are why genome sequencing has moved from a research project to something a hospital can order.",
       },
       {
-        question: "A DNA molecule contains 3,000 base pairs, and 30% of its bases are adenine. Calculate the number of cytosine bases it contains.",
+        question: "A DNA molecule contains 3,000 base pairs, and 30% of its bases are adenine. Calculate the number of cytosine bases it contains.", higherOnly: true,
         accept: [
           "1200",
         ],
@@ -10093,7 +10093,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "Each of the 23 chromosomes is an independent either-or choice, so the total is 2 × 2 × … twenty-three times, which is 2²³ = 8 388 608. That is before any mixing within chromosomes, which is why no two gametes are alike.",
       },
       {
-        question: "A single base is changed in the middle of a gene, so the protein made contains one different amino acid. Name the part of an enzyme that could be altered enough by this to stop it working.",
+        question: "A single base is changed in the middle of a gene, so the protein made contains one different amino acid. Name the part of an enzyme that could be altered enough by this to stop it working.", higherOnly: true,
         accept: [
           "the active site",
           "active site",
@@ -10122,7 +10122,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "At fertilisation two gametes fuse, so each must carry half a set for the new cell to end up with the normal 46. If gametes kept the full 46, the fertilised egg would have 92, the next generation 184, and the number would double every generation. The cell could not organise or copy that much DNA, so the offspring would not be viable — halving in meiosis is what keeps the species' chromosome number constant. (Mark this one yourself.)",
       },
       {
-        question: "Explain how the order of bases in a gene determines which protein a cell makes.",
+        question: "Explain how the order of bases in a gene determines which protein a cell makes.", higherOnly: true,
         answer: "The bases are read in groups of three, and each group codes for one particular amino acid. Working along the gene therefore gives a specific sequence of amino acids, which are joined together in that order by the ribosomes. The sequence determines how the chain folds into a three-dimensional shape, and that shape is what makes the protein a particular enzyme, hormone or structural protein rather than another. (Mark this one yourself.)",
       },
       {
@@ -10134,7 +10134,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "A gene is a short section of DNA coding for one sequence of amino acids, and so for one protein. A chromosome is a single very long DNA molecule carrying many genes along its length, and humans have 46 of them in each body cell. The genome is the whole lot — the entire genetic material of the organism, every chromosome and every gene on it. They are three different scales of the same molecule, not three different substances. (Mark this one yourself.)",
       },
       {
-        question: "Which base always pairs with G in DNA?",
+        question: "Which base always pairs with G in DNA?", higherOnly: true,
         choices: [
           "A",
           "T",
@@ -10147,7 +10147,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "C (cytosine), because in DNA C always pairs with G, and A always pairs with T.",
       },
       {
-        question: "A DNA strand reads ATG. What is the complementary strand?",
+        question: "A DNA strand reads ATG. What is the complementary strand?", higherOnly: true,
         choices: [
           "ATG",
           "GCA",
@@ -10514,6 +10514,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
           "Fill each box by combining the allele from its row and its column.",
           "Count the boxes to get the ratio of genotypes, then work out the phenotypes.",
           "Two heterozygous parents (Bb × Bb) give 3:1 dominant to recessive — the classic result.",
+          "On AQA, Foundation gives you a square to complete and read; Higher can ask you to draw the whole square yourself.",
           "A heterozygous crossed with a homozygous recessive (Bb × bb) gives 1:1.",
           "The result is a PROBABILITY, not a guarantee. Four children of Bb × Bb parents can all have the disorder.",
         ],
@@ -10846,11 +10847,13 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "The Punnett square gives FF, Ff, Ff, ff. Knowing the child is unaffected rules out ff, leaving three equally likely outcomes, of which two are carriers. So the probability is 2/3, not 1/2 — information about the phenotype changes the odds.",
       },
       {
-        question: "Cystic fibrosis is caused by a recessive allele f. Two carrier parents (Ff) have a child who does NOT have cystic fibrosis. Calculate the probability that this child is a carrier, as a fraction.",
+        question: "In a family tree, a mother and father both have polydactyly, which is caused by a dominant allele, but their daughter does not have it. State whether the mother is homozygous dominant, heterozygous or homozygous recessive.",
         accept: [
-          "2/3",
+          "heterozygous",
+          "she is heterozygous",
+          "the mother is heterozygous",
         ],
-        answer: "2/3. The cross Ff x Ff gives FF, Ff, Ff, ff in equal proportions. The child is known NOT to have the condition, so the ff quarter is ruled out and only three outcomes remain. Two of those three are carriers, so the probability is 2/3 — not 1/2, and not the 2/4 you would get before using the information given.",
+        answer: "Heterozygous. The daughter does not have polydactyly, so both of her alleles must be recessive, and she got one of them from her mother. The mother has polydactyly, so her other allele must be dominant. One of each makes her heterozygous. In a family tree, always start from the person with the recessive phenotype, because you know both of their alleles for certain.",
       },
       {
         question: "A cross using alleles B and b gives 400 offspring: 302 show the dominant phenotype and 98 the recessive. State whether each parent was homozygous or heterozygous.",
@@ -11545,7 +11548,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "A scar is caused entirely by what happened to the individual and is not coded for by any allele. The other four are determined by genes inherited at fertilisation.",
       },
       {
-        question: "A mutation changes a single base in a stretch of DNA that does not code for any protein. State the most likely effect on the organism's phenotype.",
+        question: "A mutation changes a single base in a stretch of DNA that does not code for any protein. State the most likely effect on the organism's phenotype.", higherOnly: true,
         accept: [
           "none",
           "no effect",
@@ -11629,7 +11632,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "The population is first split so the two groups can no longer interbreed, for example by a mountain range, a new river or being carried to an island. The two environments differ, so natural selection favours different characteristics in each group, and different alleles become common in each population. Mutations also accumulate independently in the two gene pools, and after enough generations the groups are so genetically different that even if reunited they cannot produce fertile offspring — at which point they are two species. (Mark this one yourself.)",
       },
       {
-        question: "Explain why most mutations make no difference to an organism.",
+        question: "Explain why most mutations make no difference to an organism.", higherOnly: true,
         answer: "Much of an organism's DNA does not code for protein at all, so a change there usually alters nothing. Even within a gene, several different base triplets can code for the same amino acid, so the protein often comes out identical, and a single changed amino acid far from the active or binding site frequently leaves the protein working normally. Only the small minority of mutations that change a protein's shape enough to change what it does can affect the phenotype, and rarer still is one that helps. (Mark this one yourself.)",
       },
       {
@@ -12152,7 +12155,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
           "Genetic engineering. Enzymes cut out the gene and a vector, such as a plasmid or a virus, carries it into the target cell.",
       },
       {
-        question: "What is used to carry a gene into a cell during genetic engineering?",
+        question: "What is used to carry a gene into a cell during genetic engineering?", higherOnly: true,
         accept: ["vector", "a vector", "plasmid", "virus", "plasmids"],
         answer:
           "A vector — usually a plasmid or a virus. It is the delivery mechanism that gets the gene inside the target cell.",
@@ -12527,7 +12530,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "Inherited defects — a smaller gene pool means harmful recessive alleles are more likely to pair up.",
       },
       {
-        question: "In genetic engineering, what cuts the gene out of the DNA?",
+        question: "In genetic engineering, what cuts the gene out of the DNA?", higherOnly: true,
         choices: [
           "Vectors",
           "Enzymes",
@@ -12540,7 +12543,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "Enzymes cut the gene out; a vector such as a plasmid or virus then carries it into the new cell.",
       },
       {
-        question: "What is the small ring of bacterial DNA often used as a vector?",
+        question: "What is the small ring of bacterial DNA often used as a vector?", higherOnly: true,
         choices: [
           "Chromosome",
           "Ribosome",
@@ -12671,7 +12674,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
         answer: "Embryo transplants give several identical animals from one embryo. In adult cell cloning, the nucleus comes from a body cell, not from an embryo.",
       },
       {
-        question: "Why is a new gene put into a crop plant at an early stage of development?",
+        question: "Why is a new gene put into a crop plant at an early stage of development?", higherOnly: true,
         choices: [
           "To speed up growth",
           "So every cell gets it",
@@ -14235,7 +14238,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
       {
         heading: "Required practicals",
         points: [
-          "You can be asked about ANY of the required practicals in any paper.",
+          "Each practical is examined in the paper that covers its topic. On AQA, Paper 1 has microscopy, osmosis, food tests, enzymes and photosynthesis (plus microbiology in Separate Biology); Paper 2 has reaction time and field sampling (plus plant responses and decay in Separate Biology).",
           "Learn each as: the variables, the method in order, the results expected, and the main sources of error.",
           "Combined Science has seven: microscopy, osmosis, food tests, enzymes and pH, photosynthesis, reaction time and field sampling. Separate Biology adds microbiology, plant responses and decay.",
           "Know the food tests: Benedict's for sugars (blue → brick red), iodine for starch (orange → blue-black), Biuret for protein (blue → purple), ethanol emulsion for lipids (cloudy white).",
@@ -14266,7 +14269,7 @@ export const BIOLOGY: Record<string, TopicContent> = {
       { term: "Emulsion test", definition: "Test for lipids: ethanol and water produce a cloudy white emulsion." },
       { term: "Anomalous result", definition: "A result that does not fit the pattern, which should be identified and excluded from the mean." },
       { term: "Control variable", definition: "A variable kept constant so that the investigation is a fair test." },
-      { term: "Required practical", definition: "An investigation named in the specification, which can be examined in any paper." },
+      { term: "Required practical", definition: "An investigation named in the specification. Each one is examined in the paper that covers its topic." },
       { term: "Method mark", definition: "A mark for correct working, available even when the final answer is wrong." },
       { term: "Band marking", definition: "Marking a long answer by overall quality rather than by counting separate points." },
     ],
