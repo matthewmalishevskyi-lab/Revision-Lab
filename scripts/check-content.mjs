@@ -1130,6 +1130,7 @@ try {
       ["biology", /pollen or ovule/i, "the female gamete is the egg cell inside the ovule"],
       ["spanish", /que and similar phrases as fixed|followed by a simple infinitive at GCSE|EBAU is the Spanish/i, "es importante que needs a subjunctive; the exam is now the PAU"],
       ["spanish", /demasiado\/a \(too much of\) all combine|that are paraded and/i, "mucho and demasiado take no de; the fallas stand in the streets"],
+      ["business", /a fifth of UK start-ups/i, "ONS: about 38% of businesses started in 2019 were trading after five years"],
       ["physical-education", /tidal volume is[^.]*at rest\./i, "tidal volume is per breath, at rest or not — that is why it can rise in exercise"],
     ];
     for (const [subject, pattern, right] of RETIRED) {

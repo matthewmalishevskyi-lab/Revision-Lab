@@ -59,7 +59,7 @@ export const BUSINESS: Record<string, TopicContent> = {
           "The main risks are business failure, financial loss, and lack of security compared with employment.",
           "The main rewards are profit, independence, and personal satisfaction from building something.",
           "Risk and reward are linked: opportunities with the largest possible rewards usually carry the largest chance of failure.",
-          "Roughly a fifth of UK start-ups close within their first year and around half within five years — the exact figures move year to year, so check current ONS data rather than quoting a number.",
+          "Most new UK businesses do not last: official figures (ONS) show only about 38% of those started in 2019 were still trading five years later.",
         ],
       },
       {
@@ -3405,6 +3405,16 @@ export const BUSINESS: Record<string, TopicContent> = {
           "Every one of these has a downside, which is why 'just raise the price' is never a full answer.",
         ],
       },
+      {
+        heading: "Average rate of return (ARR)",
+        points: [
+          "ARR compares investments, such as a new machine or a second shop, by showing the average yearly profit as a percentage of what the investment cost.",
+          "ARR (%) = (average annual profit ÷ cost of the investment) × 100.",
+          "Average annual profit = total profit over the investment's life ÷ number of years. Total profit is the money it brings in minus what it cost.",
+          "The higher the ARR the better. Compare it with other projects, and with the interest the money would earn in a bank.",
+          "Its weakness: it ignores WHEN the money arrives, and it relies on forecasts that may be wrong.",
+        ],
+      },
     ],
     flashcards: [
       { term: "Revenue", definition: "The total income from sales, calculated as selling price multiplied by quantity sold." },
@@ -3423,6 +3433,7 @@ export const BUSINESS: Record<string, TopicContent> = {
       { term: "Mark-up", definition: "The amount added to the cost of a product to set its selling price." },
       { term: "Interest", definition: "The cost of borrowing money, or the reward for saving it." },
       { term: "Unit cost", definition: "The average cost of producing one unit: total costs divided by output." },
+      { term: "Average rate of return (ARR)", definition: "The average yearly profit from an investment as a percentage of its cost: (average annual profit ÷ cost of investment) × 100." },
     ],
     examTips: [
       {
@@ -3489,6 +3500,17 @@ export const BUSINESS: Record<string, TopicContent> = {
           "£6,000 − £6,500 = −£500, and because the answer is negative it is a LOSS.",
         ],
         answer: "A loss of £500",
+      },
+      {
+        question:
+          "A machine costs £20,000. It is expected to bring in £32,000 in total over 4 years. Calculate the average rate of return.",
+        steps: [
+          "Total profit = money in − cost = £32,000 − £20,000 = £12,000.",
+          "Average annual profit = total profit ÷ years = £12,000 ÷ 4 = £3,000.",
+          "ARR = (average annual profit ÷ cost of investment) × 100 = (3,000 ÷ 20,000) × 100.",
+          "3,000 ÷ 20,000 = 0.15, and 0.15 × 100 = 15%.",
+        ],
+        answer: "15% a year on average",
       },
     ],
     practice: [
@@ -3781,6 +3803,21 @@ export const BUSINESS: Record<string, TopicContent> = {
         ],
         answer: "Mark-up compares the £1 profit with the £4 cost: a quarter, so 25%. Comparing the £1 with the £5 price gives the 20% profit margin instead.",
       },
+      {
+        question: "A van costs £10,000. It is expected to bring in a total profit of £6,000 over 4 years, after its cost has been covered. Calculate the average rate of return as a percentage. Give the number only.",
+        accept: ["15", "15%"],
+        answer: "15%. Average annual profit = 6,000 ÷ 4 = £1,500. ARR = (1,500 ÷ 10,000) × 100 = 15%. Divide by the years first: putting the whole £6,000 on top gives 60%, which is the return over all four years, not one.",
+      },
+      {
+        question: "A machine costs £40,000 and brings in £64,000 in total over 3 years. Calculate its average rate of return as a percentage. Give the number only.",
+        accept: ["20", "20%"],
+        answer: "20%. Total profit = 64,000 − 40,000 = £24,000. Average annual profit = 24,000 ÷ 3 = £8,000. ARR = (8,000 ÷ 40,000) × 100 = 20%. Do not forget to take off the cost first, because the £64,000 is income, not profit.",
+      },
+      {
+        question: "Project A has an average rate of return of 12% and Project B has one of 9%. A bank account pays 4%. On these figures alone, which should the business choose?",
+        accept: ["project a", "a"],
+        answer: "Project A, because it gives the highest average yearly return for each pound invested. Both projects beat leaving the money in the bank. A full answer would also ask how risky each project is and how quickly the cash comes back, because ARR does not show either.",
+      },
     ],
     misconceptions: [
       {
@@ -3823,6 +3860,7 @@ export const BUSINESS: Record<string, TopicContent> = {
           "MARGIN OF SAFETY (in units) = actual sales − break-even point.",
           "At break-even, total revenue exactly equals total costs, so profit is zero.",
           "Above break-even, every extra unit sold adds its whole contribution straight to profit.",
+          "Check your board: AQA only asks you to read break-even and the margin of safety off a chart, not to use the formula or draw the chart. Edexcel does ask you to calculate them.",
         ],
       },
       {
@@ -5991,7 +6029,7 @@ export const BUSINESS: Record<string, TopicContent> = {
         heading: "Opportunities and threats for UK businesses",
         points: [
           "IMPORTS are goods and services bought in from abroad; EXPORTS are those sold abroad.",
-          "Opportunity: access to a market of billions rather than 68 million.",
+          "Opportunity: access to a market of billions rather than about 69 million.",
           "Opportunity: cheaper raw materials and components, and the option of producing overseas.",
           "Threat: competition from businesses in countries with much lower wage costs.",
           "Threat: greater exposure to events elsewhere — a factory closure or shipping disruption abroad stops production here.",
