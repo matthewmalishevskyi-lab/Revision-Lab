@@ -30,7 +30,7 @@ export const HISTORY: Record<string, TopicContent> = {
         points: [
           "Before about 1750 most people lived in villages and worked in farming, or spun and wove cloth at home — the 'domestic system'.",
           "By 1900 the majority lived in towns and cities and worked for wages in factories, mines or workshops.",
-          "Britain's population grew from around 6 million in 1750 to over 40 million by 1900.",
+          "Britain's population grew from around 7 million in 1750 to about 37 million by 1901.",
           "Steam power was the key technology: James Watt's improved engine (1769) freed factories from needing to sit beside running water.",
           "Railways arrived in the 1830s and 40s and collapsed travel times — goods, people and news moved at speeds nobody had experienced.",
         ],
@@ -71,7 +71,7 @@ export const HISTORY: Record<string, TopicContent> = {
         points: [
           "Luddites (1811–13) broke machines that were replacing skilled work. They were not anti-technology in general — they were skilled workers losing their livelihoods.",
           "Peterloo (1819): cavalry charged a peaceful crowd of around 60,000 in Manchester demanding parliamentary reform. At least 18 died.",
-          "The 1832 Reform Act gave the vote to more middle-class men but still excluded the working class entirely.",
+          "The 1832 Reform Act gave the vote to more middle-class men but still left out most working-class men, and all women.",
           "The Chartists (1838–48) demanded votes for all men, secret ballots and paid MPs. They failed at the time; five of their six demands are now law.",
           "Trade unions were legalised in 1824 but remained weak until later in the century.",
         ],
@@ -167,7 +167,7 @@ export const HISTORY: Record<string, TopicContent> = {
           "Reach a judgement: they failed in their own lifetimes and were vindicated afterwards, so the answer depends entirely on the timescale you judge them over — which is the point worth making.",
         ],
         answer:
-          "They failed immediately — every petition was rejected — but five of their six demands became law within 70 years. Whether that is failure depends on the timescale, and saying so explicitly is stronger than picking a side.",
+          "They failed immediately — every petition was rejected — but five of their six demands had become law by 1918. Whether that is failure depends on the timescale, and saying so explicitly is stronger than picking a side.",
       },
       {
         question:
@@ -228,8 +228,8 @@ export const HISTORY: Record<string, TopicContent> = {
         accept: ["1824"],
         answer: "1824, though unions remained weak for decades afterwards." },
       { question: "Roughly what was Britain's population in 1900, in millions?",
-        accept: ["40", "40 million", "over 40"],
-        answer: "Over 40 million, up from around 6 million in 1750." },
+        accept: ["37", "37 million", "about 37", "around 37", "40", "40 million"],
+        answer: "About 37 million, up from around 7 million in 1750. (Books that say 40 million or more are counting Ireland too.)" },
       { question: "What type of cheap housing shared its rear wall with the house behind?",
         accept: ["back to back", "back-to-back", "backtoback", "back to back housing"],
         answer: "Back-to-back housing — no through ventilation, no drains, and shared privies." },
@@ -455,7 +455,7 @@ export const HISTORY: Record<string, TopicContent> = {
       { wrong: "\"The 1833 Factory Act ended child labour.\"",
         right: "It applied only to textile mills, banned under-9s and limited older children's hours. Children worked in mines, chimneys, farms and workshops for decades afterwards." },
       { wrong: "\"The 1832 Reform Act gave working men the vote.\"",
-        right: "It extended the vote to more middle-class men and left the working class excluded — which is precisely why Chartism began." },
+        right: "It extended the vote to more middle-class men and left most working-class men without one — which is a large part of why Chartism began." },
       { wrong: "\"People moved to cities because they wanted factory work.\"",
         right: "Many were pushed rather than pulled: enclosure removed access to land, and the domestic system collapsed as machines took over. Choice was often the wrong word." },
       { wrong: "\"Victorians knew the slums caused disease and did nothing.\"",
@@ -465,13 +465,13 @@ export const HISTORY: Record<string, TopicContent> = {
 
   "history/the-transatlantic-slave-trade": {
     summary:
-      "For over 300 years European ships carried enslaved Africans across the Atlantic to work in the Americas. Britain became the largest carrier of all, and the profits helped build British ports, banks and industry. This topic covers how the trade worked, what it did to the people caught in it, how it was ended, and why the people who ended it were not only white campaigners in Parliament.",
+      "For over 300 years European ships carried enslaved Africans across the Atlantic to work in the Americas. In the 18th century Britain became the largest carrier of all, and the profits helped build British ports, banks and industry. This topic covers how the trade worked, what it did to the people caught in it, how it was ended, and why the people who ended it were not only white campaigners in Parliament.",
     keyFacts: [
       {
         heading: "The scale and the route",
         points: [
           "Around 12.5 million Africans were forcibly transported between the 16th and 19th centuries; roughly 10.7 million survived the crossing.",
-          "British ships carried around 3.1 million of them, more than any other nation, mostly between 1690 and 1807.",
+          "British ships carried around 3.1 million of them, mostly between 1690 and 1807. Only Portuguese ships carried more overall, and in the 18th century Britain carried the most.",
           "The 'triangular trade': manufactured goods from Britain to West Africa; enslaved people from Africa to the Americas; sugar, tobacco and cotton back to Britain.",
           "The middle leg, the Middle Passage, took six to eight weeks. Around 15% died on board, from disease, dehydration, violence or suicide.",
           "Liverpool, Bristol and London grew rich on it. By the 1790s Liverpool ships carried roughly 80% of the British trade.",
@@ -899,7 +899,7 @@ export const HISTORY: Record<string, TopicContent> = {
       { wrong: "\"Enslaved people accepted their situation.\"",
         right: "Resistance was constant and took every available form, from sabotage and escape to shipboard revolt and, in Haiti, successful revolution." },
       { wrong: "\"Britain abolished slavery because Britain was morally advanced.\"",
-        right: "Britain was also the largest carrier of enslaved people in the world for over a century. Abolition came from campaigning, resistance, economics and wartime politics together." },
+        right: "Britain was also the largest carrier of enslaved people in the 18th century. Abolition came from campaigning, resistance, economics and wartime politics together." },
       { wrong: "\"Formerly enslaved people were compensated.\"",
         right: "The £20 million went entirely to the owners, as payment for lost property. The people who had been enslaved received nothing." },
       { wrong: "\"'Slave' and 'enslaved person' mean the same thing.\"",
@@ -1366,7 +1366,7 @@ export const HISTORY: Record<string, TopicContent> = {
         points: [
           "The Schlieffen Plan failed; by late 1914 the Western Front had frozen into a line of trenches from the Channel to Switzerland.",
           "Defence was far stronger than attack: machine guns, barbed wire and artillery could stop any advance across open ground.",
-          "Trench conditions: mud, rats, lice, trench foot, and constant shellfire. Around a third of casualties were caused by artillery.",
+          "Trench conditions: mud, rats, lice, trench foot, and constant shellfire. Artillery caused more casualties than any other weapon — more than half of them.",
           "'Shell shock' — now understood as psychological injury — was widely disbelieved at the time, and some sufferers were shot for cowardice.",
           "New weapons broke the deadlock only partially: poison gas from 1915, tanks from 1916, aircraft used first for reconnaissance and then for combat.",
         ],
@@ -1377,7 +1377,7 @@ export const HISTORY: Record<string, TopicContent> = {
           "The Somme (July–November 1916): around 57,000 British casualties on the first day alone, roughly 19,000 of them killed. Around 1.2 million casualties in total across both sides.",
           "Verdun (1916): a ten-month French–German battle of attrition costing around 700,000 casualties.",
           "Passchendaele (1917): fought in mud so deep that wounded men drowned in shell holes.",
-          "Gallipoli (1915–16): an Allied attempt to knock out the Ottoman Empire that failed at enormous cost, particularly to Australian and New Zealand troops.",
+          "Gallipoli (1915–16): an Allied attempt to knock out the Ottoman Empire that failed at enormous cost. British and French troops died there too, but it is remembered most in Australia and New Zealand.",
           "Historians dispute whether Haig was a butcher or a commander learning a new kind of war. The 'Lions led by donkeys' view is now heavily contested.",
         ],
       },
@@ -1422,7 +1422,7 @@ export const HISTORY: Record<string, TopicContent> = {
       {
         tip: "Be careful with 'lions led by donkeys'",
         detail:
-          "It is a memorable phrase from the 1960s, not a contemporary verdict. Historians now argue commanders were learning an unprecedented kind of war. Show you know it is contested.",
+          "It is a memorable phrase made famous in the 1960s, not the verdict of most people at the time. Historians now argue commanders were learning an unprecedented kind of war. Show you know it is contested.",
       },
       {
         tip: "Use exact figures for the Somme",
@@ -1486,7 +1486,7 @@ export const HISTORY: Record<string, TopicContent> = {
         question:
           "Why is 'lions led by donkeys' a contested phrase?",
         steps: [
-          "It comes from a 1960s book, not from soldiers at the time, and captured a mood decades after the events.",
+          "It was made famous by a 1961 book, not by soldiers at the time, and captured a mood decades after the events.",
           "It implies commanders were stupid and uncaring, and that alternatives obviously existed.",
           "But no army had fought this kind of war before — no radio for the advancing troops, no reliable tanks, no aircraft support until late.",
           "British tactics did change: by 1918 the army was using combined arms with artillery, tanks and aircraft together and winning battles quickly.",
@@ -1773,7 +1773,7 @@ export const HISTORY: Record<string, TopicContent> = {
       { wrong: "\"Only European soldiers fought.\"",
         right: "Over a million Indians served, alongside African, Caribbean, Canadian, Australian and New Zealand troops. It was a world war in its manpower as well as its geography." },
       { wrong: "\"Gas was the war's biggest killer.\"",
-        right: "Artillery caused roughly a third of casualties. Gas was terrifying and is heavily remembered, but killed comparatively few — its effect was psychological as much as physical." },
+        right: "Artillery was, causing more than half of all casualties. Gas was terrifying and is heavily remembered, but killed comparatively few — its effect was psychological as much as physical." },
     ],
   },
 
@@ -2762,7 +2762,7 @@ export const HISTORY: Record<string, TopicContent> = {
           "For the myth being real: people did keep working, shelter, dig out neighbours and carry on under sustained bombing.",
           "Against: there was looting, black-marketeering, panic and mass unofficial evacuation from bombed cities.",
           "Class tension was real — resentment that the wealthy had better shelters, and the government initially refusing to open Underground stations.",
-          "Censorship shaped the record: the worst incidents, like the Bethnal Green disaster, were suppressed at the time.",
+          "Censorship shaped the record: reports of the worst incidents were delayed or cut. It carried on after the Blitz too, as with the Bethnal Green shelter disaster of 1943.",
           "But the myth was itself useful and partly self-fulfilling: believing everyone was coping helped people cope.",
           "Judgement: not a myth so much as a simplification, and the simplification was deliberate.",
         ],
@@ -3103,7 +3103,7 @@ export const HISTORY: Record<string, TopicContent> = {
         points: [
           "Resistance happened despite impossible conditions: the Warsaw Ghetto Uprising (April–May 1943) held out for nearly a month, and there were revolts at Treblinka, Sobibor and Auschwitz.",
           "Everyday resistance included keeping records — the Oyneg Shabes archive in Warsaw was buried so the truth would survive — and maintaining schools and worship in secret.",
-          "Rescuers existed: Denmark evacuated most of its Jewish population; individuals such as Nicholas Winton and Irena Sendler saved children. They were rare, and the risk was death.",
+          "Rescuers existed: Denmark evacuated most of its Jewish population; Nicholas Winton got children out of Prague before the war, and Irena Sendler smuggled them out of the Warsaw Ghetto. Rescuers were rare, and in occupied Poland the penalty was death.",
           "Around six million Jews were murdered — roughly two thirds of Europe's Jewish population.",
           "The Nuremberg Trials began the legal reckoning, and the word 'genocide' was coined by Raphael Lemkin in 1944 to name what had no name.",
         ],
@@ -4420,7 +4420,7 @@ export const HISTORY: Record<string, TopicContent> = {
       { term: "Recusant", definition: "Someone who refused to attend Church of England services, usually a Catholic, and was fined for it." },
       { term: "Puritans", definition: "Protestants who thought the settlement had not gone far enough and wanted the church purified of Catholic practice." },
       { term: "Excommunication 1570", definition: "The papal bull declaring Elizabeth deposed and releasing Catholics from obedience, which made loyalty and faith incompatible." },
-      { term: "Mary, Queen of Scots", definition: "Elizabeth's Catholic cousin and heir, imprisoned for nineteen years and executed in 1587 after the Babington plot." },
+      { term: "Mary, Queen of Scots", definition: "Elizabeth's Catholic cousin, with the strongest claim to succeed her, imprisoned for nineteen years and executed in 1587 after the Babington plot." },
       { term: "Babington plot", definition: "The 1586 conspiracy uncovered by Walsingham, whose intercepted letters implicated Mary directly." },
       { term: "Walsingham", definition: "Elizabeth's spymaster, whose network of informants and code-breakers uncovered the major plots." },
       { term: "Spanish Armada", definition: "The 1588 invasion fleet of around 130 ships, defeated by English tactics, fireships and weather." },
@@ -4510,7 +4510,7 @@ export const HISTORY: Record<string, TopicContent> = {
         steps: [
           "Mary was an anointed queen, and executing one set a precedent that could be used against Elizabeth herself.",
           "It risked war with Catholic France and Spain, both of which had reason to intervene.",
-          "Mary was also Elizabeth's cousin and named heir, so the succession was involved.",
+          "Mary was also Elizabeth's cousin and had the strongest claim to succeed her, though Elizabeth never named an heir. So the succession was involved.",
           "Alive but imprisoned, Mary was a known and containable danger; dead she became a martyr.",
           "What changed was the Babington plot of 1586, where Walsingham's intercepted letters proved Mary's direct approval of a plan to assassinate Elizabeth.",
           "Even then Elizabeth delayed signing, and afterwards blamed her secretary — which tells you how dangerous she judged the act to be.",
@@ -5349,7 +5349,7 @@ export const HISTORY: Record<string, TopicContent> = {
       {
         heading: "Industrial, c.1700–1900",
         points: [
-          "Transportation to Australia from 1787 removed around 160,000 convicts and offered a punishment between whipping and death.",
+          "Convicts had been sent to the American colonies until the 1770s. Transportation to Australia from 1787 removed around 160,000 convicts and offered a punishment between whipping and death.",
           "The Bloody Code was dismantled in the 1820s and 30s, largely by Robert Peel, as reformers argued that certainty of punishment deterred better than severity.",
           "Peel founded the Metropolitan Police in 1829: uniformed, unarmed, and deliberately not soldiers, because a standing armed force was politically unacceptable.",
           "Public executions ended in 1868 — moved behind prison walls partly because the crowds had become the scandal.",
@@ -5778,7 +5778,7 @@ export const HISTORY: Record<string, TopicContent> = {
         points: [
           "The USSR tested an atomic bomb in 1949, ending the American monopoly; hydrogen bombs followed on both sides in the early 1950s.",
           "MAD — Mutually Assured Destruction — meant neither side could attack without being destroyed, which is why the war stayed cold.",
-          "Hungary 1956: a rising against Soviet control was crushed by tanks, with around 20,000 killed. The West did not intervene, which taught eastern Europe a hard lesson.",
+          "Hungary 1956: a rising against Soviet control was crushed by tanks. Around 2,500 Hungarians were killed (some older books say 20,000) and about 200,000 fled. The West did not intervene, which taught eastern Europe a hard lesson.",
           "The Berlin Wall (1961) stopped the flow of people leaving East Germany — around 2.5 million had already gone.",
           "The Cuban Missile Crisis (October 1962) brought the world closest to nuclear war. Kennedy imposed a blockade; Khrushchev withdrew the missiles in exchange for a promise not to invade Cuba and the quiet removal of American missiles from Turkey.",
           "Prague Spring 1968: reform in Czechoslovakia was crushed, and the Brezhnev Doctrine asserted the USSR's right to intervene in any socialist state.",
@@ -5801,7 +5801,7 @@ export const HISTORY: Record<string, TopicContent> = {
           "He abandoned the Brezhnev Doctrine, telling eastern European states the USSR would not intervene to keep their governments in power.",
           "1989: Poland, Hungary, Czechoslovakia, Bulgaria and Romania all broke away, and the Berlin Wall opened on 9 November — largely because of a confused press conference.",
           "Germany reunified in 1990; the Warsaw Pact dissolved in 1991.",
-          "After a failed hardline coup in August 1991, the Soviet Union itself dissolved on 25 December 1991.",
+          "After a failed hardline coup in August 1991, the Soviet Union itself broke up: Gorbachev resigned on 25 December 1991 and it was formally dissolved the next day.",
           "Historians argue over the balance: Soviet economic failure, Reagan's pressure, Gorbachev's choices, and popular movements such as Solidarity in Poland all contributed.",
         ],
       },
@@ -5917,7 +5917,7 @@ export const HISTORY: Record<string, TopicContent> = {
     practice: [
       { question: "In which year did the Cold War end with the dissolution of the USSR?",
         accept: ["1991"],
-        answer: "1991. The Soviet Union formally dissolved on 25 December." },
+        answer: "1991. Gorbachev resigned on 25 December and the Soviet Union was formally dissolved the next day." },
       { question: "Which 1945 conference agreed the United Nations and free elections in eastern Europe?",
         accept: ["yalta", "the yalta conference"],
         answer: "Yalta, in February 1945 — a promise Stalin did not keep." },
@@ -6670,7 +6670,7 @@ export const HISTORY: Record<string, TopicContent> = {
           "Riots in Watts (1965) and Detroit (1967) showed that legal equality had not changed poverty, policing or housing in northern cities.",
           "King was assassinated in 1968, Malcolm X in 1965, and Kennedy in 1963 — a decade defined partly by political killings.",
           "The women's movement grew with Friedan's The Feminine Mystique (1963), the founding of NOW in 1966, and the Equal Pay Act of 1963.",
-          "Opposition to the Vietnam War and the student movement reshaped American politics, and the war ended with American withdrawal in 1973.",
+          "Opposition to the Vietnam War and the student movement reshaped American politics, and American troops left in 1973. The war itself went on until 1975.",
         ],
       },
     ],
@@ -6758,16 +6758,16 @@ export const HISTORY: Record<string, TopicContent> = {
         question:
           "Explain why the Montgomery Bus Boycott succeeded.",
         steps: [
-          "Rosa Parks was a deliberate and careful choice: a respected NAACP secretary, not a random passenger.",
+          "Rosa Parks was a respected NAACP secretary, so local leaders chose to build the campaign around her arrest.",
           "The boycott was sustained for 381 days, which required organisation — car pools, church networks and fundraising.",
           "Economics: Black passengers were the majority of bus users, so the company's finances suffered badly.",
           "Leadership: the young Martin Luther King gave it a national voice and a moral argument grounded in non-violence.",
           "Media: images of dignified protest against violent opposition played extremely badly for segregation on national television.",
-          "Law: the decisive blow came from the Supreme Court ruling bus segregation unconstitutional in November 1956.",
+          "Law: the decisive blow came in November 1956, when the Supreme Court ruled bus segregation unconstitutional. The case was Browder v Gayle, brought by other Black women from Montgomery, not by Parks.",
           "So it combined community organisation, economic pressure, publicity and the courts — a template used repeatedly afterwards.",
         ],
         answer:
-          "Because it combined economic pressure, sustained community organisation, powerful publicity and a legal challenge that ended in the Supreme Court. Parks's arrest was chosen as a test case, and the 381-day boycott gave the courts time to act.",
+          "Because it combined economic pressure, sustained community organisation, powerful publicity and a legal challenge that ended in the Supreme Court. Leaders chose to rally around Parks's arrest, and the 381-day boycott kept up the pressure until the courts acted.",
       },
       {
         question:
@@ -6831,7 +6831,7 @@ export const HISTORY: Record<string, TopicContent> = {
         answer: "381 days, ending when the Supreme Court ruled bus segregation unconstitutional." },
       { question: "Whose arrest began the Montgomery Bus Boycott?",
         accept: ["rosa parks", "parks"],
-        answer: "Rosa Parks, an NAACP secretary — a deliberately chosen test case rather than a chance event." },
+        answer: "Rosa Parks, an NAACP secretary. Local leaders deliberately chose her arrest to build the campaign around." },
       { question: "In which year was the Civil Rights Act that outlawed segregation?",
         accept: ["1964"],
         answer: "1964, followed by the Voting Rights Act in 1965." },
@@ -7063,7 +7063,7 @@ export const HISTORY: Record<string, TopicContent> = {
       { wrong: "\"Prohibition stopped Americans drinking.\"",
         right: "It reduced consumption somewhat and created a vast illegal industry, organised crime and widespread corruption. It was repealed in 1933 as a failure." },
       { wrong: "\"Rosa Parks was simply a tired woman who refused to move.\"",
-        right: "She was a trained NAACP secretary and the case was chosen deliberately as a legal challenge. The 'tired seamstress' version was a story told about her, not by her." },
+        right: "She was a trained NAACP secretary, and local leaders deliberately chose her arrest to build a campaign around. The 'tired seamstress' version was a story told about her, not by her." },
       { wrong: "\"Martin Luther King led the whole civil rights movement.\"",
         right: "The NAACP's lawyers, SNCC's students, local church networks and countless organisers did the work. King was its most powerful voice, not its only strategy." },
       { wrong: "\"The 1964 and 1965 Acts solved racial inequality.\"",
@@ -7088,7 +7088,7 @@ export const HISTORY: Record<string, TopicContent> = {
       {
         heading: "The nineteenth century",
         points: [
-          "Irish migration was the largest movement, driven by poverty and then by the Famine of 1845–52. By 1861 around 600,000 Irish-born people lived in Britain.",
+          "Irish migration was the largest movement, driven by poverty and then by the Famine of 1845–52. By 1861 around 800,000 Irish-born people lived in Britain.",
           "Irish migrants built canals, railways and docks, and faced intense hostility mixed with anti-Catholic prejudice.",
           "Eastern European Jews arrived from the 1880s fleeing pogroms in the Russian Empire, settling especially in London's East End.",
           "The Aliens Act 1905 was Britain's first modern immigration control, aimed largely at Jewish arrivals.",
@@ -7100,7 +7100,7 @@ export const HISTORY: Record<string, TopicContent> = {
         points: [
           "Post-war Britain had severe labour shortages and actively recruited workers, including for the new NHS and for London Transport.",
           "The British Nationality Act 1948 gave Commonwealth citizens the right to live and work in Britain.",
-          "The Empire Windrush arrived in June 1948 carrying around 500 passengers from the Caribbean — a symbolic beginning rather than the first arrival.",
+          "The Empire Windrush arrived in June 1948 with over 800 passengers from the Caribbean (many books give the older figure of 492) — a symbolic beginning rather than the first arrival.",
           "Migration from India, Pakistan, Bangladesh and later East Africa followed, including around 27,000 Ugandan Asians expelled by Idi Amin in 1972.",
           "Discrimination was widespread and legal at first — in housing, work and pubs — and the 'colour bar' operated openly.",
           "Race Relations Acts in 1965, 1968 and 1976 progressively outlawed discrimination and created the Commission for Racial Equality.",
@@ -7128,7 +7128,7 @@ export const HISTORY: Record<string, TopicContent> = {
       { term: "Aliens Act 1905", definition: "Britain's first modern immigration control, aimed largely at Jewish arrivals from eastern Europe." },
       { term: "Lascars", definition: "South Asian sailors who worked on British merchant ships and settled in port cities." },
       { term: "British Nationality Act 1948", definition: "The law giving Commonwealth citizens the right to live and work in Britain." },
-      { term: "Empire Windrush", definition: "The ship arriving in June 1948 with around 500 Caribbean passengers — a symbolic beginning of post-war migration." },
+      { term: "Empire Windrush", definition: "The ship arriving in June 1948 with over 800 passengers from the Caribbean — a symbolic beginning of post-war migration." },
       { term: "Colour bar", definition: "The open refusal of jobs, housing or service on grounds of race, legal in Britain until the 1960s." },
       { term: "Bristol Bus Boycott", definition: "The 1963 campaign that forced the bus company to end its refusal to employ Black or Asian drivers." },
       { term: "Race Relations Acts", definition: "The laws of 1965, 1968 and 1976 that progressively outlawed racial discrimination." },
@@ -7154,7 +7154,7 @@ export const HISTORY: Record<string, TopicContent> = {
       {
         tip: "Be precise about Windrush",
         detail:
-          "It carried around 500 people and was not the first arrival — Black communities existed in British ports for centuries. Its importance is symbolic, and saying so is more accurate.",
+          "It brought just over 800 people from the Caribbean and was not the first arrival — Black communities existed in British ports for centuries. Its importance is symbolic, and saying so is more accurate.",
       },
       {
         tip: "Track both legal trends together",
@@ -7200,7 +7200,7 @@ export const HISTORY: Record<string, TopicContent> = {
         question:
           "How significant was the Empire Windrush?",
         steps: [
-          "Practically: it carried around 500 people, a very small number compared with later arrivals.",
+          "Practically: it brought just over 800 people from the Caribbean, a very small number compared with later arrivals.",
           "It was also not the first — Black and South Asian communities had existed in British ports for centuries.",
           "But symbolically it marked the beginning of large-scale post-war Caribbean migration and was heavily filmed and photographed.",
           "It became the name for a generation and, eventually, for a scandal in 2018 — which shows how a symbol can outlive its facts.",
@@ -7208,7 +7208,7 @@ export const HISTORY: Record<string, TopicContent> = {
           "The wider skill: distinguishing what an event did from what it came to represent.",
         ],
         answer:
-          "Symbolically enormous, practically modest. Around 500 people arrived on a ship that was neither the first nor the largest — but it was filmed, remembered, and eventually gave its name to a whole generation and to the 2018 scandal. It marks a change rather than causing one.",
+          "Symbolically enormous, practically modest. Just over 800 people from the Caribbean arrived on a ship that was neither the first nor the largest — but it was filmed, remembered, and eventually gave its name to a whole generation and to the 2018 scandal. It marks a change rather than causing one.",
       },
       {
         question:
@@ -7238,7 +7238,7 @@ export const HISTORY: Record<string, TopicContent> = {
         answer: "The Huguenots — perhaps 50,000 came, bringing silk-weaving and banking skills." },
       { question: "Which famine drove mass Irish migration from 1845?",
         accept: ["irish famine", "the famine", "the great famine", "potato famine"],
-        answer: "The Irish Famine of 1845–52. By 1861 around 600,000 Irish-born people lived in Britain." },
+        answer: "The Irish Famine of 1845–52. By 1861 around 800,000 Irish-born people lived in Britain." },
       { question: "What is the term for an organised massacre of a minority, especially Jews in Russia?",
         accept: ["pogrom", "pogroms", "a pogrom"],
         answer: "A pogrom. These drove eastern European Jewish migration from the 1880s." },
@@ -7253,10 +7253,10 @@ export const HISTORY: Record<string, TopicContent> = {
         answer: "The British Nationality Act 1948." },
       { question: "Which ship arrived in June 1948 from the Caribbean?",
         accept: ["empire windrush", "the empire windrush", "windrush"],
-        answer: "The Empire Windrush, carrying around 500 passengers." },
-      { question: "Roughly how many passengers did the Windrush carry?",
-        accept: ["500", "about 500"],
-        answer: "Around 500 — small in number, and enormous in symbolism." },
+        answer: "The Empire Windrush, with just over 800 of its passengers coming from the Caribbean." },
+      { question: "Roughly how many of the Windrush's passengers came from the Caribbean?",
+        accept: ["800", "about 800", "around 800", "over 800", "802", "500", "about 500", "492"],
+        answer: "Just over 800, out of 1,027 on board, going by the passenger list. Many books still give the older figure of 492, so that is marked right too." },
       { question: "What was the open refusal of jobs or housing on racial grounds called?",
         accept: ["colour bar", "the colour bar", "color bar"],
         answer: "The colour bar, which operated openly and legally until the 1960s." },
@@ -7555,7 +7555,7 @@ export const HISTORY: Record<string, TopicContent> = {
           "'How useful is Source A...' — NOP, then content, then a judgement about what it is useful for. Never simply 'it is biased so it is not useful'.",
           "'Why do these two interpretations differ?' — different evidence, emphasis, purpose or period of writing. Quote from both.",
           "'How far do you agree with Interpretation B?' — evidence for, evidence against, your own knowledge, then a decision.",
-          "'Describe two features of...' — two separate points, each developed with a supporting detail. No introduction needed.",
+          "'Describe two...' — two separate points, each developed with a supporting detail. No introduction needed. (Edexcel now asks this as two 2-mark questions, 'Describe one feature of...'.)",
           "'Explain why...' — several causes with evidence, and ideally a judgement about which mattered most.",
           "Watch the marks and the clock: a 4-mark question does not want three paragraphs, and spending them there costs you a 16-mark answer.",
         ],
@@ -7604,7 +7604,7 @@ export const HISTORY: Record<string, TopicContent> = {
       {
         tip: "Match the length to the marks",
         detail:
-          "Roughly a minute a mark, including planning. Overwriting a 4-mark question is one of the most common ways to lose marks on a paper you knew well.",
+          "At least a minute a mark, including planning. OCR A and Eduqas papers give you little more than that; AQA and Edexcel give nearly a minute and a half. Overwriting a 4-mark question is one of the most common ways to lose marks on a paper you knew well.",
       },
       {
         tip: "Quote briefly from the source",
@@ -7665,10 +7665,10 @@ export const HISTORY: Record<string, TopicContent> = {
           "Open with your argument in a sentence, not with an introduction that restates the question.",
           "One paragraph per point: claim, evidence, explanation of how the evidence supports the claim.",
           "Include the counter-argument properly rather than as a token sentence — dealing with the strongest opposing point is what pushes an answer up.",
-          "Conclude by deciding and saying what tipped it. Roughly a minute a mark overall.",
+          "Conclude by deciding and saying what tipped it. Allow 16 to 23 minutes overall, depending on your board.",
         ],
         answer:
-          "Plan for two or three minutes, fix your judgement first, then argue it: a sentence of argument, three developed points, a genuine counter-argument, and a conclusion that decides and explains why. About a minute a mark, planning included.",
+          "Plan for two or three minutes, fix your judgement first, then argue it: a sentence of argument, three developed points, a genuine counter-argument, and a conclusion that decides and explains why. Allow 16 to 23 minutes with planning, depending on your board.",
       },
     ],
 
@@ -7707,8 +7707,8 @@ export const HISTORY: Record<string, TopicContent> = {
         accept: ["hindsight"],
         answer: "Hindsight. It distorts judgement of people who did not know what came next." },
       { question: "Roughly how long should you spend per mark in a History exam?",
-        accept: ["1 minute", "a minute", "one minute", "1"],
-        answer: "About a minute a mark, including planning time." },
+        accept: ["1 minute", "a minute", "one minute", "1", "1.5", "1.5 minutes", "a minute and a half", "one and a half minutes"],
+        answer: "At least a minute a mark, including planning. AQA and Edexcel papers give you nearly a minute and a half." },
       { question: "Is a 1960s school textbook a primary or secondary source for studying 1960s teaching?",
         accept: ["primary", "primary source"],
         answer: "Primary — it was produced at the time, by someone doing the teaching. The label depends on the question." },
@@ -7991,7 +7991,7 @@ export const HISTORY: Record<string, TopicContent> = {
       {
         heading: "Running the exam",
         points: [
-          "Roughly a minute a mark, including reading and planning. Write the finish time for each question on the paper before you start.",
+          "Divide the minutes by the marks. AQA gives 2 hours for 84 marks, and Edexcel's papers are similar: nearly a minute and a half a mark. OCR A and Eduqas are closer to a minute. Write the finish time for each question on the paper before you start.",
           "Overwriting a low-mark question is the most common way to lose marks on a paper you actually knew.",
           "Plan the long answers for two or three minutes. Unplanned essays drift and repeat.",
           "Answer every part. A blank scores zero with certainty; a rushed paragraph rarely does.",
@@ -8132,8 +8132,8 @@ export const HISTORY: Record<string, TopicContent> = {
         accept: ["interleaving", "interleave"],
         answer: "Interleaving. It feels harder, which is part of why it works better." },
       { question: "Roughly how long should you spend per mark?",
-        accept: ["1 minute", "a minute", "one minute", "1"],
-        answer: "About a minute a mark, including reading and planning time." },
+        accept: ["1 minute", "a minute", "one minute", "1", "1.5", "1.5 minutes", "a minute and a half", "one and a half minutes"],
+        answer: "At least a minute a mark, including reading and planning. AQA and Edexcel papers give you nearly a minute and a half." },
       { question: "Which command word means 'say what happened' with no analysis needed?",
         accept: ["describe"],
         answer: "Describe. Adding analysis there earns nothing and costs time you needed elsewhere." },

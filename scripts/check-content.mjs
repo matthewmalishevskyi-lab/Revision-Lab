@@ -1104,6 +1104,16 @@ try {
   // notes, or written again from memory — this fails and says what is right.
   {
     const RETIRED = [
+      ["history", /3\.1 million of them, more than any other nation|largest carrier of enslaved people in the world for over a century/i, "Portuguese ships carried more overall; Britain led in the 18th century"],
+      ["history", /(around|roughly) a third of (all )?casualties/i, "artillery caused more than half of First World War casualties"],
+      ["history", /around 20,000 killed/i, "about 2,500 Hungarians were killed in 1956"],
+      ["history", /cousin and (named )?heir/i, "Elizabeth never named Mary, Queen of Scots (or anyone) her heir"],
+      ["history", /600,000 Irish-born people lived in Britain/i, "805,717 in Great Britain in the 1861 census"],
+      ["history", /war ended with American withdrawal/i, "the USA left Vietnam in 1973; the war ended in 1975"],
+      ["english", /whereas, keeps/i, "'whereas' cannot stand between commas like 'however'"],
+      ["english", /comparison (usually|typically) carries fewer marks|second question usually carries fewer marks/i, "true on AQA (24 + 8), the reverse on Eduqas (15 + 25)"],
+      ["english", /fiddlesticks/i, "An Inspector Calls is in copyright; only public-domain texts are quoted"],
+      ["english", /which carries more marks on this paper/i, "reading and writing are 40 marks each on AQA and Eduqas"],
       ["maths", /area of a triangle, circle area and circumference, Pythagoras/i, "circle, Pythagoras and trig formulae are on the sheet every student gets"],
       ["maths", /double as you move outwards/i, "the angle at the CENTRE is the double one"],
       ["maths", /circumference that does not pass through the centre|circumference, not through the centre/i, "a diameter is a chord too"],

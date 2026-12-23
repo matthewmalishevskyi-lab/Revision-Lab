@@ -793,7 +793,7 @@ export const ENGLISH: Record<string, TopicContent> = {
         accept: ["a new paragraph", "new paragraph", "new line", "a new line"],
         answer: "A new paragraph, every time. It is the dialogue rule most often broken." },
       { question: "Which is correct: its or it's, for 'it is'?",
-        accept: ["it's", "its'"], answer: "it's — with an apostrophe, it is a contraction of 'it is'. 'its' without one means belonging to it." },
+        accept: ["it's"], answer: "it's — with an apostrophe, it is a contraction of 'it is'. 'its' without one means belonging to it." },
       { question: "How long should you spend planning a piece of creative writing in the exam?",
         accept: ["5 minutes", "five minutes", "5", "about 5 minutes", "around 5 minutes"],
         answer: "About five minutes. Structure and organisation are separately assessed, so unplanned writing cannot reach the top bands." },
@@ -2181,15 +2181,15 @@ export const ENGLISH: Record<string, TopicContent> = {
 
   "english/fiction-reading-and-writing": {
     summary:
-      "The fiction paper pairs close analysis of an unseen extract with a piece of your own descriptive or narrative writing. The reading half asks you to analyse language, then structure, then evaluate. Knowing which skill each question wants is half the battle, because using the wrong one scores almost nothing.",
+      "The fiction paper pairs close analysis of an unseen extract with a piece of your own descriptive or narrative writing. On AQA the reading half asks you to analyse language, then structure, then evaluate; other boards mix those skills differently. Knowing which skill each question wants is half the battle, because using the wrong one scores almost nothing.",
     keyFacts: [
       {
         heading: "The shape of the paper",
         points: [
-          "Typically: a short retrieval question, a language analysis question, a structure question, then a longer evaluation question.",
+          "On AQA: a short retrieval question (multiple choice since summer 2026), a language question, a structure question, then a longer evaluation question.",
           "Marks rise steeply through the paper, so time must be allocated accordingly, not spread evenly.",
           "The final writing task usually carries as many marks as the whole reading section.",
-          "Exact question numbers and wording vary by board — check past papers for yours.",
+          "Other boards differ. AQA's extract is from the 20th or 21st century, Eduqas's from the 20th and Edexcel's from the 19th, and not every board sets a structure question on its own. Check past papers for yours.",
         ],
       },
       {
@@ -2205,7 +2205,7 @@ export const ENGLISH: Record<string, TopicContent> = {
       {
         heading: "Analysing structure",
         points: [
-          "Structure questions are about the whole extract, not individual words. Answering with language analysis is the classic error.",
+          "Structure questions are about how the text is put together, not individual words. Answering with language analysis is the classic error. AQA now names one effect to write about, such as how the structure creates suspense.",
           "Consider: how it opens, where focus shifts, changes of time or place, zooming in or out, and how it ends.",
           "Think like a camera — where does the writer point our attention, and when does it move?",
           "Look for contrast, repetition, patterns and cyclical structure.",
@@ -2369,9 +2369,9 @@ export const ENGLISH: Record<string, TopicContent> = {
         ],
         answer: "This is a shift — a change of focus, place or mood. Moving abruptly from noise and crowds to silence and solitude creates a jarring contrast that makes the character's isolation feel stronger than simply stating it would.",
       },
-      { question: "Which carries more marks on this paper: the reading section, or the writing task?",
-        accept: ["the writing task", "writing", "the writing", "writing task"],
-        answer: "The writing task carries roughly half the paper, which is why protecting its time matters so much." },
+      { question: "AQA's fiction paper is out of 80. How many of those marks are for the writing task?",
+        accept: ["40", "forty", "40 marks", "half"],
+        answer: "40 — half the paper, the same as all the reading questions together. That is why protecting its time matters so much." },
       { question: "Roughly how many minutes per mark should you allow on the reading questions?",
         accept: ["1", "one", "1 minute", "one minute"], answer: "About one minute per mark, adjusted so the writing task keeps its full time." },
       { question: "Should you read the whole extract before answering question one?",
@@ -3215,14 +3215,14 @@ export const ENGLISH: Record<string, TopicContent> = {
 
   "english/a-modern-text": {
     summary:
-      "For the modern text you write an essay from memory, with no extract in front of you. That means learning quotations and being able to trace how themes and characters develop across the whole play or novel. Common set texts include An Inspector Calls, Blood Brothers, Lord of the Flies and Animal Farm — check which yours is.",
+      "For the modern text most students write an essay from memory: AQA and Edexcel print no extract. (Eduqas and OCR do print one, but you still need the whole text.) That means learning quotations and being able to trace how themes and characters develop across the whole play or novel. Common set texts include An Inspector Calls, Blood Brothers, Lord of the Flies and Animal Farm — check which yours is.",
     keyFacts: [
       {
         heading: "How the question works",
         points: [
           "Usually a single essay question on a theme or a character, answered from memory.",
-          "You are assessed on your response and use of evidence, on analysis of language, form and structure, and on context.",
-          "There is no extract, so learned quotations are essential.",
+          "AQA marks your response and evidence, your analysis of language, form and structure, and your use of context. Edexcel marks context but not language analysis here; Eduqas marks language analysis but not context.",
+          "AQA and Edexcel print no extract, so learned quotations are essential. Eduqas prints one and asks about the whole text too. OCR asks you to compare an extract from your text with an unseen one, then answer on the whole text.",
           "Some boards also assess spelling, punctuation and grammar on this paper.",
         ],
       },
@@ -3327,7 +3327,7 @@ export const ENGLISH: Record<string, TopicContent> = {
       {
         question: "Plan an essay on how a writer presents responsibility in a modern text, from memory.",
         steps: [
-          "Spend five minutes planning. There is no extract, so structure has to come from you.",
+          "Spend five minutes planning. With no extract to lean on, the structure has to come from you.",
           "Write a THESIS first: one sentence arguing something, not restating the question. For example: 'the writer presents responsibility as collective rather than individual, and punishes those who deny it.'",
           "Choose four paragraph points that build the argument, each with one learned quotation.",
           "Order them to trace development across the whole text — early, middle, end — so you can show change.",
@@ -3418,8 +3418,8 @@ export const ENGLISH: Record<string, TopicContent> = {
       { question: "A story about a group of ants who overthrow their queen, only for one ant to set himself up as an equally harsh ruler, works on two levels at once. Explain what technique this is, and what it lets the writer do that a straightforward animal story couldn't.", answer: "This is allegory — the characters and events stand for something beyond themselves, here a political system or a revolution that goes wrong, so the writer can comment on real power and corruption without stating it directly. Spotting the technique is only the start; the mark is for explaining what the story represents and why making the point through allegory is more powerful than stating it outright. (Mark this one yourself.)" },
       { question: "Should you write 'the audience' or 'the reader' when discussing a play?",
         accept: ["the audience", "audience"], answer: "The audience. It is written to be watched, and examiners notice the slip immediately." },
-      { question: "Is there an extract in front of you for the modern text question?",
-        accept: ["no"], answer: "No — it is answered from memory, which is why learning short quotations matters so much." },
+      { question: "On AQA and Edexcel, is there an extract printed for the modern text question?",
+        accept: ["no"], answer: "No — it is answered from memory, which is why learning short quotations matters so much. Eduqas and OCR do print an extract." },
       { question: "Roughly how many short quotations should you learn per character or theme?",
         accept: ["5", "five", "about 5", "around 5", "4-5", "3-5"],
         answer: "Around five. Short ones you can spell and analyse beat long ones you half-remember." },
@@ -3732,7 +3732,7 @@ export const ENGLISH: Record<string, TopicContent> = {
 
   "english/a-shakespeare-play": {
     summary:
-      "The Shakespeare question usually gives you a printed extract and asks you to write about it AND the play as a whole. That double demand is the thing to prepare for: close analysis of the extract, then knowledge of the rest of the play. Common set texts are Macbeth and Romeo and Juliet — check yours.",
+      "The Shakespeare question usually gives you a printed extract and expects you to write about it AND the play as a whole, either in one answer (AQA) or in two parts (Edexcel and Eduqas). That double demand is the thing to prepare for: close analysis of the extract, then knowledge of the rest of the play. Common set texts are Macbeth and Romeo and Juliet — check yours.",
     keyFacts: [
       {
         heading: "Extract to whole text",
@@ -3742,6 +3742,7 @@ export const ENGLISH: Record<string, TopicContent> = {
           "Then trace the same theme or character elsewhere, using learned quotations.",
           "Link explicitly: 'This foreshadows...' or 'By Act 5, this has become...'.",
           "Answers staying entirely within the extract cannot reach the top bands, however good the analysis.",
+          "That is AQA's question. On Edexcel (20 + 20 marks) and Eduqas (15 + 25), part (a) is only about the extract and part (b) is about the rest of the play, so keep them separate. OCR lets you choose between an extract question and one without an extract.",
         ],
       },
       {
@@ -3880,7 +3881,7 @@ export const ENGLISH: Record<string, TopicContent> = {
           "Keep it to two or three sentences inside an analytical paragraph — never a separate history section.",
         ],
         answer:
-          "Context explains a REACTION at a specific moment. That is what earns AO3 marks; background information does not.",
+          "Context explains a REACTION at a specific moment. That is what earns AO3 marks; background information does not. (Eduqas gives no context marks for Shakespeare, and Edexcel gives them only in part (b).)",
       },
       {
         question: "Explain how to use a soliloquy as evidence, and why it is stronger than dialogue.",
@@ -3897,11 +3898,11 @@ export const ENGLISH: Record<string, TopicContent> = {
     ],
 
     practice: [
-      { question: "Does the Shakespeare question require you to write about the extract only, or the extract and the whole play?",
+      { question: "Does AQA's Shakespeare question require you to write about the extract only, or the extract and the whole play?",
         accept: ["both", "extract and whole play", "the extract and the whole play", "extract and the play",
                  "both the extract and the play", "extract and play"],
         answer: "Both. Staying inside the extract caps your mark however good the analysis is." },
-      { question: "Roughly what proportion of your answer should cover the extract?",
+      { question: "In AQA's single Shakespeare question, roughly what proportion of your answer should cover the extract?",
         accept: ["half", "a half", "50%", "about half", "1/2"],
         answer: "About half, then move outwards to the wider play. Start with the extract while the evidence is in front of you." },
       { question: "What is the term for a speech delivered alone on stage revealing true thoughts?",
@@ -3972,7 +3973,7 @@ export const ENGLISH: Record<string, TopicContent> = {
         accept: ["5", "five", "about 5", "around 5", "4-5", "3-5"],
         answer: "Around five, spread across the beginning, middle and end so you can show development." },
       { question: "Explain why an answer confined to the extract cannot reach the top bands.",
-        answer: "Because the question explicitly asks about the extract AND the play as a whole, and the mark scheme allocates marks to whole-text understanding. An answer confined to the extract can only show close analysis of one moment, so it has no way to demonstrate how a character or theme develops, where the turning point falls, or how Shakespeare shapes the work overall — which is precisely what the second half of the marks is for. (Mark this one yourself.)" },
+        answer: "Because the question explicitly asks about the extract AND the play as a whole, and the mark scheme allocates marks to whole-text understanding. An answer confined to the extract can only show close analysis of one moment, so it has no way to demonstrate how a character or theme develops, where the turning point falls, or how Shakespeare shapes the work overall — which is precisely what the question is testing. (Mark this one yourself.)" },
       { question: "Explain why tracking a motif such as blood or darkness is an efficient way to structure a whole-text answer.",
         answer: "Because a motif recurs at intervals across the play by design, so following it automatically takes you from the beginning to the end and gives you evidence at each stage. It also lets you argue about development rather than description: the same image meaning honour early and inescapable guilt later charts a character's decline in a way that listing separate quotations cannot. (Mark this one yourself.)" },
       {
@@ -4252,7 +4253,7 @@ export const ENGLISH: Record<string, TopicContent> = {
 
     misconceptions: [
       { wrong: "\"If the extract is printed, the answer should be about the extract.\"",
-        right: "The question asks for the extract AND the whole play, and the marks are split accordingly. Confining yourself to the extract is the most common reason good analysis gets a middling grade." },
+        right: "AQA's question asks for the extract AND the whole play in one answer, and Edexcel and Eduqas give the rest of the play its own part. Confining yourself to the extract is the most common reason good analysis gets a middling grade." },
       { wrong: "\"Explaining what the Shakespearean language means shows understanding.\"",
         right: "Paraphrase is not analysis. Demonstrate understanding through the argument you make about the language, not by restating it in modern English." },
       { wrong: "\"Context marks are for knowing facts about the period.\"",
@@ -4270,7 +4271,7 @@ export const ENGLISH: Record<string, TopicContent> = {
 
   "english/the-19th-century-novel": {
     summary:
-      "The nineteenth-century novel is usually assessed with an extract plus a whole-text question, like Shakespeare. The extra difficulty is the language and the distance of the world it describes, which makes context genuinely useful here rather than decorative. Common set texts include A Christmas Carol, Jekyll and Hyde, Frankenstein, Great Expectations and The Sign of Four.",
+      "The nineteenth-century novel is usually assessed with an extract plus the whole text, like Shakespeare: one combined answer on AQA and Eduqas, two separate parts on Edexcel. The extra difficulty is the language and the distance of the world it describes, which makes context genuinely useful here rather than decorative. Common set texts include A Christmas Carol, Jekyll and Hyde, Frankenstein, Great Expectations and The Sign of Four.",
     keyFacts: [
       {
         heading: "Victorian context worth knowing",
@@ -4281,6 +4282,7 @@ export const ENGLISH: Record<string, TopicContent> = {
           "Strict social expectations of respectability, and severe restrictions on women's independence and property.",
           "Scientific advances, including evolution, unsettled religious certainty and provoked anxiety about progress.",
           "Novels were frequently published in instalments, which is why chapters often end on a hook.",
+          "Frankenstein (1818) is not Victorian: it came out nineteen years before Victoria became queen. Its context is Romantic and Gothic writing, galvanism and the fear of science going too far.",
         ],
       },
       {
@@ -4326,7 +4328,7 @@ export const ENGLISH: Record<string, TopicContent> = {
         points: [
           "Analyse the extract closely first, then trace the theme or character across the whole novel.",
           "Learn short quotations from the beginning, middle and end.",
-          "Use context to explain how a Victorian reader would have responded, tied to specific moments.",
+          "Use context to explain how a reader at the time would have responded, tied to specific moments. AQA and Eduqas give marks for this; Edexcel does not on its novel question.",
           "Build a clear argument in the introduction and return to it in every paragraph.",
         ],
       },
@@ -4806,7 +4808,7 @@ export const ENGLISH: Record<string, TopicContent> = {
 
   "english/poetry-anthology": {
     summary:
-      "The anthology question gives you one poem printed and asks you to compare it with another from the cluster, chosen from memory. Comparison is the assessed skill, and the choice of second poem matters enormously — a well-chosen pairing makes the essay almost write itself. Clusters vary by board.",
+      "The anthology question gives you one poem printed and, on most boards, asks you to compare it with another from the anthology, chosen by you and quoted from memory. Comparison is the assessed skill, and the choice of second poem matters enormously — a well-chosen pairing makes the essay almost write itself. Clusters vary by board.",
     keyFacts: [
       {
         heading: "How the question works",
@@ -4815,6 +4817,7 @@ export const ENGLISH: Record<string, TopicContent> = {
           "The question specifies a theme, such as power, conflict, loss or the presentation of relationships.",
           "You need the second poem's quotations from memory.",
           "Comparison of methods, not just of content, is what is being assessed.",
+          "Eduqas asks about the printed poem on its own first (15 marks), then for the comparison (25). OCR is different: you compare a printed anthology poem with a printed UNSEEN poem, then write about another anthology poem you choose.",
         ],
       },
       {
@@ -4851,6 +4854,7 @@ export const ENGLISH: Record<string, TopicContent> = {
         heading: "Learning the anthology",
         points: [
           "Know each poem's subject, speaker, tone and three or four quotations.",
+          "Check you have the right poems. Eduqas has a new anthology for exams from summer 2027, so older guides cover the wrong list.",
           "Group poems by theme so you can see the natural pairings.",
           "Make a one-page summary per poem, then test yourself from memory.",
           "Learn the poets' names and spell them correctly.",
@@ -4969,8 +4973,8 @@ export const ENGLISH: Record<string, TopicContent> = {
     ],
 
     practice: [
-      { question: "In this question, how many poems are printed for you?",
-        accept: ["1", "one"], answer: "One. You choose the second from the anthology and quote it from memory." },
+      { question: "On AQA, Edexcel and Eduqas, how many poems are printed for you in the anthology comparison?",
+        accept: ["1", "one"], answer: "One. You choose the second from the anthology and quote it from memory. (OCR prints two: one from the anthology and one unseen.)" },
       { question: "Which skill is actually being assessed in this question?",
         accept: ["comparison", "comparing", "the comparison"],
         answer: "Comparison — of methods as well as content. Two separate analyses cannot reach the top bands." },
@@ -5027,7 +5031,7 @@ export const ENGLISH: Record<string, TopicContent> = {
       { question: "Should you learn quotations for the second poem, or will the anthology be provided?",
         accept: ["learn them", "learn quotations", "learn the quotations", "yes learn them", "from memory",
                  "you must learn them"],
-        answer: "Learn them. Only one poem is printed, so the second must be quoted from memory." },
+        answer: "Learn them. The anthology is not allowed in the exam, so your chosen poem must be quoted from memory." },
       { question: "Roughly how many paragraphs should a comparison essay have?",
         accept: ["4", "5", "four", "five", "4-5", "four or five", "4 or 5"],
         answer: "Four or five, each comparing a different aspect — attitude, imagery, form, structure, voice." },
@@ -5209,7 +5213,7 @@ export const ENGLISH: Record<string, TopicContent> = {
         answer: "Robert Browning, who also wrote 'My Last Duchess' — both are dramatic monologues by controlling men.",
       },
       {
-        question: "In the anthology question, the second poem is:",
+        question: "In AQA's anthology question, the second poem is:",
         choices: [
           "Printed for you",
           "Set by your teacher",
@@ -5367,11 +5371,11 @@ export const ENGLISH: Record<string, TopicContent> = {
       {
         heading: "The comparison question",
         points: [
-          "Usually shorter and focused on methods rather than content.",
+          "On AQA it is short (8 marks, after 24 for the first poem) and focused on methods rather than content.",
           "Find one clear similarity and one clear difference, then develop them.",
           "Compare within paragraphs, never one poem then the other.",
           "Focus on how each poet conveys the shared theme differently.",
-          "Manage time carefully — the comparison typically carries fewer marks and should take proportionally less time.",
+          "Check how your board splits the marks, because it changes your timing. Eduqas gives the comparison MORE marks (25, after 15). Edexcel sets only a comparison, worth 20. OCR has no separate unseen question.",
         ],
       },
       {
@@ -5434,7 +5438,7 @@ export const ENGLISH: Record<string, TopicContent> = {
       {
         tip: "Watch the timing on the comparison",
         detail:
-          "The second question usually carries fewer marks. Spending equal time on both leaves the higher-value question rushed.",
+          "On AQA the comparison is worth 8 marks against 24 for the single poem, so it should take about a quarter of your time. On Eduqas it is the other way round: 25 marks against 15. Know which one you are sitting.",
       },
       {
         tip: "Practise one unseen poem a week",
@@ -5527,9 +5531,9 @@ export const ENGLISH: Record<string, TopicContent> = {
       { question: "Should an unseen poetry answer lead with meaning or with technique?",
         accept: ["meaning", "with meaning", "meaning first"],
         answer: "Meaning. Say what the poem conveys, then show how — the reverse reads as mechanical." },
-      { question: "Which usually carries fewer marks: the single-poem question or the comparison?",
+      { question: "On AQA's unseen poetry, which carries fewer marks: the single-poem question or the comparison?",
         accept: ["the comparison", "comparison", "the comparison question"],
-        answer: "The comparison, so it should take proportionally less time. Splitting time evenly leaves the higher-value question rushed." },
+        answer: "The comparison: 8 marks against 24, so it should take far less time. On Eduqas it is the other way round, with 25 marks for the comparison and 15 for the single poem." },
       { question: "How many clear comparison points are enough for a strong comparison answer?",
         accept: ["2", "two", "one similarity and one difference", "1 similarity and 1 difference"],
         answer: "Two developed points — one similarity and one difference — beat five undeveloped ones." },
@@ -5832,7 +5836,7 @@ export const ENGLISH: Record<string, TopicContent> = {
       { wrong: "\"Being uncertain looks weak, so write with confidence.\"",
         right: "'This could suggest' is a mark of thoughtful reading. Examiners credit tentative interpretation grounded in evidence over confident claims the poem does not support." },
       { wrong: "\"The two questions carry similar marks, so split the time evenly.\"",
-        right: "The comparison usually carries fewer marks. Splitting time evenly leaves the higher-value question rushed, which is a self-inflicted loss." },
+        right: "They never do. AQA gives 24 marks to the single poem and 8 to the comparison; Eduqas gives 15 and 25. Split your time to match your own board's marks." },
       { wrong: "\"The title is just a label.\"",
         right: "It is free information about subject or tone, and frequently sets up an irony the poem develops. Many candidates never mention it." },
       { wrong: "\"Practising on poems I've studied is good preparation.\"",
@@ -5848,7 +5852,7 @@ export const ENGLISH: Record<string, TopicContent> = {
         heading: "Assessment objectives",
         points: [
           "In Literature, AO1 is your response and use of evidence, AO2 is analysis of language, form and structure, AO3 is context, and AO4 is spelling, punctuation and grammar.",
-          "AO2 usually carries the most marks, which is why analysis matters more than knowledge of the plot.",
+          "AO2 carries the most marks on AQA and Edexcel, and shares the top spot with AO1 on Eduqas and OCR, which is why analysis matters more than knowledge of the plot.",
           "In Language, marks are split between identifying and interpreting, analysing methods, comparing, evaluating, and your own writing.",
           "Exact numbering and weighting vary by board — check yours and know which objectives each question targets.",
         ],
@@ -6005,14 +6009,14 @@ export const ENGLISH: Record<string, TopicContent> = {
 
     practice: [
       { question: "Which assessment objective covers analysis of language, form and structure?",
-        accept: ["ao2", "a02"], answer: "AO2, which usually carries the most marks — which is why analysis matters more than plot knowledge." },
+        accept: ["ao2", "a02"], answer: "AO2, which carries the most marks on AQA and Edexcel (and joint most on Eduqas and OCR). That is why analysis matters more than plot knowledge." },
       { question: "Which assessment objective covers your response and use of evidence?",
         accept: ["ao1", "a01"], answer: "AO1 — a clear argument supported by well-chosen references." },
       { question: "Which assessment objective covers context?",
         accept: ["ao3", "a03"], answer: "AO3 — understanding of the circumstances in which a text was written or set." },
       { question: "Which assessment objective covers spelling, punctuation and grammar?",
         accept: ["ao4", "a04"], answer: "AO4, which is separately assessed on several papers and worth protecting proofreading time for." },
-      { question: "Which assessment objective usually carries the most marks in Literature?",
+      { question: "On AQA and Edexcel, which assessment objective carries the most marks in Literature?",
         accept: ["ao2", "a02"], answer: "AO2. That is precisely why retelling the plot scores so poorly." },
       { question: "Roughly how many quotations should you learn per character or theme?",
         accept: ["5", "five", "about 5", "around 5", "4-5", "3-5"],
@@ -6544,7 +6548,7 @@ export const ENGLISH: Record<string, TopicContent> = {
         accept: ["their"],
         answer: "their — belonging to them." },
       { question: "Complete correctly: '___ going to be late.' (Your / You're)",
-        accept: ["you're", "youre"],
+        accept: ["you're"],
         answer: "You're — short for 'you are'." },
       { question: "Complete correctly: 'The cat licked ___ paw.' (its / it's)",
         accept: ["its"],
@@ -7066,7 +7070,7 @@ export const ENGLISH: Record<string, TopicContent> = {
           "Close with what the difference achieves: force against restraint, and who each is aimed at.",
         ],
         answer:
-          "Both writers are critical, but they let that criticism show to very different degrees. Text A is openly furious: 'frankly' pushes politeness aside, and 'a disgrace' passes judgement outright with no room for disagreement. Text B, whereas, keeps its anger under the surface — 'one might reasonably ask' is impersonal and carefully hedged, so the criticism arrives as a question rather than a verdict. The restraint makes Text B sound measured and therefore harder to dismiss, while Text A's bluntness is designed to make the reader share its indignation immediately.",
+          "Both writers are critical, but they let that criticism show to very different degrees. Text A is openly furious: 'frankly' pushes politeness aside, and 'a disgrace' passes judgement outright with no room for disagreement. Text B, by contrast, keeps its anger under the surface — 'one might reasonably ask' is impersonal and carefully hedged, so the criticism arrives as a question rather than a verdict. The restraint makes Text B sound measured and therefore harder to dismiss, while Text A's bluntness is designed to make the reader share its indignation immediately.",
       },
       {
         question:
@@ -8003,7 +8007,7 @@ export const ENGLISH: Record<string, TopicContent> = {
           "Biographical context: the writer's own life, where it genuinely bears on the work.",
           "Literary context: the genre, movement or tradition the text belongs to, and what its readers would have expected.",
           "Reception context: how the text was understood then, and how it is understood now — these often differ sharply.",
-          "Check your board's assessment objectives: context is usually AO3 in English Literature and carries a defined share of the marks.",
+          "Context is AO3 in English Literature, worth about 15% of the marks. Not every question tests it: unseen poetry never does, and Eduqas gives no context marks for Shakespeare or the modern text.",
         ],
       },
       {
@@ -8115,7 +8119,7 @@ export const ENGLISH: Record<string, TopicContent> = {
           "Rewrite so the context explains the effect of the writing on the audience.",
         ],
         answer:
-          "Priestley sets the play in 1912 but writes it in 1945, so his audience has lived through everything Birling confidently denies. When Birling calls war 'fiddlesticks', the gap between his certainty and the audience's memory of two wars destroys his authority before the Inspector has even arrived — the historical distance is a dramatic weapon, not a setting.",
+          "Priestley sets the play in 1912 but writes it in 1945, so his audience has lived through everything Birling confidently denies. When Birling dismisses the idea of war, the gap between his certainty and the audience's memory of two wars destroys his authority before the Inspector has even arrived — the historical distance is a dramatic weapon, not a setting.",
       },
       {
         question:

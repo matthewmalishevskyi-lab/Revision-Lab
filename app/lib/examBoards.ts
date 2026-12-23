@@ -184,7 +184,7 @@ export const BOARD_NOTES: Partial<Record<string, string>> = {
   history:
     "Even on one board, History is built from options your school picks, so you won't sit every topic left here. Check your school's own list.",
   english:
-    "Set texts are chosen by your school, not fixed by your board — which novel, which play and which poetry anthology.",
+    "Set texts are chosen by your school — which novel, which play, which poems. Each board also lays its questions out differently, so check the notes on each topic.",
   business:
     "Boards split Business up differently — Edexcel as two themes, AQA as six units — so topics may come up in a different order.",
   "computer-science":
