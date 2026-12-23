@@ -45,6 +45,7 @@ import { getTopicContent } from "./content";
 import { normalise } from "./normalise";
 import { shuffle } from "./shuffle";
 import { MAX_QUESTIONS } from "./quizConfig";
+import { readPages } from "./readPages";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const QUIZ_FILE = path.join(DATA_DIR, "quiz.json");
@@ -332,11 +333,15 @@ export async function getSessionPlayers(code: string): Promise<QuizPlayer[]> {
 
 export async function getSessionAnswers(code: string): Promise<QuizAnswer[]> {
   if (QUIZ_ENABLED) {
-    const res = await supabase(
-      `quiz_answers?session_code=eq.${encodeURIComponent(code)}&select=session_code,player_id,question_index,choice_index,correct,points,answered_at`,
-    );
-    if (!res.ok) return [];
-    const rows = (await res.json()) as AnswerRow[];
+    // Twenty questions and fifty-one players is already more than the 1,000
+    // rows one request can return, and a cut-off list means wrong scores.
+    const rows = await readPages<AnswerRow>(async (offset, limit) => {
+      const res = await supabase(
+        `quiz_answers?session_code=eq.${encodeURIComponent(code)}&select=session_code,player_id,question_index,choice_index,correct,points,answered_at` +
+          `&order=player_id.asc,question_index.asc&limit=${limit}&offset=${offset}`,
+      );
+      return res.ok ? ((await res.json()) as AnswerRow[]) : null;
+    }, 10_000);
     return rows.map(answerFromRow);
   }
 
@@ -559,9 +564,19 @@ export async function joinQuizSession(input: {
 
 export type HostActionResult = { ok: true } | { ok: false; error: "NOT_FOUND" | "NOT_HOST" | "WRONG_PHASE" };
 
-async function patchSession(code: string, patch: Record<string, unknown>): Promise<void> {
+/**
+ * Moves a room on, but only from the exact point the caller was looking at.
+ *
+ * ⚠️ EVERY SCREEN IN THE ROOM CAN REVEAL A QUESTION (autoRevealIfExpired), so
+ * two of them often try at once. Without `from`, the slower one could land
+ * after the host had already moved on, and reveal the answer to the NEXT
+ * question the moment it appeared. The database now checks: if the room is no
+ * longer at that question in that phase, nothing changes.
+ */
+async function patchSession(from: QuizSession, patch: Record<string, unknown>): Promise<void> {
+  const code = from.code;
   if (QUIZ_ENABLED) {
-    const res = await supabase(`quiz_sessions?code=eq.${encodeURIComponent(code)}`, {
+    const res = await supabase(`quiz_sessions?code=eq.${encodeURIComponent(code)}&status=eq.${from.status}&current_index=eq.${from.currentIndex}`, {
       method: "PATCH",
       headers: { Prefer: "return=minimal" },
       body: JSON.stringify(patch),
@@ -576,7 +591,7 @@ async function patchSession(code: string, patch: Record<string, unknown>): Promi
 
   const { sessions, players, answers } = await readLocal();
   const row = sessions.find((s) => s.code === code);
-  if (!row) return;
+  if (!row || row.status !== from.status || row.current_index !== from.currentIndex) return;
   Object.assign(row, patch);
   await writeLocal({ sessions, players, answers });
 }
@@ -616,7 +631,7 @@ export async function startQuizSession(
   const check = await checkHostAction(code, hostUserId, "lobby");
   if (!check.ok) return check;
 
-  await patchSession(code, {
+  await patchSession(check.session, {
     status: "question",
     current_index: 0,
     phase_started_at: new Date().toISOString(),
@@ -631,7 +646,7 @@ export async function revealCurrentQuestion(
   const check = await checkHostAction(code, hostUserId, "question");
   if (!check.ok) return check;
 
-  await patchSession(code, {
+  await patchSession(check.session, {
     status: "reveal",
     phase_started_at: new Date().toISOString(),
   });
@@ -665,7 +680,7 @@ export async function autoRevealIfExpired(session: QuizSession): Promise<QuizSes
   if (elapsedSeconds < session.questionSeconds) return session;
 
   const revealedAt = new Date().toISOString();
-  await patchSession(session.code, { status: "reveal", phase_started_at: revealedAt });
+  await patchSession(session, { status: "reveal", phase_started_at: revealedAt });
   return { ...session, status: "reveal", phaseStartedAt: revealedAt };
 }
 
@@ -683,7 +698,7 @@ export async function advanceQuestion(
   if (!check.ok) return check;
 
   const isLastQuestion = check.session.currentIndex + 1 >= check.session.questions.length;
-  await patchSession(code, {
+  await patchSession(check.session, {
     status: isLastQuestion ? "finished" : "question",
     current_index: isLastQuestion ? check.session.currentIndex : check.session.currentIndex + 1,
     phase_started_at: isLastQuestion ? null : new Date().toISOString(),
@@ -703,7 +718,7 @@ export async function endQuizNow(code: string, hostUserId: string): Promise<Host
   const check = await checkHostAction(code, hostUserId, ["question", "reveal"]);
   if (!check.ok) return check;
 
-  await patchSession(code, {
+  await patchSession(check.session, {
     status: "finished",
     phase_started_at: null,
   });

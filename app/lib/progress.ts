@@ -12,6 +12,7 @@ import { SUBJECTS, type Subject, type Topic } from "./subjects";
 import { TOPIC_CONTENT } from "./content";
 import { getKnownCards } from "./flashcard-review";
 import { getDueCountsByTopic } from "./question-review";
+import { readPages } from "./readPages";
 import { MASTERY_ACCURACY, MIN_ANSWERED, topicMastery, type Mastery } from "./mastery";
 
 const SUPABASE_URL = process.env.SUPABASE_URL?.replace(/\/+$/, "");
@@ -51,9 +52,13 @@ type ActivityRow = {
 // eventually be silly. The fix, when that day comes, is to do the adding up in
 // the database with a VIEW and fetch a handful of summary rows instead.
 //
-// Until then this cap keeps it honest and bounded. Supabase itself caps
-// responses at 1000 rows unless asked otherwise, so the limit is stated
-// explicitly rather than left as a surprise.
+// Until then this cap keeps it honest and bounded. Supabase gives at most
+// 1,000 rows per request whatever the limit says, so the rows are read a page
+// at a time — see readPages.ts for what happened when they were not.
+//
+// Study time is read separately, with its own cap. The timer writes a row
+// every minute, so in one shared list it would crowd out the answers, and the
+// answers are what XP, accuracy and coverage are made of.
 // ─────────────────────────────────────────────────────────────────────────────
 const MAX_EVENTS_READ = 5000;
 
@@ -166,23 +171,30 @@ export async function deleteAllProgress(userId: string): Promise<boolean> {
 const readActivity = cache(async function readActivity(userId: string): Promise<ActivityRow[]> {
   if (!PROGRESS_ENABLED) return [];
 
-  const res = await supabase(
-    `activity?user_id=eq.${encodeURIComponent(userId)}` +
-      `&select=subject,topic,kind,correct,seconds,score_correct,score_total,created_at` +
-      `&order=created_at.desc&limit=${MAX_EVENTS_READ}`,
-  );
+  const read = (kind: "neq.time" | "eq.time") =>
+    readPages<ActivityRow>(async (offset, limit) => {
+      const res = await supabase(
+        `activity?user_id=eq.${encodeURIComponent(userId)}&kind=${kind}` +
+          `&select=subject,topic,kind,correct,seconds,score_correct,score_total,created_at` +
+          `&order=created_at.desc,id.desc&limit=${limit}&offset=${offset}`,
+      );
 
-  if (!res.ok) {
-    console.error(
-      `[progress] could not read activity: HTTP ${res.status}`,
-      (await res.text()).slice(0, 200),
-    );
-    // An empty history rather than a crashed page. Someone who cannot see their
-    // statistics should still be able to use the site.
-    return [];
-  }
+      if (!res.ok) {
+        console.error(
+          `[progress] could not read activity: HTTP ${res.status}`,
+          (await res.text()).slice(0, 200),
+        );
+        // A short history rather than a crashed page. Someone who cannot see
+        // their statistics should still be able to use the site.
+        return null;
+      }
 
-  return (await res.json()) as ActivityRow[];
+      return (await res.json()) as ActivityRow[];
+    }, MAX_EVENTS_READ);
+
+  const [answers, time] = await Promise.all([read("neq.time"), read("eq.time")]);
+  // Newest first, as every reader below expects.
+  return [...answers, ...time].sort((a, b) => (a.created_at < b.created_at ? 1 : a.created_at > b.created_at ? -1 : 0));
 });
 
 // ─── Turning events into figures ────────────────────────────────────────────

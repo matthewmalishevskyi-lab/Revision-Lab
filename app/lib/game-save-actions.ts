@@ -45,7 +45,7 @@ export async function saveGameAction(slot: number, name: unknown, setup: unknown
 
   const s = parseSaveSetup(setup);
   const allowed = s ? new Set(playableTopics(s.subject).flatMap((y) => y.topics.map((t) => t.slug))) : new Set<string>();
-  if (!s || !allowed.size || !s.topics.every((t) => allowed.has(t)) || !(s.mascot in MASCOTS)) {
+  if (!s || !allowed.size || !s.topics.every((t) => allowed.has(t)) || !Object.hasOwn(MASCOTS, s.mascot)) {
     return { ok: false, error: "That save's subject or topics don't exist." };
   }
 

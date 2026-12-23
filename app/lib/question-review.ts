@@ -18,6 +18,7 @@
 
 import { cache } from "react";
 import { getTopicContent } from "./content";
+import { readPages } from "./readPages";
 
 const SUPABASE_URL = process.env.SUPABASE_URL?.replace(/\/+$/, "");
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -149,19 +150,22 @@ export async function getDueQuestions(userId: string, now = Date.now()): Promise
 
   let rows: { subject: string; topic: string; question: string; correct: boolean; created_at: string }[];
   try {
-    const res = await supabase(
-      `question_reviews?user_id=eq.${encodeURIComponent(userId)}` +
-        `&select=subject,topic,question,correct,created_at` +
-        // Newest first, THEN reversed — the same trap flashcard-review.ts fell
-        // into: ascending order with a row cap keeps the OLDEST history and
-        // silently freezes everything after it for a heavy user.
-        `&order=created_at.desc&limit=${MAX_READ}`,
-    );
-    if (!res.ok) {
-      console.error("[question-review] read failed:", res.status, await res.text());
-      return [];
-    }
-    rows = (await res.json()).reverse();
+    rows = await readPages(async (offset, limit) => {
+      const res = await supabase(
+        `question_reviews?user_id=eq.${encodeURIComponent(userId)}` +
+          `&select=subject,topic,question,correct,created_at` +
+          // Newest first, THEN reversed — the same trap flashcard-review.ts fell
+          // into: ascending order with a row cap keeps the OLDEST history and
+          // silently freezes everything after it for a heavy user.
+          `&order=created_at.desc,id.desc&limit=${limit}&offset=${offset}`,
+      );
+      if (!res.ok) {
+        console.error("[question-review] read failed:", res.status, await res.text());
+        return null;
+      }
+      return (await res.json()) as typeof rows;
+    }, MAX_READ);
+    rows.reverse();
   } catch (error) {
     console.error("[question-review] read threw:", error);
     return [];

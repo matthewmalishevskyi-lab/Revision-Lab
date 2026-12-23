@@ -19,7 +19,7 @@
 // this needs no account and records nothing, so there's no reason to gate it.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const FOCUS_MINUTES = 25;
 const BREAK_MINUTES = 5;
@@ -73,30 +73,46 @@ export function FocusTimer({ colour }: { colour: string }) {
   const [running, setRunning] = useState(false);
   const [sessionsCompleted, setSessionsCompleted] = useState(0);
 
+  // ⚠️ THE CLOCK ON THE WALL, NOT A COUNT OF TICKS. This used to take one off
+  // every time a once-a-second timer fired. Browsers slow those timers right
+  // down in a hidden tab (to about once a MINUTE after a few minutes), and a
+  // focus timer spends most of its life behind another tab, so 25 minutes could
+  // take hours. Now it remembers when the phase ends and works out what is left.
+  const endsAt = useRef(0);
+
   useEffect(() => {
     if (!running) return;
 
-    const interval = window.setInterval(() => {
-      setSecondsLeft((current) => {
-        if (current > 1) return current - 1;
+    const tick = () => {
+      const left = Math.ceil((endsAt.current - Date.now()) / 1000);
+      if (left > 0) {
+        setSecondsLeft(left);
+        return;
+      }
 
-        // A phase just ended. Chime, count a completed focus block, and
-        // flip straight into the other phase rather than stopping — the
-        // whole point of a Pomodoro timer is not having to keep deciding
-        // when the break is over.
-        chime();
-        if (phase === "focus") {
-          setSessionsCompleted((n) => n + 1);
-          setPhase("break");
-          return BREAK_MINUTES * 60;
-        }
-        setPhase("focus");
-        return FOCUS_MINUTES * 60;
-      });
-    }, 1000);
+      chime();
+      const next: Phase = phase === "focus" ? "break" : "focus";
+      const seconds = (next === "break" ? BREAK_MINUTES : FOCUS_MINUTES) * 60;
+      if (phase === "focus") setSessionsCompleted((n) => n + 1);
+      endsAt.current = Date.now() + seconds * 1000;
+      setPhase(next);
+      setSecondsLeft(seconds);
+    };
 
-    return () => window.clearInterval(interval);
+    const interval = window.setInterval(tick, 1000);
+    // Catch up the moment the tab is looked at again.
+    document.addEventListener("visibilitychange", tick);
+
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", tick);
+    };
   }, [running, phase]);
+
+  function toggle() {
+    if (!running) endsAt.current = Date.now() + secondsLeft * 1000;
+    setRunning(!running);
+  }
 
   function reset() {
     setRunning(false);
@@ -127,7 +143,7 @@ export function FocusTimer({ colour }: { colour: string }) {
         <div className="flex gap-2">
           <button
             type="button"
-            onClick={() => setRunning((r) => !r)}
+            onClick={toggle}
             className="inline-flex items-center justify-center min-h-11 rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
             style={{ backgroundColor: colour }}
           >

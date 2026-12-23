@@ -33,7 +33,7 @@ import { getTopicContent } from "./content";
 import { deleteAllProgress, isRealTopic, recordActivity } from "./progress";
 import { getSubject } from "./subjects";
 
-// The timer sends a heartbeat every 30 seconds. Anything much larger than that
+// The timer sends a heartbeat every minute. Anything much larger than that
 // is either a bug or someone poking at the endpoint, and either way it should
 // not be able to invent hours of revision.
 const MAX_SECONDS_PER_CALL = 120;

@@ -38,7 +38,7 @@ export default async function PlayPage({ searchParams }: Props) {
   const q = await searchParams;
   const subject = getSubject(list(q.subject)[0] ?? "");
   const mascotRaw = list(q.mascot)[0] ?? "";
-  const mascot = (mascotRaw in MASCOTS ? mascotRaw : "pixel") as keyof typeof MASCOTS;
+  const mascot = (Object.hasOwn(MASCOTS, mascotRaw) ? mascotRaw : "pixel") as keyof typeof MASCOTS;
   const level = Math.min(LEVELS.length, Math.max(1, Number(list(q.level)[0]) || 1));
   // Saves are read here, on the server, with the id from the session — so a
   // slot number in the URL can only ever open one of YOUR saves.

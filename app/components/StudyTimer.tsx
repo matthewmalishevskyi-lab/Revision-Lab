@@ -23,15 +23,17 @@
 // is a number that is roughly honest and cannot be accidentally inflated by
 // walking away.
 //
-// It reports every 30 seconds rather than at the end, because "at the end"
-// never reliably happens: closing a tab does not guarantee any code runs.
-// Reporting as you go means the worst case is losing the last half minute.
+// It reports every minute rather than at the end, because "at the end" never
+// reliably happens: closing a tab does not guarantee any code runs. Reporting
+// as you go means the worst case is losing the last minute. (It was every 30
+// seconds until December 2026; each report is a database row, and half as many
+// rows is half as much to read back on every dashboard visit.)
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useEffect } from "react";
 import { recordStudyTime } from "../lib/progress-actions";
 
-const HEARTBEAT_MS = 30_000;
+const HEARTBEAT_MS = 60_000;
 const IDLE_AFTER_MS = 5 * 60_000;
 
 export function StudyTimer({

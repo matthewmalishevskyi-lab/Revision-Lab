@@ -31,9 +31,9 @@ const MIN = 60 * 1000, HOUR = 60 * MIN, DAY = 24 * HOUR;
 try {
   execFileSync(process.execPath, [
     "node_modules/typescript/bin/tsc",
-    "app/lib/question-review.ts", "app/lib/revisit.ts",
+    "app/lib/question-review.ts", "app/lib/revisit.ts", "app/lib/progress.ts", "app/lib/quiz.ts",
     "--outDir", out, "--module", "commonjs", "--target", "es2020",
-    "--moduleResolution", "node", "--skipLibCheck", "--jsx", "preserve",
+    "--moduleResolution", "node", "--skipLibCheck", "--jsx", "preserve", "--strict", "--esModuleInterop",
   ], { stdio: "inherit" });
 
   // Configured BEFORE the module loads: it reads the environment once, at the
@@ -125,6 +125,62 @@ try {
   expect(dueQs.indexOf(Q[0]) < dueQs.indexOf(Q[3]), "not most-overdue first");
   expect(calls[0]?.url.includes("order=created_at.desc"), "not read newest-first — a heavy user's recent history would be the part cut off");
   expect(calls[0]?.url.includes("user_id=eq.user-1"), "the read is not scoped to the user");
+
+  // ── More than 1,000 rows (bug check 2026-12-23) ───────────────────────────
+  // A fake database that behaves like the real one: at most 1,000 rows a
+  // request, WHATEVER the limit says. Everything that reads a history has to
+  // survive it. Before readPages.ts, all of these fell short in silence.
+  {
+    const capped = (table) => (url) => {
+      const q = new URL(url).searchParams;
+      let rows = table;
+      const kind = q.get("kind");
+      if (kind === "eq.time") rows = rows.filter((r) => r.kind === "time");
+      if (kind === "neq.time") rows = rows.filter((r) => r.kind !== "time");
+      const offset = Number(q.get("offset") ?? 0), limit = Math.min(1000, Number(q.get("limit") ?? 1000));
+      return new Response(JSON.stringify(rows.slice(offset, offset + limit)), { status: 200 });
+    };
+    const at = (i) => new Date(NOW - i * MIN).toISOString();
+
+    // One mistake, then 1,500 right answers to other questions.
+    respond = capped([
+      ...Array.from({ length: 1500 }, (_, i) => ({ subject, topic, question: Q[1], correct: true, created_at: at(i) })),
+      { subject, topic, question: Q[0], correct: false, created_at: at(9000) },
+    ]);
+    expect((await qr.getDueQuestions("heavy", NOW)).some((d) => d.question === Q[0]),
+      "a mistake more than 1,000 answers ago was forgotten — the read stopped at one page");
+
+    // 1,300 answers buried under 3,000 minutes of study time, all newer.
+    const progress = require_(join(out, "progress.js"));
+    respond = (url) => url.includes("/activity?") ? capped([
+      ...Array.from({ length: 3000 }, (_, i) => ({ subject, topic, kind: "time", correct: null, seconds: 60, score_correct: null, score_total: null, created_at: at(i) })),
+      ...Array.from({ length: 1300 }, (_, i) => ({ subject, topic, kind: "practice", correct: true, seconds: null, score_correct: null, score_total: null, created_at: at(3000 + i) })),
+    ])(url) : new Response("[]", { status: 200 });
+    const p = await progress.getProgress("heavy");
+    expect(p.totalQuestions === 1300, `1,300 answers counted as ${p.totalQuestions} — study time or the 1,000-row cap pushed them out, so XP goes backwards`);
+    expect(p.badges.find((b) => b.id === "marathon-reviser")?.earned === true, "50 hours of revising did not earn the 10-hour badge");
+
+    // A whole year group in one live quiz: 60 players, 20 questions.
+    const quiz = require_(join(out, "quiz.js"));
+    respond = (url) => url.includes("/quiz_answers?") ? capped(Array.from({ length: 1200 }, (_, i) => ({
+      session_code: "123456", player_id: `p${Math.floor(i / 20)}`, question_index: i % 20, choice_index: 0, correct: true, points: 500, answered_at: at(0),
+    })))(url) : new Response("[]", { status: 200 });
+    expect((await quiz.getSessionAnswers("123456")).length === 1200, "a 60-player quiz lost answers past the first 1,000, so its scores are wrong");
+
+    // Two phones revealing the same question: the slower one must not reveal
+    // the next question. The write has to name the exact point it is leaving.
+    calls.length = 0;
+    respond = () => new Response(null, { status: 204 });
+    await quiz.autoRevealIfExpired({ code: "123456", status: "question", currentIndex: 3, questionSeconds: 20, phaseStartedAt: new Date(Date.now() - 60000).toISOString() });
+    expect(calls[0]?.method === "PATCH" && calls[0].url.includes("status=eq.question") && calls[0].url.includes("current_index=eq.3"),
+      "a late reveal is not tied to its own question — it could show the answer to the next one");
+    respond = () => new Response("[]", { status: 200 });
+  }
+  // The clocks must read the wall, not count ticks a hidden tab does not get.
+  for (const f of ["app/components/MockExam.tsx", "app/components/FocusTimer.tsx"]) {
+    const src = readFileSync(f, "utf8");
+    expect(/endsAt\.current - Date\.now\(\)/.test(src) && !/current - 1\b/.test(src), `${f} counts ticks again — its clock crawls in a background tab`);
+  }
 
   const quiet = console.error; console.error = () => {};
   respond = () => new Response('{"code":"PGRST205"}', { status: 404 });

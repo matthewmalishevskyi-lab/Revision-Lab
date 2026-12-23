@@ -24,6 +24,7 @@
 import { cache } from "react";
 import { randomUUID } from "node:crypto";
 import { getTopicContent } from "./content";
+import { readPages } from "./readPages";
 
 const SUPABASE_URL = process.env.SUPABASE_URL?.replace(/\/+$/, "");
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -151,21 +152,23 @@ const MAX_EVENTS_READ = 5000; // same cap and reasoning as progress.ts
 const readReviews = cache(async function readReviews(userId: string): Promise<ReviewRow[]> {
   if (!FLASHCARD_REVIEW_ENABLED) return [];
 
-  const res = await supabase(
-    `flashcard_reviews?user_id=eq.${encodeURIComponent(userId)}` +
-      `&select=subject,topic,card_key,knew_it,created_at` +
-      `&order=created_at.desc&limit=${MAX_EVENTS_READ}`,
-  );
-
-  if (!res.ok) {
-    console.error(
-      `[flashcard-review] could not read reviews: HTTP ${res.status}`,
-      (await res.text()).slice(0, 200),
+  const rows = await readPages<ReviewRow>(async (offset, limit) => {
+    const res = await supabase(
+      `flashcard_reviews?user_id=eq.${encodeURIComponent(userId)}` +
+        `&select=subject,topic,card_key,knew_it,created_at` +
+        `&order=created_at.desc,id.desc&limit=${limit}&offset=${offset}`,
     );
-    return [];
-  }
 
-  const rows = (await res.json()) as ReviewRow[];
+    if (!res.ok) {
+      console.error(
+        `[flashcard-review] could not read reviews: HTTP ${res.status}`,
+        (await res.text()).slice(0, 200),
+      );
+      return null;
+    }
+    return (await res.json()) as ReviewRow[];
+  }, MAX_EVENTS_READ);
+
   return rows.reverse();
 });
 

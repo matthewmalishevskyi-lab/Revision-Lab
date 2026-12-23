@@ -123,27 +123,35 @@ export function MockExam({
     [questions],
   );
 
-  // A ref, not state, for the same reason StudyTimer elsewhere on the site
-  // uses one: the tick doesn't need to trigger a render by itself, only the
-  // seconds-left NUMBER does, and re-deriving "has this run out" from state
-  // that's already mid-update is exactly the kind of off-by-one a countdown
-  // is easy to get wrong in.
+  // ⚠️ THE CLOCK ON THE WALL, NOT A COUNT OF TICKS. This used to take one off
+  // every time a once-a-second timer fired. A browser slows those timers right
+  // down in a hidden tab and stops them on a locked phone, so looking something
+  // up in another tab nearly stopped the exam clock. Now it remembers when the
+  // test ends, set on the click that starts it, and works out what is left.
+  const endsAt = useRef(0);
   useEffect(() => {
     if (phase !== "running") return;
 
-    const interval = setInterval(() => {
-      setSecondsLeft((current) => {
-        if (current <= 1) {
-          clearInterval(interval);
-          setPhase("finished");
-          return 0;
-        }
-        return current - 1;
-      });
-    }, 1000);
+    const tick = () => {
+      const left = Math.max(0, Math.ceil((endsAt.current - Date.now()) / 1000));
+      setSecondsLeft(left);
+      if (left === 0) setPhase("finished");
+    };
 
-    return () => clearInterval(interval);
+    const interval = setInterval(tick, 1000);
+    // Catch up the moment the tab is looked at again.
+    document.addEventListener("visibilitychange", tick);
+
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener("visibilitychange", tick);
+    };
   }, [phase]);
+
+  function start() {
+    endsAt.current = Date.now() + durationSeconds * 1000;
+    setPhase("running");
+  }
 
   const stateFor = (index: number) => states[index] ?? EMPTY;
 
@@ -297,7 +305,7 @@ export function MockExam({
         </p>
         <button
           type="button"
-          onClick={() => setPhase("running")}
+          onClick={start}
           className="mt-6 rounded-xl px-6 py-3 text-base font-semibold text-white transition hover:opacity-90"
           style={{ backgroundColor: colour }}
         >
@@ -409,7 +417,23 @@ export function MockExam({
 
         {wrongQuestions.length > 0 && (
           <div className="mt-6 rounded-2xl border border-white/60 bg-white/70 p-6 shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-white/5">
-            <h3 className="font-semibold">Worth revisiting</h3>
+            {/* ⚠️ A typed answer marked wrong is locked and says only "Not
+                quite", so without this the right answer was never shown, not
+                even after the test. */}
+            <h3 className="font-semibold">What you got wrong</h3>
+            <ul className="mt-4 space-y-3">
+              {wrongQuestions.map(({ q, i }) => (
+                <li key={i} className="rounded-xl border border-black/10 px-4 py-3 text-sm dark:border-white/15">
+                  <p className="whitespace-pre-line font-medium">
+                    {i + 1}. {q.question}
+                  </p>
+                  <p className="mt-1.5 break-words opacity-70">You put: {stateFor(i).input}</p>
+                  <p className="mt-1.5 whitespace-pre-line">{q.answer}</p>
+                </li>
+              ))}
+            </ul>
+
+            <h3 className="mt-6 font-semibold">Worth revisiting</h3>
             <p className="mt-1 text-sm opacity-60">
               Topics behind the questions you got wrong.
             </p>

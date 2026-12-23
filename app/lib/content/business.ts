@@ -3588,6 +3588,7 @@ export const BUSINESS: Record<string, TopicContent> = {
       },
       {
         question: "A business sells 1,000 units at £6. Fixed costs are £2,000 and variable costs are £3.50 per unit. Calculate the profit in pounds. Give the number only.",
+        difficulty: 4, // four steps
         accept: ["500"],
         answer:
           "£500. Revenue = 6 × 1,000 = £6,000. Variable costs = 3.50 × 1,000 = £3,500. Total costs = 2,000 + 3,500 = £5,500. Profit = 6,000 − 5,500 = £500.",
@@ -3810,6 +3811,7 @@ export const BUSINESS: Record<string, TopicContent> = {
       },
       {
         question: "A machine costs £40,000 and brings in £64,000 in total over 3 years. Calculate its average rate of return as a percentage. Give the number only.",
+        difficulty: 4, // three steps, and the first is easy to miss
         accept: ["20", "20%"],
         answer: "20%. Total profit = 64,000 − 40,000 = £24,000. Average annual profit = 24,000 ÷ 3 = £8,000. ARR = (8,000 ÷ 40,000) × 100 = 20%. Do not forget to take off the cost first, because the £64,000 is income, not profit.",
       },

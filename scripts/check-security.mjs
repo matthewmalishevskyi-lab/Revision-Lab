@@ -1511,7 +1511,7 @@ try {
         "a save action takes a user id as an argument — whose saves these are must come from the session");
       expect(/parseGameSave\(state\)/.test(acts) && /if \(bytes > SAVE_MAX_BYTES\) return/.test(acts) && acts.indexOf("bytes > SAVE_MAX_BYTES") < acts.indexOf("parseGameSave(state)"),
         "saving does not cap the size and then check every field before storing what it was sent");
-      expect(/playableTopics\(/.test(acts) && /in MASCOTS/.test(acts),
+      expect(/playableTopics\(/.test(acts) && /Object\.hasOwn\(MASCOTS, s\.mascot\)/.test(acts),
         "saving does not check the save's subject, topics and mascot against ones that exist");
       const store = strip(readFileSync("app/lib/game-saves.ts", "utf8"));
       expect(/on_conflict=user_id,slot/.test(store) && /merge-duplicates/.test(store) && !/method:\s*"PATCH"/.test(store),
