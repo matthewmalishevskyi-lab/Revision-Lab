@@ -6420,7 +6420,7 @@ export const SPANISH: Record<string, TopicContent> = {
 
   "spanish/spanish-exam-practice": {
     summary:
-      "This final revision topic focuses on exam technique — reading for gist versus detail, structuring an extended writing answer, and common exam command words — plus a grammar recap covering the imperfect tense for description in the past and simple subjunctive-flavoured set phrases used for opinions, and its practice questions deliberately mix content from right across the whole GCSE Spanish course.",
+      "This final revision topic focuses on exam technique — reading for gist versus detail, structuring an extended writing answer, and common exam command words — plus a grammar recap covering the imperfect tense for description in the past and set phrases for opinions such as es importante + infinitive, and its practice questions deliberately mix content from right across the whole GCSE Spanish course.",
     keyFacts: [
       {
         heading: "What the exam looks like now",
@@ -6528,7 +6528,7 @@ export const SPANISH: Record<string, TopicContent> = {
       {
         question: "Translate into Spanish: 'Although I like social media, it's important to use it responsibly.'",
         accept: ["aunque me gustan las redes sociales, es importante usarlas de forma responsable", "aunque me gustan las redes sociales, es importante usarlas responsablemente"],
-        answer: "Aunque me gustan las redes sociales, es importante usarlas de forma responsable — aunque introduces the contrast, and es importante is safely followed by a simple infinitive at GCSE level.",
+        answer: "Aunque me gustan las redes sociales, es importante usarlas de forma responsable — aunque introduces the contrast, and es importante is followed straight away by an infinitive, with no que.",
       },
       {
         question: "Complete with the correct imperfect form of ser: 'De pequeña, ella ____ muy tímida.'",
@@ -6561,7 +6561,7 @@ export const SPANISH: Record<string, TopicContent> = {
         question: "In the sentence 'Es importante reciclar todos los días', what part of speech is 'reciclar'?",
         choices: ["A verb (infinitive)", "A noun", "An adjective", "An adverb"],
         accept: ["A verb (infinitive)"],
-        answer: "Reciclar is a verb in its infinitive form, used here after the fixed phrase es importante, which at GCSE level is safely followed by a simple infinitive.",
+        answer: "Reciclar is a verb in its infinitive form, used here after the fixed phrase es importante, which is followed straight away by an infinitive, with no que.",
       },
       {
         question: "Which phrase means 'I wish' or 'hopefully'?",
